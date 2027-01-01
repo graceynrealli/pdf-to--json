@@ -110,7 +110,7 @@ Không tự đặt mã màu, font, breakpoint hoặc thư viện UI khi chưa c�
 | Đối tượng | Format ID |
 |---|---|
 | Business Objective | BO-xx |
-| Module | MOD-xx |
+| Module | WEB-MOD-xx (SRS Web); tham chiếu BRD MOD-xx qua crosswalk |
 | Screen | SCR-xx |
 | Role | ROLE-xx |
 | Function | FR-xx |
@@ -321,6 +321,8 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 # TẦNG 2: ĐẶC TẢ CHI TIẾT THEO MODULE
 
 ## 6. Module Specifications
+
+> **Coverage note:** Bản v0.2 mới có module objectives, FR inventory và một số mô tả màn hình. Các phần User Flow, Status Lifecycle và Screen Specification đầy đủ theo cấu trúc A–F của Template v2.2 chưa hoàn tất cho toàn bộ module/màn hình. Không coi SRS này là UI-ready hoặc implementation-ready cho tới khi AUD-003 được đóng.
 
 ### 6.1. WEB-MOD-01 — Document Intake & Management
 
