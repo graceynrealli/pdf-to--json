@@ -535,6 +535,264 @@
 - Do not infer distribution rights from ownership/purchase alone.
 - Evidence storage/retention and approval authority [TBD]. Responsive single-column form.
 
+## SCR-01 — Login [TBD pending authentication decision]
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page/Auth frame. **Design Mode:** EXPLORE [PROPOSED].
+- **Access:** Public route if authentication is selected. **Related:** Authentication decision Q-19.
+- **Navigation:** /login → workspace landing route [TBD]. **Primary Action:** Sign in.
+- **Above the fold:** sign-in method; credential/identity fields; authentication error.
+
+### B. Layout & Regions
+- Auth frame with product identity; sign-in form; support/forgot-password link; legal/help links [TBD].
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR01-01 | Identity field | Form | Email/username [TBD] | Input | Depends on auth provider | Invalid identity |
+| CMP-SCR01-02 | Secret field | Form | Password [TBD] | Input | Never persist/display secret | Invalid credentials |
+| CMP-SCR01-03 | Sign-in action | Form | Sign in | Input | Disabled while submitting | Auth error |
+| CMP-SCR01-04 | SSO action | Form | Continue with SSO [TBD] | Input | Only if SSO selected | Provider error |
+
+### D. Realistic Sample Data
+*No real credentials. Synthetic placeholder only.*
+
+| Identity | Secret | Result |
+|---|---|---|
+| user@example.test | [not displayed] | Valid user [sample] |
+| unknown@example.test | [not displayed] | Authentication rejected |
+| — | — | Required-field validation |
+
+### E. UI States
+- Default: sign-in form if auth enabled. Loading: submitting state. Empty: no identity entered.
+- Error: generic authentication failure without account enumeration. Success: redirect to allowed landing route.
+- Read-only/no permission: N/A for public sign-in; account lock state [TBD].
+
+### F. Interaction & Responsive Behavior
+- Password visibility toggle and password reset link [TBD].
+- Keyboard accessible; auth frame adapts to narrow viewports. Exact auth/session behavior TBD.
+
+## SCR-02 — Forgot Password [TBD pending authentication decision]
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page/Auth frame. **Design Mode:** EXPLORE [PROPOSED].
+- **Access:** Public only if password-based authentication is selected. **Related:** Q-19.
+- **Navigation:** SCR-01 → /forgot-password → reset flow [TBD].
+- **Primary Action:** Request reset. **Above the fold:** account identity field; privacy-safe response; return-to-login link.
+
+### B. Layout & Regions
+- Auth frame; short instructions; identity input; submit; return link. Reset token screen/route [TBD].
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR02-01 | Email/identity field | Form | Account email [TBD] | Input | Format validation | Invalid format |
+| CMP-SCR02-02 | Request reset | Form | Send reset instructions | Input | Rate-limit policy TBD | Generic response |
+| CMP-SCR02-03 | Return link | Footer | Back to login | Input | Route to SCR-01 | N/A |
+
+### D. Realistic Sample Data
+
+| Identity | UI response |
+|---|---|
+| user@example.test | If account exists, instructions will be sent |
+| invalid-email | Enter a valid email |
+| — | Required field |
+
+### E. UI States
+- Default: identity form. Loading: request pending. Empty: no identity.
+- Error: generic service/rate-limit message. Success: generic response that does not reveal account existence.
+- Read-only/no permission: N/A; password-reset availability TBD.
+
+### F. Interaction & Responsive Behavior
+- Do not reveal whether an account exists. Reset token expiry, delivery channel and MFA [TBD].
+- Responsive auth frame; keyboard accessible.
+
+## SCR-03 — Dashboard
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page. **Access:** authenticated/authorized roles [TBD].
+- **Related:** FR-02, FR-13, FR-20, FR-29, FR-34. **Navigation:** workspace landing → /dashboard.
+- **Primary Action:** Continue recent work or upload PDF.
+- **Above the fold:** recent documents; active/failed jobs; review-needed datasets.
+
+### B. Layout & Regions
+- Header; summary cards [PROPOSED]; recent documents; active jobs; review queue; recent exports. Metric definitions [TBD].
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR03-01 | Summary cards | Top | Documents/jobs/review/export counts | Display | Define count semantics before implementation | Loading/error |
+| CMP-SCR03-02 | Recent documents | Main | Latest documents | Display | Permission-scoped | Empty list |
+| CMP-SCR03-03 | Active jobs | Main | Running/failed jobs | Display | Persisted status only | MSG-11 |
+| CMP-SCR03-04 | Review queue | Main | Needs review | Display | Only authorized dataset records | Empty queue |
+
+### D. Realistic Sample Data
+
+| Metric | Example | Note |
+|---|---:|---|
+| Documents | 12 | Synthetic |
+| Jobs processing | 2 | Synthetic |
+| Needs review | 5 | Synthetic |
+| Failed jobs | 1 | Synthetic |
+
+### E. UI States
+- Default: role-scoped dashboard. Loading: card/list skeleton. Empty: first-run onboarding CTA.
+- Error: section-level error with retry. Success: refreshed data. Read-only: metrics and links only.
+
+### F. Interaction & Responsive Behavior
+- Cards navigate to filtered lists; no destructive action from dashboard.
+- Desktop grid; tablet 2-column; mobile stacking [TBD].
+
+## SCR-70 — Users & Roles
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page. **Access:** OWNER only [PROPOSED]; depends on Q-10/Q-19.
+- **Related:** FR-33. **Navigation:** Settings → /settings/users.
+- **Primary Action:** Invite/create user or change role [TBD].
+- **Above the fold:** user list; role/status; pending invitations.
+
+### B. Layout & Regions
+- Header/invite CTA; search/filter; user table; selected user detail/drawer; role assignment controls.
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR70-01 | User search | Toolbar | Name/email | Input | Permission-scoped | Empty results |
+| CMP-SCR70-02 | User table | Main | User, role, status, last active | Display | No sensitive auth metadata | Load error |
+| CMP-SCR70-03 | Role selector | Detail | Assign role | Input | Only approved roles | Invalid role |
+| CMP-SCR70-04 | Invite/deactivate | Actions | Invite / Disable | Input | Confirm and audit | Permission error |
+
+### D. Realistic Sample Data
+
+| User | Role | Status | Last active |
+|---|---|---|---|
+| editor@example.test | EDITOR [proposed] | ACTIVE | 2026-12-22 |
+| reviewer@example.test | REVIEWER [proposed] | INVITED | — |
+| owner@example.test | OWNER [proposed] | ACTIVE | 2026-12-21 |
+
+### E. UI States
+- Default: user list. Loading: skeleton table. Empty: no users besides owner.
+- Error: authorization/server error. Success: user/role update confirmed. Read-only/no permission: route denied.
+
+### F. Interaction & Responsive Behavior
+- Role changes require confirmation and audit record [PROPOSED].
+- Prevent removing the last owner [PROPOSED, needs PO approval].
+- Desktop table; tablet condensed; mobile [TBD].
+
+## SCR-71 — Processing History
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page. **Access:** authorized roles [TBD].
+- **Related:** FR-18, FR-29, FR-32, FR-34. **Navigation:** Administration → /history.
+- **Primary Action:** Find a past job/export/delivery.
+- **Above the fold:** date/status filters; resource type; searchable event/job history.
+
+### B. Layout & Regions
+- Header; filter toolbar; event/job table; detail panel with timeline and safe error summary.
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR71-01 | Date range | Toolbar | From/to | Input | Timezone display TBD | Invalid range |
+| CMP-SCR71-02 | Event filters | Toolbar | Job/export/delivery/admin | Input | Event taxonomy TBD | Empty result |
+| CMP-SCR71-03 | History table | Main | Time, actor, action, resource, outcome | Display | Actor/resource scope enforced | MSG-28 |
+| CMP-SCR71-04 | Event detail | Drawer | Stage/error/metadata | Display | Redact secrets and sensitive payloads | Missing event |
+
+### D. Realistic Sample Data
+
+| Time | Actor | Action | Resource | Outcome |
+|---|---|---|---|---|
+| 2026-12-22 10:00 | editor@example.test | START_JOB | JOB-001 | SUCCESS |
+| 2026-12-22 10:08 | system | VALIDATE_DATASET | DATASET-001 | WARNING |
+| 2026-12-22 10:15 | reviewer@example.test | APPROVE_REVISION | EX-001 | SUCCESS |
+
+### E. UI States
+- Default: newest permitted events. Loading: skeleton. Empty: no history in selected range.
+- Error: MSG-28. Success: updated results. Read-only/no permission: show only authorized event fields.
+
+### F. Interaction & Responsive Behavior
+- Filters apply server-side; event detail opens without exposing raw secrets.
+- Desktop table/detail; tablet stacks; mobile [TBD].
+
+## SCR-80 — Profile & Preferences
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page. **Access:** authenticated user [TBD].
+- **Related:** user/session and localization decisions Q-19/Q-20. **Navigation:** account menu → /profile.
+- **Primary Action:** Save preferences.
+- **Above the fold:** account identity; UI language/timezone; session/security settings if supported.
+
+### B. Layout & Regions
+- Header; account profile; preferences; session/security section [TBD].
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR80-01 | Display name | Profile | Display name | Input | Max length TBD | Inline validation |
+| CMP-SCR80-02 | UI language | Preferences | Language | Input | Supported locales TBD | Unsupported locale |
+| CMP-SCR80-03 | Timezone | Preferences | Timezone | Input | IANA timezone list [PROPOSED] | Invalid timezone |
+| CMP-SCR80-04 | Save preferences | Footer | Save | Input | Save only changed fields | Save error |
+
+### D. Realistic Sample Data
+
+| Preference | Example | Status |
+|---|---|---|
+| Display name | Content Editor | Sample |
+| UI language | vi-VN | TBD |
+| Timezone | Asia/Ho_Chi_Minh | Proposed |
+| Theme | Light | TBD |
+
+### E. UI States
+- Default: current profile/preferences. Loading: fetch/save. Empty: default values.
+- Error: invalid preference/save failure. Success: saved preferences. Read-only: fields disabled.
+
+### F. Interaction & Responsive Behavior
+- Locale/timezone changes apply after save [PROPOSED]; account email/password changes [TBD].
+- Responsive single-column settings layout.
+
+## SCR-81 — System Error Pages
+
+### A. Screen Info, Design Mode & Visual Hierarchy
+- **Type:** Full Page/system state. **Access:** system-generated.
+- **Related:** global error/session handling in SRS §1.3. **Navigation:** triggered by 403/404/500/session expiry.
+- **Primary Action:** Return to a safe route or sign in again if authentication is enabled.
+- **Above the fold:** error category; human-readable explanation; safe next action.
+
+### B. Layout & Regions
+- Minimal system shell; status illustration/icon [Design System TBD]; message; reference/correlation ID if available; safe navigation action.
+
+### C. UI Components & UI-Facing Rules
+
+| ID | Component / Type | Position | Label / Hint | Source | UI constraint | Visibility / Error |
+|---|---|---|---|---|---|---|
+| CMP-SCR81-01 | Error title | Main | Access denied / Not found / Server error | Display | No stack trace | Corresponding status |
+| CMP-SCR81-02 | Explanation | Main | What happened / next step | Display | No internal detail leakage | Safe message |
+| CMP-SCR81-03 | Reference ID | Main | Error reference | System-generated | Only if available | Copy support [TBD] |
+| CMP-SCR81-04 | Navigation action | Footer | Back / Dashboard / Sign in | Input | Destination must be safe | Session state |
+
+### D. Realistic Sample Data
+
+| Error | HTTP/status | Reference | User-facing message |
+|---|---|---|---|
+| Forbidden | 403 | ERR-403-A1 | You do not have permission to access this resource. |
+| Not found | 404 | ERR-404-B2 | The requested page could not be found. |
+| Server error | 500 | ERR-500-C3 | Something went wrong. Try again later. |
+
+### E. UI States
+- Default: render correct error category. Loading: N/A. Empty: N/A.
+- Error: avoid recursive error rendering. Success: safe navigation succeeds. Read-only/no permission: 403 explanation and return path.
+
+### F. Interaction & Responsive Behavior
+- Never display stack traces, secrets, SQL, file paths or raw provider payload.
+- Session-expired redirect behavior [TBD]. Responsive minimal layout.
+
+
 ## Screen Coverage Remaining
 
-The following registered screens still need full A–F specifications: SCR-01, SCR-02, SCR-03, SCR-70, SCR-71, SCR-80 and SCR-81. This annex is therefore partial, not UI-ready.
+All 21 screens in the Screen Registry now have A–F coverage across this annex and the SRS. Seven low-priority/authentication/admin screens above intentionally retain TBDs where product decisions are unresolved. A–F coverage does not mean the behaviors are PO-approved or implementation-ready.
