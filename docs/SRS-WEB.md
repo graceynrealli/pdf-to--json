@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.3  
+> **Phiên bản:** v0.4  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.3 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.4 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -42,7 +42,8 @@
 |---|---|---|---|---|
 | v0.1 | 02/01/2027 | Draft | Khởi tạo SRS Web từ BRD v0.2 và template Web | Toàn tài liệu |
 | v0.2 | 02/01/2027 | Draft | Đồng bộ trạng thái nền tảng Web; phân biệt ID module của SRS với BRD; bổ sung crosswalk và làm rõ giới hạn xác nhận export | 1, 2, 3, 6, 13 |
-| v0.3 | 02/01/2027 | Draft | Đồng bộ sitemap, Screen Registry, module detail và traceability về cùng 8 WEB-MOD; tách namespace SBR khỏi BRD BR | 1, 3, 6, 8, 13 |
+| v0.3 | 02/01/2027 | Draft | Đồng bộ sitemap, Screen Registry, module detail và traceability về cùng 8 WEB-MOD | 1, 3, 6, 13 |
+| v0.4 | 02/01/2027 | Draft | Tách namespace SBR khỏi BRD BR để loại bỏ ID collision | 1, 6, 8, 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -192,25 +193,23 @@ PDF-to-Learning Tool
 │  ├─ WEB-MOD-03 Processing
 │  │  ├─ SCR-30 Processing Configuration
 │  │  └─ SCR-31 Job Detail
+│  ├─ WEB-MOD-04 AI Providers & Generation
+│  │  └─ SCR-60 AI Provider Settings
 │  ├─ WEB-MOD-05 Exercise Review
 │  │  ├─ SCR-40 Exercise List
 │  │  └─ SCR-41 Exercise Editor/Review
 │  ├─ WEB-MOD-06 Export
 │  │  ├─ SCR-50 Export Center
 │  │  └─ SCR-51 Export Detail
-│  ├─ WEB-MOD-04 AI Providers & Generation
-│  │  ├─ SCR-60 AI Provider Settings
-│  ├─ WEB-MOD-07 API Integration
-│  │  └─ SCR-60 AI Provider Settings
 │  ├─ WEB-MOD-07 API Integration
 │  │  └─ SCR-61 Learning Platform Integration
-│  ├─ WEB-MOD-08 Administration
-│  │  ├─ SCR-70 Users & Roles
-│  │  ├─ SCR-71 Processing History
-│  │  └─ SCR-72 Rights & Usage Records
-│  └─ System
-│     ├─ SCR-80 Profile & Preferences
-│     └─ SCR-81 403 / 404 / 500 / Session Expired
+│  └─ WEB-MOD-08 Administration
+│     ├─ SCR-70 Users & Roles
+│     ├─ SCR-71 Processing History
+│     └─ SCR-72 Rights & Usage Records
+└─ System
+   ├─ SCR-80 Profile & Preferences
+   └─ SCR-81 403 / 404 / 500 / Session Expired
 ```
 
 Toàn bộ sitemap và danh sách màn hình trên là [PROPOSED]. Login, user management và RBAC phụ thuộc quyết định Q-10.
@@ -338,10 +337,10 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-01 | Upload PDF | Must | OWNER/EDITOR | File → validate → Document record | BR-01, BR-02 | SCR-11 | [PROPOSED] |
-| FR-02 | Xem danh sách tài liệu | Must | Authorized roles | Filter/query → list + status | BR-03 | SCR-10 | [PROPOSED] |
-| FR-03 | Xem chi tiết tài liệu | Must | Authorized roles | Document ID → metadata/status | BR-03 | SCR-12 | [PROPOSED] |
-| FR-04 | Xóa/archieve tài liệu | Should | OWNER/EDITOR | Document ID → policy check → state update | BR-04 | SCR-12 | [TBD] |
+| FR-01 | Upload PDF | Must | OWNER/EDITOR | File → validate → Document record | SBR-01, SBR-02 | SCR-11 | [PROPOSED] |
+| FR-02 | Xem danh sách tài liệu | Must | Authorized roles | Filter/query → list + status | SBR-03 | SCR-10 | [PROPOSED] |
+| FR-03 | Xem chi tiết tài liệu | Must | Authorized roles | Document ID → metadata/status | SBR-03 | SCR-12 | [PROPOSED] |
+| FR-04 | Xóa/archieve tài liệu | Should | OWNER/EDITOR | Document ID → policy check → state update | SBR-04 | SCR-12 | [TBD] |
 
 **Business Rules UI**
 - File không hợp lệ phải bị từ chối trước khi tạo processing job.
@@ -376,11 +375,11 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-05 | Trích xuất text/metadata | Must | System | PDF → parser → extracted content | BR-05 | SCR-20 | [PROPOSED] |
-| FR-06 | OCR khi cần | Must* | System | PDF pages → OCR → text + confidence | BR-05 | SCR-20 | [PROPOSED] |
-| FR-07 | Preview nội dung trích xuất | Must | EDITOR/REVIEWER | extracted content → preview | BR-06 | SCR-20 | [PROPOSED] |
-| FR-08 | Nhận diện Unit/Section | Must | System | extracted content → structure candidates | BR-07 | SCR-21 | [PROPOSED] |
-| FR-09 | Chỉnh sửa cấu trúc Unit/Section | Should | EDITOR | structure → edit → saved structure | BR-07 | SCR-21 | [PROPOSED] |
+| FR-05 | Trích xuất text/metadata | Must | System | PDF → parser → extracted content | SBR-05 | SCR-20 | [PROPOSED] |
+| FR-06 | OCR khi cần | Must* | System | PDF pages → OCR → text + confidence | SBR-05 | SCR-20 | [PROPOSED] |
+| FR-07 | Preview nội dung trích xuất | Must | EDITOR/REVIEWER | extracted content → preview | SBR-06 | SCR-20 | [PROPOSED] |
+| FR-08 | Nhận diện Unit/Section | Must | System | extracted content → structure candidates | SBR-07 | SCR-21 | [PROPOSED] |
+| FR-09 | Chỉnh sửa cấu trúc Unit/Section | Should | EDITOR | structure → edit → saved structure | SBR-07 | SCR-21 | [PROPOSED] |
 
 * OCR languages, scanned PDF support and OCR engine [TBD].
 
@@ -394,11 +393,11 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-10 | Chọn phạm vi xử lý | Must | EDITOR | Whole document / Unit / Section → scope | BR-08 | SCR-30 | [PROPOSED] |
-| FR-11 | Cấu hình bài tập | Must | EDITOR | language/type/count/difficulty → config | BR-09 | SCR-30 | [PROPOSED] |
-| FR-12 | Khởi chạy processing job | Must | EDITOR | config + source → job | BR-10 | SCR-30 | [PROPOSED] |
-| FR-13 | Theo dõi job | Must | Authorized roles | job ID → status/progress/log summary | BR-11 | SCR-31 | [PROPOSED] |
-| FR-14 | Retry/cancel job | Should | OWNER/EDITOR | job ID → eligibility check → state | BR-12 | SCR-31 | [PROPOSED] |
+| FR-10 | Chọn phạm vi xử lý | Must | EDITOR | Whole document / Unit / Section → scope | SBR-08 | SCR-30 | [PROPOSED] |
+| FR-11 | Cấu hình bài tập | Must | EDITOR | language/type/count/difficulty → config | SBR-09 | SCR-30 | [PROPOSED] |
+| FR-12 | Khởi chạy processing job | Must | EDITOR | config + source → job | SBR-10 | SCR-30 | [PROPOSED] |
+| FR-13 | Theo dõi job | Must | Authorized roles | job ID → status/progress/log summary | SBR-11 | SCR-31 | [PROPOSED] |
+| FR-14 | Retry/cancel job | Should | OWNER/EDITOR | job ID → eligibility check → state | SBR-12 | SCR-31 | [PROPOSED] |
 
 **Processing states đề xuất:** UPLOADED, EXTRACTING, EXTRACTED, STRUCTURING, READY_FOR_AI, PROCESSING, VALIDATING, NEEDS_REVIEW, APPROVED, EXPORTED; exceptional: FAILED, CANCELLED, BLOCKED_RIGHTS, REJECTED. Đây là state proposal kế thừa BRD; transition table chi tiết [TBD].
 
@@ -406,10 +405,10 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-15 | Quản lý provider config | Must | OWNER/INTEGRATION_ADMIN | provider/model/secret → validate/save | BR-13 | SCR-60 | [PROPOSED] |
-| FR-16 | Chọn provider/model cho job | Must | EDITOR | available provider/model → selected config | BR-13 | SCR-30 | [PROPOSED] |
-| FR-17 | Tạo/cấu trúc hóa exercise | Must | System | source + config + provider → draft dataset | BR-14 | SCR-31 | [PROPOSED] |
-| FR-18 | Ghi nhận AI execution metadata | Should | System | provider/model/prompt version/usage → execution record | BR-15 | SCR-31/SCR-71 | [PROPOSED] |
+| FR-15 | Quản lý provider config | Must | OWNER/INTEGRATION_ADMIN | provider/model/secret → validate/save | SBR-13 | SCR-60 | [PROPOSED] |
+| FR-16 | Chọn provider/model cho job | Must | EDITOR | available provider/model → selected config | SBR-13 | SCR-30 | [PROPOSED] |
+| FR-17 | Tạo/cấu trúc hóa exercise | Must | System | source + config + provider → draft dataset | SBR-14 | SCR-31 | [PROPOSED] |
+| FR-18 | Ghi nhận AI execution metadata | Should | System | provider/model/prompt version/usage → execution record | SBR-15 | SCR-31/SCR-71 | [PROPOSED] |
 
 **Multi-provider:** Hỗ trợ nhiều provider là [CONFIRMED] ở mức định hướng. Danh sách provider/model, fallback strategy, prompt editor, temperature/token parameters, chi phí và quota [TBD].
 
@@ -419,10 +418,10 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-19 | Validate canonical schema | Must | System | draft → schema validation → result | BR-16 | SCR-40 | [PROPOSED] |
-| FR-20 | Xem danh sách exercise | Must | Authorized roles | filters → exercise list | BR-17 | SCR-40 | [PROPOSED] |
-| FR-21 | Xem/chỉnh sửa exercise | Must | EDITOR/REVIEWER* | exercise → edit → new revision | BR-18 | SCR-41 | [PROPOSED] |
-| FR-22 | Approve/reject/request changes | Must | REVIEWER* | review decision → state transition | BR-19 | SCR-41 | [PROPOSED] |
+| FR-19 | Validate canonical schema | Must | System | draft → schema validation → result | SBR-16 | SCR-40 | [PROPOSED] |
+| FR-20 | Xem danh sách exercise | Must | Authorized roles | filters → exercise list | SBR-17 | SCR-40 | [PROPOSED] |
+| FR-21 | Xem/chỉnh sửa exercise | Must | EDITOR/REVIEWER* | exercise → edit → new revision | SBR-18 | SCR-41 | [PROPOSED] |
+| FR-22 | Approve/reject/request changes | Must | REVIEWER* | review decision → state transition | SBR-19 | SCR-41 | [PROPOSED] |
 
 * Quyền review/approval và separation of duties [TBD]. Approval gate chưa được PO duyệt.
 
@@ -437,13 +436,13 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-23 | Chọn dataset/Unit cần export | Must | EDITOR/OWNER | selection → export scope | BR-20 | SCR-50 | [PROPOSED] |
-| FR-24 | Chọn định dạng export | Must | User with permission | JSON/CSV/XLSX → export request | BR-21 | SCR-50 | [CONFIRMED] chọn một format cho mỗi export request |
-| FR-25 | Tạo JSON | Must | System | canonical dataset → JSON artifact | BR-22 | SCR-50 | [CONFIRMED] format; schema TBD |
-| FR-26 | Tạo CSV | Must | System | canonical dataset → CSV artifact | BR-23 | SCR-50 | [CONFIRMED] format; mapping TBD |
-| FR-27 | Tạo Excel XLSX | Must | System | canonical dataset → workbook | BR-24 | SCR-50 | [CONFIRMED] format; layout TBD |
-| FR-28 | Download export artifact | Must | Authorized user | artifact → download | BR-25 | SCR-51 | [PROPOSED] |
-| FR-29 | Xem lịch sử export | Should | Authorized user | export records → list/detail | BR-26 | SCR-51 | [PROPOSED] |
+| FR-23 | Chọn dataset/Unit cần export | Must | EDITOR/OWNER | selection → export scope | SBR-20 | SCR-50 | [PROPOSED] |
+| FR-24 | Chọn định dạng export | Must | User with permission | JSON/CSV/XLSX → export request | SBR-21 | SCR-50 | [CONFIRMED] chọn một format cho mỗi export request |
+| FR-25 | Tạo JSON | Must | System | canonical dataset → JSON artifact | SBR-22 | SCR-50 | [CONFIRMED] format; schema TBD |
+| FR-26 | Tạo CSV | Must | System | canonical dataset → CSV artifact | SBR-23 | SCR-50 | [CONFIRMED] format; mapping TBD |
+| FR-27 | Tạo Excel XLSX | Must | System | canonical dataset → workbook | SBR-24 | SCR-50 | [CONFIRMED] format; layout TBD |
+| FR-28 | Download export artifact | Must | Authorized user | artifact → download | SBR-25 | SCR-51 | [PROPOSED] |
+| FR-29 | Xem lịch sử export | Should | Authorized user | export records → list/detail | SBR-26 | SCR-51 | [PROPOSED] |
 
 **Exporter contract**
 - Canonical dataset là nguồn dữ liệu chuẩn [PROPOSED].
@@ -456,9 +455,9 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-30 | Cấu hình hệ thống đích | Should | OWNER/INTEGRATION_ADMIN | endpoint/auth/config → save | BR-27 | SCR-61 | [PROPOSED] |
-| FR-31 | Gửi dataset qua API | Should | Authorized user/system | approved/eligible dataset → delivery | BR-28 | SCR-51 | [CONFIRMED] direction; contract TBD |
-| FR-32 | Theo dõi delivery result | Should | Authorized user | request ID → status/response summary | BR-29 | SCR-51 | [PROPOSED] |
+| FR-30 | Cấu hình hệ thống đích | Should | OWNER/INTEGRATION_ADMIN | endpoint/auth/config → save | SBR-27 | SCR-61 | [PROPOSED] |
+| FR-31 | Gửi dataset qua API | Should | Authorized user/system | approved/eligible dataset → delivery | SBR-28 | SCR-51 | [CONFIRMED] direction; contract TBD |
+| FR-32 | Theo dõi delivery result | Should | Authorized user | request ID → status/response summary | SBR-29 | SCR-51 | [PROPOSED] |
 
 Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandbox and error mapping are all [TBD]. Không tạo endpoint giả định như thể đã tồn tại.
 
@@ -466,10 +465,10 @@ Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandb
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-33 | Quản lý user/role | Should | OWNER | user/role → access control | BR-30 | SCR-70 | [PROPOSED] |
-| FR-34 | Xem processing history | Should | Authorized roles | filters → audit/job history | BR-31 | SCR-71 | [PROPOSED] |
-| FR-35 | Ghi nhận rights/usage basis | Must* | EDITOR/OWNER | source/permission/evidence → rights record | BR-32 | SCR-72 | [PROPOSED] |
-| FR-36 | Kiểm tra rights trước distribution | Must* | System | rights record + target action → allow/block | BR-33 | SCR-50/SCR-61 | [PROPOSED] |
+| FR-33 | Quản lý user/role | Should | OWNER | user/role → access control | SBR-30 | SCR-70 | [PROPOSED] |
+| FR-34 | Xem processing history | Should | Authorized roles | filters → audit/job history | SBR-31 | SCR-71 | [PROPOSED] |
+| FR-35 | Ghi nhận rights/usage basis | Must* | EDITOR/OWNER | source/permission/evidence → rights record | SBR-32 | SCR-72 | [PROPOSED] |
+| FR-36 | Kiểm tra rights trước distribution | Must* | System | rights record + target action → allow/block | SBR-33 | SCR-50/SCR-61 | [PROPOSED] |
 
 * Quy tắc pháp lý, trách nhiệm xác nhận và bằng chứng chấp nhận phải được PO/chủ sở hữu nội dung chốt. Không coi checkbox tự khai là bằng chứng pháp lý đầy đủ.
 
@@ -545,39 +544,39 @@ Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy t
 
 | Rule ID | Nội dung | Trigger | Xử lý | Message | Ngoại lệ | Trạng thái |
 |---|---|---|---|---|---|---|
-| BR-01 | Chỉ tiếp nhận loại file được cho phép | Upload | Validate file signature/type | MSG-01 | PDF parser unsupported | [PROPOSED] |
-| BR-02 | Không khởi chạy job nếu file chưa upload thành công | Start processing | BE verifies document state | MSG-02 | Retry upload | [PROPOSED] |
-| BR-03 | Chỉ người có quyền mới xem/thao tác resource | Every request | FE guard + BE authorization | MSG-03 | Admin recovery path [TBD] | [PROPOSED] |
-| BR-04 | Không xóa dữ liệu đang được tham chiếu mà không xử lý dependency | Delete/archive | Dependency check | MSG-04 | Retention policy [TBD] | [PROPOSED] |
-| BR-05 | Extraction failure phải được ghi nhận theo stage | Extraction | Persist error and stage state | MSG-05 | Retry policy [TBD] | [PROPOSED] |
-| BR-06 | Low-confidence extraction cần được nhận diện | Preview/structuring | Show confidence/warning if available | MSG-06 | Confidence unavailable | [PROPOSED] |
-| BR-07 | Unit/Section có thể cần user correction | Structure review | Save structure revision | MSG-07 | No structure found | [PROPOSED] |
-| BR-08 | Job chỉ xử lý phạm vi đã chọn | Start job | Validate selected scope belongs to document | MSG-08 | Empty selection | [PROPOSED] |
-| BR-09 | Cấu hình bắt buộc phải hợp lệ trước khi chạy | Start job | Validate config | MSG-09 | Unsupported exercise type | [PROPOSED] |
-| BR-10 | Mỗi lần chạy có job identity riêng | Start job | Create job record | MSG-10 | Duplicate client submission [TBD] | [PROPOSED] |
-| BR-11 | Job status phản ánh stage thực tế, không giả lập phần trăm nếu không đo được | Job progress | Persist stage/status | MSG-11 | Long-running stage | [PROPOSED] |
-| BR-12 | Retry/cancel chỉ áp dụng khi state cho phép | Retry/cancel | State transition validation | MSG-12 | Provider still running [TBD] | [PROPOSED] |
-| BR-13 | Provider secrets không được trả về browser | Save/view provider | Secret storage server-side; masked read | MSG-13 | Secret rotation | [PROPOSED] |
-| BR-14 | AI output là draft cho tới khi policy approval được xác nhận | Generation complete | Persist draft state | MSG-14 | Export draft policy [TBD] | [PROPOSED] |
-| BR-15 | Lưu metadata cần thiết để truy vết AI execution | AI call | Record provider/model/config version/usage if available | MSG-15 | Provider lacks usage metrics | [PROPOSED] |
-| BR-16 | Dataset phải qua structural validation trước trạng thái eligible | Validate | Schema and referential checks | MSG-16 | Manual override policy [TBD] | [PROPOSED] |
-| BR-17 | Exercise list chỉ hiển thị resource user được phép truy cập | List | Apply authorization/data scope | MSG-03 | Single-user mode [TBD] | [PROPOSED] |
-| BR-18 | Chỉnh sửa exercise phải tạo revision hoặc lưu audit trail | Save edit | Persist version/history | MSG-17 | Draft autosave [TBD] | [PROPOSED] |
-| BR-19 | Approval decision phải có actor/time/version | Approve/reject | Persist immutable review record | MSG-18 | Self-approval policy [TBD] | [PROPOSED] |
-| BR-20 | Export chỉ lấy đúng dataset/scope user chọn | Export | Resolve immutable dataset snapshot | MSG-19 | Partial export [TBD] | [PROPOSED] |
-| BR-21 | Người dùng có thể chọn JSON, CSV hoặc XLSX | Export setup | Validate selected format | MSG-20 | Multi-select export [TBD] | [CONFIRMED] format choice; multiple simultaneous formats TBD |
-| BR-22 | JSON exporter tuân theo canonical schema đã duyệt | JSON export | Serialize canonical dataset | MSG-21 | Schema version compatibility [TBD] | [PROPOSED] |
-| BR-23 | CSV exporter phải có mapping rõ cho field phức hợp | CSV export | Apply approved column mapping | MSG-22 | Nested data mapping TBD | [PROPOSED] |
-| BR-24 | XLSX exporter phải có workbook layout được duyệt | XLSX export | Apply approved sheet/column layout | MSG-23 | Sheet layout TBD | [PROPOSED] |
-| BR-25 | Download phải kiểm tra quyền và thời hạn artifact | Download | Signed/authorized download [TBD] | MSG-24 | Expired artifact | [PROPOSED] |
-| BR-26 | Export history phải truy được actor, dataset, format và kết quả | Export complete | Persist export record | MSG-25 | Retention TBD | [PROPOSED] |
-| BR-27 | Integration credentials được bảo vệ và không hiển thị lại dạng plaintext | Save/view integration | Server-side secret storage | MSG-13 | Secret rotation | [PROPOSED] |
-| BR-28 | API delivery tuân theo contract đã thống nhất | Send to LMS | Validate payload/auth/idempotency | MSG-26 | Contract not defined | [TBD] |
-| BR-29 | Delivery result phải phân biệt success, failure, pending | Delivery callback/response | Persist delivery status | MSG-27 | Async callback TBD | [PROPOSED] |
-| BR-30 | User/role changes phải được authorization và audit | Admin action | Verify owner/admin policy | MSG-03 | RBAC model TBD | [PROPOSED] |
-| BR-31 | Processing history phải có khả năng truy vết stage và lỗi | History view | Query job/audit events | MSG-28 | Log retention TBD | [PROPOSED] |
-| BR-32 | Rights metadata phải được lưu theo tài liệu và evidence policy | Rights update | Persist rights record | MSG-29 | Evidence standard TBD | [PROPOSED] |
-| BR-33 | Distribution action phải áp dụng rights policy đã được PO/pháp lý duyệt | Export/API | Rights gate | MSG-30 | Internal use policy TBD | [PROPOSED] |
+| SBR-01 | Chỉ tiếp nhận loại file được cho phép | Upload | Validate file signature/type | MSG-01 | PDF parser unsupported | [PROPOSED] |
+| SBR-02 | Không khởi chạy job nếu file chưa upload thành công | Start processing | BE verifies document state | MSG-02 | Retry upload | [PROPOSED] |
+| SBR-03 | Chỉ người có quyền mới xem/thao tác resource | Every request | FE guard + BE authorization | MSG-03 | Admin recovery path [TBD] | [PROPOSED] |
+| SBR-04 | Không xóa dữ liệu đang được tham chiếu mà không xử lý dependency | Delete/archive | Dependency check | MSG-04 | Retention policy [TBD] | [PROPOSED] |
+| SBR-05 | Extraction failure phải được ghi nhận theo stage | Extraction | Persist error and stage state | MSG-05 | Retry policy [TBD] | [PROPOSED] |
+| SBR-06 | Low-confidence extraction cần được nhận diện | Preview/structuring | Show confidence/warning if available | MSG-06 | Confidence unavailable | [PROPOSED] |
+| SBR-07 | Unit/Section có thể cần user correction | Structure review | Save structure revision | MSG-07 | No structure found | [PROPOSED] |
+| SBR-08 | Job chỉ xử lý phạm vi đã chọn | Start job | Validate selected scope belongs to document | MSG-08 | Empty selection | [PROPOSED] |
+| SBR-09 | Cấu hình bắt buộc phải hợp lệ trước khi chạy | Start job | Validate config | MSG-09 | Unsupported exercise type | [PROPOSED] |
+| SBR-10 | Mỗi lần chạy có job identity riêng | Start job | Create job record | MSG-10 | Duplicate client submission [TBD] | [PROPOSED] |
+| SBR-11 | Job status phản ánh stage thực tế, không giả lập phần trăm nếu không đo được | Job progress | Persist stage/status | MSG-11 | Long-running stage | [PROPOSED] |
+| SBR-12 | Retry/cancel chỉ áp dụng khi state cho phép | Retry/cancel | State transition validation | MSG-12 | Provider still running [TBD] | [PROPOSED] |
+| SBR-13 | Provider secrets không được trả về browser | Save/view provider | Secret storage server-side; masked read | MSG-13 | Secret rotation | [PROPOSED] |
+| SBR-14 | AI output là draft cho tới khi policy approval được xác nhận | Generation complete | Persist draft state | MSG-14 | Export draft policy [TBD] | [PROPOSED] |
+| SBR-15 | Lưu metadata cần thiết để truy vết AI execution | AI call | Record provider/model/config version/usage if available | MSG-15 | Provider lacks usage metrics | [PROPOSED] |
+| SBR-16 | Dataset phải qua structural validation trước trạng thái eligible | Validate | Schema and referential checks | MSG-16 | Manual override policy [TBD] | [PROPOSED] |
+| SBR-17 | Exercise list chỉ hiển thị resource user được phép truy cập | List | Apply authorization/data scope | MSG-03 | Single-user mode [TBD] | [PROPOSED] |
+| SBR-18 | Chỉnh sửa exercise phải tạo revision hoặc lưu audit trail | Save edit | Persist version/history | MSG-17 | Draft autosave [TBD] | [PROPOSED] |
+| SBR-19 | Approval decision phải có actor/time/version | Approve/reject | Persist immutable review record | MSG-18 | Self-approval policy [TBD] | [PROPOSED] |
+| SBR-20 | Export chỉ lấy đúng dataset/scope user chọn | Export | Resolve immutable dataset snapshot | MSG-19 | Partial export [TBD] | [PROPOSED] |
+| SBR-21 | Người dùng có thể chọn JSON, CSV hoặc XLSX | Export setup | Validate selected format | MSG-20 | Multi-select export [TBD] | [CONFIRMED] format choice; multiple simultaneous formats TBD |
+| SBR-22 | JSON exporter tuân theo canonical schema đã duyệt | JSON export | Serialize canonical dataset | MSG-21 | Schema version compatibility [TBD] | [PROPOSED] |
+| SBR-23 | CSV exporter phải có mapping rõ cho field phức hợp | CSV export | Apply approved column mapping | MSG-22 | Nested data mapping TBD | [PROPOSED] |
+| SBR-24 | XLSX exporter phải có workbook layout được duyệt | XLSX export | Apply approved sheet/column layout | MSG-23 | Sheet layout TBD | [PROPOSED] |
+| SBR-25 | Download phải kiểm tra quyền và thời hạn artifact | Download | Signed/authorized download [TBD] | MSG-24 | Expired artifact | [PROPOSED] |
+| SBR-26 | Export history phải truy được actor, dataset, format và kết quả | Export complete | Persist export record | MSG-25 | Retention TBD | [PROPOSED] |
+| SBR-27 | Integration credentials được bảo vệ và không hiển thị lại dạng plaintext | Save/view integration | Server-side secret storage | MSG-13 | Secret rotation | [PROPOSED] |
+| SBR-28 | API delivery tuân theo contract đã thống nhất | Send to LMS | Validate payload/auth/idempotency | MSG-26 | Contract not defined | [TBD] |
+| SBR-29 | Delivery result phải phân biệt success, failure, pending | Delivery callback/response | Persist delivery status | MSG-27 | Async callback TBD | [PROPOSED] |
+| SBR-30 | User/role changes phải được authorization và audit | Admin action | Verify owner/admin policy | MSG-03 | RBAC model TBD | [PROPOSED] |
+| SBR-31 | Processing history phải có khả năng truy vết stage và lỗi | History view | Query job/audit events | MSG-28 | Log retention TBD | [PROPOSED] |
+| SBR-32 | Rights metadata phải được lưu theo tài liệu và evidence policy | Rights update | Persist rights record | MSG-29 | Evidence standard TBD | [PROPOSED] |
+| SBR-33 | Distribution action phải áp dụng rights policy đã được PO/pháp lý duyệt | Export/API | Rights gate | MSG-30 | Internal use policy TBD | [PROPOSED] |
 
 ### 8.2. Message Catalog
 
@@ -714,20 +713,20 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 
 | BRD Req | Module | SRS FR | Rule | Screen | AC | Trạng thái |
 |---|---|---|---|---|---|---|
-| REQ-01/02 | WEB-MOD-01 | FR-01..04 | BR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
-| REQ-03 | WEB-MOD-02 | FR-05..07 | BR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
-| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | BR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
-| REQ-06 | WEB-MOD-03 | FR-11 | BR-09 | SCR-30 | AC-08 | [PROPOSED] |
-| REQ-07 | WEB-MOD-04 | FR-15..18 | BR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17..18 | BR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | BR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
-| REQ-11 | WEB-MOD-06 | FR-24..25 | BR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-24/26 | BR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | WEB-MOD-06 | FR-24/27 | BR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
-| REQ-14 | WEB-MOD-06 | FR-24 | BR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
-| REQ-15 | WEB-MOD-07 | FR-30..32 | BR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
-| REQ-16 | WEB-MOD-08 | FR-35..36 | BR-32..33 | SCR-72/SCR-50 | AC-23 | [PROPOSED] |
-| REQ-17 | WEB-MOD-08 | FR-34 | BR-31 | SCR-71 | [TBD] | [PROPOSED] |
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
+| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
+| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
+| REQ-07 | WEB-MOD-04 | FR-15..18 | SBR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
+| REQ-08 | WEB-MOD-04 | FR-17..18 | SBR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
+| REQ-11 | WEB-MOD-06 | FR-24..25 | SBR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-24/26 | SBR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-24/27 | SBR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
+| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23 | [PROPOSED] |
+| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | [TBD] | [PROPOSED] |
 
 ### 13.2. Open Questions / Assumption Tracker
 
@@ -821,4 +820,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.3 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.4 (DRAFT / IN REVIEW).**
