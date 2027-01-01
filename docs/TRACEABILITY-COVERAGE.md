@@ -1,0 +1,109 @@
+# PDF-to-Learning Tool — Requirements Traceability & Coverage
+
+> **Version:** v0.1 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
+> **Source:** BRD v0.2, SRS Web v0.8.  
+> **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
+
+## 1. Coverage summary
+
+| Coverage dimension | Result | Interpretation |
+|---|---:|---|
+| BRD business requirements | 17/17 | Each REQ has a row in the SRS traceability matrix |
+| SRS functional requirements | 36/36 | Every FR maps to at least one AC |
+| Acceptance criteria | 36/36 | AC-01..AC-36 are present |
+| Registered screens | 21/21 | A-F specifications are linked from SRS and detailed in screen annex |
+| PO approval | 0/1 | BRD/SRS remain DRAFT / IN REVIEW; no PO approval recorded |
+| Runtime verification | 0 | No code/runtime implementation was part of this documentation audit |
+
+**Important:** “FR has at least one AC” does not mean the FR has complete Happy, Validation, Permission and Edge/Retry coverage. ACs remain [PROPOSED] and have not been executed.
+
+## 2. BRD REQ → SRS mapping
+
+| BRD REQ | SRS Web Module | SRS FR | SRS Rule | Screen | AC | Status |
+|---|---|---|---|---|---|---|
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
+| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
+| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
+| REQ-07 | WEB-MOD-04 | FR-15..18 | SBR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
+| REQ-08 | WEB-MOD-04 | FR-17..18 | SBR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
+| REQ-11 | WEB-MOD-06 | FR-24..25 | SBR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-24/26 | SBR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-24/27 | SBR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
+| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [PROPOSED] |
+| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
+
+## 3. FR → SBR → Screen → AC coverage
+
+| FR | SRS module | Function | SRS rule | Screen | AC | AC types currently represented |
+|---|---|---|---|---|---|---|
+| FR-01 | WEB-MOD-01 — Document Intake & Management | Upload PDF | SBR-01, SBR-02 | SCR-11 | AC-01, AC-02, AC-03 | Happy, Validation, Permission |
+| FR-02 | WEB-MOD-01 — Document Intake & Management | Xem danh sách tài liệu | SBR-03 | SCR-10 | AC-04 | Happy |
+| FR-03 | WEB-MOD-01 — Document Intake & Management | Xem chi tiết tài liệu | SBR-03 | SCR-12 | AC-24 | Happy |
+| FR-04 | WEB-MOD-01 — Document Intake & Management | Xóa/archieve tài liệu | SBR-04 | SCR-12 | AC-25 | Validation/Edge |
+| FR-05 | WEB-MOD-02 — PDF Extraction & Document Structuring | Trích xuất text/metadata | SBR-05 | SCR-20 | AC-05 | Happy |
+| FR-06 | WEB-MOD-02 — PDF Extraction & Document Structuring | OCR khi cần | SBR-05 | SCR-20 | AC-06 | Edge |
+| FR-07 | WEB-MOD-02 — PDF Extraction & Document Structuring | Preview nội dung trích xuất | SBR-06 | SCR-20 | AC-26 | Happy |
+| FR-08 | WEB-MOD-02 — PDF Extraction & Document Structuring | Nhận diện Unit/Section | SBR-07 | SCR-21 | AC-07 | Happy |
+| FR-09 | WEB-MOD-02 — PDF Extraction & Document Structuring | Chỉnh sửa cấu trúc Unit/Section | SBR-07 | SCR-21 | AC-07 | Happy |
+| FR-10 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Chọn phạm vi xử lý | SBR-08 | SCR-30 | AC-08 | Validation |
+| FR-11 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Cấu hình bài tập | SBR-09 | SCR-30 | AC-08 | Validation |
+| FR-12 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Khởi chạy processing job | SBR-10 | SCR-30 | AC-09 | Permission |
+| FR-13 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Theo dõi job | SBR-11 | SCR-31 | AC-10 | Happy |
+| FR-14 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Retry/cancel job | SBR-12 | SCR-31 | AC-11 | Edge |
+| FR-15 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Quản lý provider config | SBR-13 | SCR-60 | AC-12 | Security |
+| FR-16 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Chọn provider/model cho job | SBR-13 | SCR-30 | AC-27 | Validation |
+| FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Tạo/cấu trúc hóa exercise | SBR-14 | SCR-31 | AC-13, AC-14 | Happy, Edge |
+| FR-18 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Ghi nhận AI execution metadata | SBR-15 | SCR-31/SCR-71 | AC-28 | Edge/Audit |
+| FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema | SBR-16 | SCR-40 | AC-15 | Validation |
+| FR-20 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem danh sách exercise | SBR-17 | SCR-40 | AC-29 | Permission |
+| FR-21 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem/chỉnh sửa exercise | SBR-18 | SCR-41 | AC-16 | Permission |
+| FR-22 | WEB-MOD-05 — Validation, Exercise Review & Approval | Approve/reject/request changes | SBR-19 | SCR-41 | AC-17 | Happy |
+| FR-23 | WEB-MOD-06 — Multi-format Export | Chọn dataset/Unit cần export | SBR-20 | SCR-50 | AC-30 | Validation |
+| FR-24 | WEB-MOD-06 — Multi-format Export | Chọn định dạng export | SBR-21 | SCR-50 | AC-18 | Happy |
+| FR-25 | WEB-MOD-06 — Multi-format Export | Tạo JSON | SBR-22 | SCR-50 | AC-18 | Happy |
+| FR-26 | WEB-MOD-06 — Multi-format Export | Tạo CSV | SBR-23 | SCR-50 | AC-19 | Edge |
+| FR-27 | WEB-MOD-06 — Multi-format Export | Tạo Excel XLSX | SBR-24 | SCR-50 | AC-20 | Happy |
+| FR-28 | WEB-MOD-06 — Multi-format Export | Download export artifact | SBR-25 | SCR-51 | AC-21 | Permission |
+| FR-29 | WEB-MOD-06 — Multi-format Export | Xem lịch sử export | SBR-26 | SCR-51 | AC-31 | Happy |
+| FR-30 | WEB-MOD-07 — API Integration | Cấu hình hệ thống đích | SBR-27 | SCR-61 | AC-32 | Security |
+| FR-31 | WEB-MOD-07 — API Integration | Gửi dataset qua API | SBR-28 | SCR-51 | AC-22 | Integration |
+| FR-32 | WEB-MOD-07 — API Integration | Theo dõi delivery result | SBR-29 | SCR-51 | AC-33 | Integration/Edge |
+| FR-33 | WEB-MOD-08 — User, History & Rights Administration | Quản lý user/role | SBR-30 | SCR-70 | AC-34 | Permission |
+| FR-34 | WEB-MOD-08 — User, History & Rights Administration | Xem processing history | SBR-31 | SCR-71 | AC-35 | Permission/Audit |
+| FR-35 | WEB-MOD-08 — User, History & Rights Administration | Ghi nhận rights/usage basis | SBR-32 | SCR-72 | AC-36 | Validation/Rights |
+| FR-36 | WEB-MOD-08 — User, History & Rights Administration | Kiểm tra rights trước distribution | SBR-33 | SCR-50/SCR-61 | AC-23 | Rights |
+
+## 4. Remaining test-coverage gaps
+
+The following are coverage categories to review, not proof of product defects:
+
+- FR-02, FR-03, FR-05, FR-07, FR-08, FR-09, FR-13, FR-22, FR-24, FR-25, FR-27, FR-29 currently have no separately identified Permission/negative AC in the current matrix.
+- FR-04, FR-06, FR-14, FR-17, FR-19, FR-26, FR-32 have edge/validation coverage, but retry/recovery behavior is not fully specified.
+- FR-10/FR-11 have validation coverage; a distinct successful configuration AC is not yet separated.
+- FR-16 has provider availability validation, but positive provider selection is not separately tested.
+- FR-18 has metadata/audit coverage; provider-specific missing usage metrics and partial metadata behavior remain TBD.
+- FR-30/FR-31/FR-32 require target API contract before meaningful contract-level test cases can be finalized.
+- FR-33/FR-34 depend on the unresolved authentication and RBAC model.
+- FR-35/FR-36 depend on rights evidence and distribution policy decisions.
+
+## 5. Orphan and ambiguity checks
+
+- **BRD REQ without SRS mapping:** none detected in current 17-row traceability table.
+- **SRS FR without AC:** none detected by ID mapping; 36/36 have at least one AC reference.
+- **Screen without A-F annex entry:** none detected; 21/21 registered screens are covered.
+- **SRS rule namespace:** detailed rules use SBR-xx; BR-xx remains reserved for BRD.
+- **Module namespace:** SRS uses WEB-MOD-xx; BRD uses MOD-xx with an explicit crosswalk.
+- **Unresolved behavior:** retained as [TBD]/[PROPOSED], not silently resolved.
+
+## 6. Next verification
+
+1. Add explicit Happy/Validation/Permission/Edge coverage for each FR according to applicability.
+2. Review AC wording for objective, observable outcomes and test data.
+3. Resolve PO decisions that change behavior, then update traceability.
+4. After SRS approval and implementation authorization, derive executable test cases and runtime evidence.
+
+**Approval:** This matrix is a draft analysis artifact. It does not approve BRD/SRS or authorize implementation.
