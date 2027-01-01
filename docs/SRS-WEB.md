@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.8  
+> **Phiên bản:** v0.9  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.8 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.9 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -47,7 +47,8 @@
 | v0.5 | 02/01/2027 | Draft | Bổ sung User Flow và Status Lifecycle đề xuất cho 8 WEB-MOD | 6 |
 | v0.6 | 02/01/2027 | Draft | Liên kết phụ lục Screen Specification A-F cho 14 màn hình ưu tiên | 6.9 |
 | v0.7 | 02/01/2027 | Draft | Hoàn thiện A-F coverage cho toàn bộ 21 màn hình trong Screen Registry | 6.9 |
-| v0.8 | 02/01/2027 | Draft | Bổ sung AC-24..AC-36 để mọi FR-01..FR-36 có ít nhất một AC; cập nhật traceability | 12, 13 |
+| v0.8 | 02/01/2027 | Draft | Bổ sung AC-24..AC-36 để mọi FR-01..FR-36 có ít nhất một AC | 12, 13 |
+| v0.9 | 02/01/2027 | Draft | Sửa mapping REQ→FR/SBR/AC để không gán trùng hoặc gán sai phạm vi yêu cầu | 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -948,18 +949,18 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 
 | BRD Req | Module | SRS FR | Rule | Screen | AC | Trạng thái |
 |---|---|---|---|---|---|---|
-| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
-| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04, AC-24..25 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26 | [PROPOSED] |
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
-| REQ-07 | WEB-MOD-04 | FR-15..18 | SBR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17..18 | SBR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
-| REQ-11 | WEB-MOD-06 | FR-24..25 | SBR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-24/26 | SBR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | WEB-MOD-06 | FR-24/27 | SBR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
-| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
-| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
+| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [PROPOSED] |
+| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
+| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; contract TBD |
 | REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [PROPOSED] |
 | REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
 
@@ -1055,4 +1056,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.8 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.9 (DRAFT / IN REVIEW).**
