@@ -17,7 +17,7 @@ Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requiremen
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `86e55c7a7c7fb8ece614537eab95f214a49361eb` |
 | `docs/TRACEABILITY-COVERAGE.md` | v0.1 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped | `d181225c8613d59a83f3f0faf85df869134e257e` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | PROPOSED / PENDING PO REVIEW | `c3abba0639349fdaefbbe2187a6461e5b95cd20c` |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.1 | IN PROGRESS | `1f0228bf55d2e3de497054d7b49b7e2bb0770279` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.1 | IN PROGRESS | `6caa5399524e5ff005556c7b640f48a9147b2f6c` |
 | `docs/WORKLOG.md` | v0.1 | ACTIVE | `3776de575b270a163f7fd9f8043bb9c138861fcd` |
 
 ## Confirmed decisions
