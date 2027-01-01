@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2 và SRS Web v0.6 trên nhánh `main`, đối chiếu với các template được cung cấp trong conversation.  
+> **Phạm vi:** BRD v0.2 và SRS Web v0.9 trên nhánh `main`, đối chiếu với các template được cung cấp trong conversation.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -21,7 +21,7 @@
 | AUD-001 | High | BRD còn ghi Platform là TBD dù người dùng đã xác nhận Web | BRD mục 0.1, 7.1, Q-01 không nhất quán với SRS và quyết định ngày 02/01/2027 | Đồng bộ Web [CONFIRMED], đóng Q-01, ghi DEC-09 | FIXED |
 | AUD-002 | High | BRD và SRS dùng chung namespace `MOD-xx` nhưng phân rã khác nhau | BRD có 12 business modules; SRS có 8 Web modules. Dễ gây nhầm lẫn khi trace FR, API, test và backlog | Đổi mã module SRS thành `WEB-MOD-xx`; thêm crosswalk tới BRD `MOD-xx`; đồng bộ sitemap, registry và module detail | FIXED |
 | AUD-003 | High | SRS chưa hoàn thành các phần đặc tả UI-Ready bắt buộc của template Web | Template yêu cầu User Flow, Status Lifecycle, FR, UI Rules và Screen Specification A-F. User Flow/Status Lifecycle đã có cho 8 module; A-F mới bao phủ 14/21 màn hình | Hoàn thiện module-by-module và screen-by-screen; mục chưa có dữ liệu phải ghi TBD/N/A có lý do | OPEN |
-| AUD-004 | Medium | Traceability BRD REQ → SRS module/FR cần rà từng dòng sau khi sửa module crosswalk | Crosswalk BRD MOD ↔ SRS WEB-MOD đã được chuẩn hóa; mapping REQ/FR/AC vẫn cần kiểm tra đầy đủ | Rà từng REQ/FR/AC và phát hiện orphan/ambiguous mapping | IN PROGRESS |
+| AUD-004 | Medium | Traceability BRD REQ → SRS module/FR/AC cần được kiểm tra sau khi chuẩn hóa module crosswalk | Traceability matrix đã map đủ REQ-01..17; coverage annex xác nhận FR-01..36 đều có ít nhất một AC và không phát hiện orphan ID | Duy trì coverage matrix khi thay đổi requirement; tiếp tục kiểm tra chất lượng nội dung AC | FIXED (ID mapping); AC depth remains open |
 | AUD-005 | Medium | Xác nhận chọn định dạng export có nguy cơ bị hiểu thành chọn nhiều định dạng cùng lúc | User xác nhận có option chọn định dạng; chưa xác nhận multi-select trong cùng một request. BRD phụ lục và SRS có một số câu dùng số nhiều | Giữ chọn format là confirmed; multi-format cùng request là TBD | FIXED |
 | AUD-006 | Medium | Approval và rights gate vẫn là đề xuất, không phải baseline đã duyệt | BRD Q-09 và Q-16; SRS AC-23 còn TBD. Không đủ cơ sở khóa export policy | Giữ PROPOSED/TBD; đưa thành quyết định PO theo nhóm, không tự triển khai | OPEN |
 | AUD-007 | Medium | User model/authentication và RBAC chưa được xác nhận | BRD Q-10; SRS Q-19; role catalog và permission matrix mới là đề xuất | Giữ các role/permission là PROPOSED; không coi login/RBAC là confirmed | OPEN |
@@ -59,7 +59,7 @@ Không được suy ra các điểm sau là confirmed: danh sách exercise types
 |---|---|---|---|
 | 1 | SRS Template Coverage | Tất cả heading bắt buộc của Template v2.2 có nội dung hoặc TBD/N/A có lý do | Documentation only |
 | 2 | Module & Screen Specs | Mỗi WEB-MOD có flow, lifecycle, FR, UI rules; mỗi SCR có A-F | Documentation only |
-| 3 | Traceability & Test Coverage | Mọi BRD REQ map tới SRS FR, BR, Screen/API/Job và AC; không có orphan ID | Documentation only |
+| 3 | Traceability & Test Coverage | 17/17 REQ map; 36/36 FR có AC; 21/21 screen có A-F | Initial mapping matrix created in `docs/TRACEABILITY-COVERAGE.md`; test-type depth remains open |
 | 4 | PO Decision Pack | Câu hỏi được gom theo chủ đề, có options, impact, recommendation và trạng thái | CREATED — `docs/PO-DECISION-PACK.md`; PROPOSED only, không tự chốt |
 | 5 | Baseline Readiness Review | Không còn ID collision, status contradiction hoặc untracked TBD; PO approval vẫn tách biệt | No coding / no DB / no API implementation / no deploy |
 
