@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.5  
+> **Phiên bản:** v0.6  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.5 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.6 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -45,6 +45,7 @@
 | v0.3 | 02/01/2027 | Draft | Đồng bộ sitemap, Screen Registry, module detail và traceability về cùng 8 WEB-MOD | 1, 3, 6, 13 |
 | v0.4 | 02/01/2027 | Draft | Tách namespace SBR khỏi BRD BR để loại bỏ ID collision | 1, 6, 8, 13 |
 | v0.5 | 02/01/2027 | Draft | Bổ sung User Flow và Status Lifecycle đề xuất cho 8 WEB-MOD | 6 |
+| v0.6 | 02/01/2027 | Draft | Liên kết phụ lục Screen Specification A-F cho 14 màn hình ưu tiên | 6.9 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -687,6 +688,12 @@ Authentication, single-user/multi-user, authority to confirm rights and legal ev
 
 ---
 
+## 6.9. Screen Specification Annex (Template 6.5.x A–F)
+
+Detailed A–F specifications for priority screens are maintained in the companion document [SRS-WEB-SCREEN-SPECS.md](./SRS-WEB-SCREEN-SPECS.md). The annex currently covers 14 screens: SCR-10, SCR-11, SCR-12, SCR-20, SCR-21, SCR-30, SCR-31, SCR-40, SCR-41, SCR-50, SCR-51, SCR-60, SCR-61 and SCR-72.
+
+The following registered screens still need full A–F specifications: SCR-01, SCR-02, SCR-03, SCR-70, SCR-71, SCR-80 and SCR-81. The screen annex is part of the SRS documentation set; it is partial and does not make the SRS UI-ready.
+
 # TẦNG 3: ĐẶC TẢ KỸ THUẬT SÂU
 
 ## 7. Data Specification
@@ -1033,4 +1040,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.5 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.6 (DRAFT / IN REVIEW).**
