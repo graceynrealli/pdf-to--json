@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.1  
+> **Phiên bản:** v0.2  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,14 +33,15 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.1 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.2 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
 
 | Phiên bản | Ngày | Người sửa | Nội dung thay đổi | Mục bị ảnh hưởng |
 |---|---|---|---|---|
-| v0.1 | 02/01/2027 | Draft | Khởi tạo SRS Web từ BRD v0.2 và template Web; bổ sung phân rã màn hình, FR, data, rules, API, jobs, AC và open questions | Toàn tài liệu |
+| v0.1 | 02/01/2027 | Draft | Khởi tạo SRS Web từ BRD v0.2 và template Web | Toàn tài liệu |
+| v0.2 | 02/01/2027 | Draft | Đồng bộ trạng thái nền tảng Web; phân biệt ID module của SRS với BRD; bổ sung crosswalk và làm rõ giới hạn xác nhận export | 1, 2, 3, 6, 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -147,7 +148,7 @@ KPI và target định lượng: [TBD].
 - [CONFIRMED] Công cụ độc lập, không phải module nhúng trong LMS.
 - [CONFIRMED] Hỗ trợ triển khai local và server.
 - [CONFIRMED] Hỗ trợ nhiều AI provider.
-- [CONFIRMED] Có định hướng đầu ra JSON, CSV, Excel (.xlsx), cho phép chọn định dạng.
+- [CONFIRMED] Có định hướng đầu ra JSON, CSV, Excel (.xlsx), cho phép chọn một định dạng cho mỗi export request.
 - [CONFIRMED] Có định hướng tích hợp hệ thống học tập qua API.
 - [PROPOSED] Upload/quản lý PDF, extraction/OCR, nhận diện Unit/Section.
 - [PROPOSED] AI generation/structuring, validation, human review, rights control, lịch sử xử lý.
@@ -180,26 +181,26 @@ PDF-to-Learning Tool
 │  └─ SCR-02 Forgot Password
 ├─ Workspace
 │  ├─ SCR-03 Dashboard
-│  ├─ MOD-01 Documents
+│  ├─ WEB-MOD-01 Documents
 │  │  ├─ SCR-10 Document List
 │  │  ├─ SCR-11 Upload PDF
 │  │  └─ SCR-12 Document Detail
-│  ├─ MOD-02 Extraction & Structure
+│  ├─ WEB-MOD-02 Extraction & Structure
 │  │  ├─ SCR-20 Extraction Preview
 │  │  └─ SCR-21 Unit/Section Editor
-│  ├─ MOD-03 Processing
+│  ├─ WEB-MOD-03 Processing
 │  │  ├─ SCR-30 Processing Configuration
 │  │  └─ SCR-31 Job Detail
-│  ├─ MOD-04 Exercise Review
+│  ├─ WEB-MOD-04 Exercise Review
 │  │  ├─ SCR-40 Exercise List
 │  │  └─ SCR-41 Exercise Editor/Review
-│  ├─ MOD-05 Export
+│  ├─ WEB-MOD-05 Export
 │  │  ├─ SCR-50 Export Center
 │  │  └─ SCR-51 Export Detail
-│  ├─ MOD-06 Integrations & AI Providers
+│  ├─ WEB-MOD-06 Integrations & AI Providers
 │  │  ├─ SCR-60 AI Provider Settings
 │  │  └─ SCR-61 Learning Platform Integration
-│  ├─ MOD-07 Administration
+│  ├─ WEB-MOD-07 Administration
 │  │  ├─ SCR-70 Users & Roles
 │  │  ├─ SCR-71 Processing History
 │  │  └─ SCR-72 Rights & Usage Records
@@ -217,24 +218,39 @@ Toàn bộ sitemap và danh sách màn hình trên là [PROPOSED]. Login, user m
 | System | SCR-01 | Login | Full Page | /login | Public | [TBD] |
 | System | SCR-02 | Forgot Password | Full Page | /forgot-password | Public | [TBD] |
 | Workspace | SCR-03 | Dashboard | Full Page | /dashboard | Authenticated | [PROPOSED] |
-| MOD-01 | SCR-10 | Document List | Full Page | /documents | ROLE-01/02/03 | [PROPOSED] |
-| MOD-01 | SCR-11 | Upload PDF | Full Page/Modal | /documents/upload | ROLE-01/02 | [PROPOSED] |
-| MOD-01 | SCR-12 | Document Detail | Full Page | /documents/:id | Authorized roles | [PROPOSED] |
-| MOD-02 | SCR-20 | Extraction Preview | Full Page | /documents/:id/extraction | ROLE-01/02/03 | [PROPOSED] |
-| MOD-02 | SCR-21 | Structure Editor | Full Page | /documents/:id/structure | ROLE-01/02 | [PROPOSED] |
-| MOD-03 | SCR-30 | Processing Configuration | Full Page | /documents/:id/process | ROLE-01/02 | [PROPOSED] |
-| MOD-03 | SCR-31 | Processing Job Detail | Full Page | /jobs/:id | Authorized roles | [PROPOSED] |
-| MOD-04 | SCR-40 | Exercise List | Full Page | /exercises | ROLE-01/02/03 | [PROPOSED] |
-| MOD-04 | SCR-41 | Exercise Editor/Review | Full Page | /exercises/:id | ROLE-01/02/03 | [PROPOSED] |
-| MOD-05 | SCR-50 | Export Center | Full Page | /exports | ROLE-01/02/03 | [PROPOSED] |
-| MOD-05 | SCR-51 | Export Detail | Full Page | /exports/:id | Authorized roles | [PROPOSED] |
-| MOD-06 | SCR-60 | AI Provider Settings | Full Page | /settings/providers | ROLE-01/04 | [PROPOSED] |
-| MOD-06 | SCR-61 | Platform Integration | Full Page | /settings/integrations | ROLE-01/04 | [PROPOSED] |
-| MOD-07 | SCR-70 | Users & Roles | Full Page | /settings/users | ROLE-01 | [PROPOSED] |
-| MOD-07 | SCR-71 | Processing History | Full Page | /history | ROLE-01/02/03/04 | [PROPOSED] |
-| MOD-07 | SCR-72 | Rights & Usage Records | Full Page | /rights | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-01 | SCR-10 | Document List | Full Page | /documents | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-01 | SCR-11 | Upload PDF | Full Page/Modal | /documents/upload | ROLE-01/02 | [PROPOSED] |
+| WEB-MOD-01 | SCR-12 | Document Detail | Full Page | /documents/:id | Authorized roles | [PROPOSED] |
+| WEB-MOD-02 | SCR-20 | Extraction Preview | Full Page | /documents/:id/extraction | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-02 | SCR-21 | Structure Editor | Full Page | /documents/:id/structure | ROLE-01/02 | [PROPOSED] |
+| WEB-MOD-03 | SCR-30 | Processing Configuration | Full Page | /documents/:id/process | ROLE-01/02 | [PROPOSED] |
+| WEB-MOD-03 | SCR-31 | Processing Job Detail | Full Page | /jobs/:id | Authorized roles | [PROPOSED] |
+| WEB-MOD-04 | SCR-40 | Exercise List | Full Page | /exercises | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-04 | SCR-41 | Exercise Editor/Review | Full Page | /exercises/:id | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-05 | SCR-50 | Export Center | Full Page | /exports | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-05 | SCR-51 | Export Detail | Full Page | /exports/:id | Authorized roles | [PROPOSED] |
+| WEB-MOD-06 | SCR-60 | AI Provider Settings | Full Page | /settings/providers | ROLE-01/04 | [PROPOSED] |
+| WEB-MOD-06 | SCR-61 | Platform Integration | Full Page | /settings/integrations | ROLE-01/04 | [PROPOSED] |
+| WEB-MOD-07 | SCR-70 | Users & Roles | Full Page | /settings/users | ROLE-01 | [PROPOSED] |
+| WEB-MOD-07 | SCR-71 | Processing History | Full Page | /history | ROLE-01/02/03/04 | [PROPOSED] |
+| WEB-MOD-07 | SCR-72 | Rights & Usage Records | Full Page | /rights | ROLE-01/02/03 | [PROPOSED] |
 | System | SCR-80 | Profile & Preferences | Full Page | /profile | Authenticated | [PROPOSED] |
 | System | SCR-81 | System Error Pages | Full Page | N/A | System | [PROPOSED] |
+
+### 3.2.1. BRD ↔ Web Module Crosswalk
+
+SRS sử dụng mã `WEB-MOD-xx` để phân rã module theo trải nghiệm Web. Mã `MOD-xx` trong BRD là phân hệ nghiệp vụ cấp sản phẩm. Hai bộ mã có phạm vi khác nhau và không được dùng thay thế cho nhau.
+
+| SRS Web Module | Phạm vi | BRD module được bao phủ | Ghi chú |
+|---|---|---|---|
+| WEB-MOD-01 | Document Intake & Management | MOD-01 | Tiếp nhận/quản lý PDF |
+| WEB-MOD-02 | PDF Extraction & Document Structuring | MOD-02, MOD-03 | Tách extraction và structuring ở BRD nhưng gom trong trải nghiệm Web |
+| WEB-MOD-03 | Processing Configuration & Job Orchestration | MOD-04 | Cấu hình và điều phối job |
+| WEB-MOD-04 | Exercise Review & Approval | MOD-07 | Validation/review |
+| WEB-MOD-05 | Multi-format Export | MOD-08 | JSON/CSV/XLSX |
+| WEB-MOD-06 | AI Provider Management & API Integration | MOD-05, MOD-09 | Hai phân hệ BRD được gom trong khu vực Integrations |
+| WEB-MOD-07 | User, History & Rights Administration | MOD-10, MOD-11, MOD-12 | Ba phân hệ quản trị BRD |
+| — | Cross-cutting shell / navigation | — | Không tạo module nghiệp vụ riêng |
 
 ### 3.3. High-level E2E Flow
 
@@ -306,7 +322,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 ## 6. Module Specifications
 
-### 6.1. MOD-01 — Document Intake & Management
+### 6.1. WEB-MOD-01 — Document Intake & Management
 
 **Mục tiêu:** Tiếp nhận và quản lý PDF nguồn. [PROPOSED]  
 **Actors:** ROLE-01, ROLE-02. [PROPOSED]  
@@ -347,7 +363,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 - Empty state có CTA upload.
 - Sorting, pagination, bulk actions [TBD].
 
-### 6.2. MOD-02 — PDF Extraction & Document Structuring
+### 6.2. WEB-MOD-02 — PDF Extraction & Document Structuring
 
 **Mục tiêu:** Trích xuất nội dung và cấu trúc tài liệu. [PROPOSED]
 
@@ -367,7 +383,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 - Không được coi cấu trúc Unit/Section AI nhận diện là chính xác tuyệt đối.
 - Hành vi PDF mã hóa, password-protected, mixed text/image, rotated pages [TBD].
 
-### 6.3. MOD-03 — Processing Configuration & Job Orchestration
+### 6.3. WEB-MOD-03 — Processing Configuration & Job Orchestration
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -379,7 +395,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 **Processing states đề xuất:** UPLOADED, EXTRACTING, EXTRACTED, STRUCTURING, READY_FOR_AI, PROCESSING, VALIDATING, NEEDS_REVIEW, APPROVED, EXPORTED; exceptional: FAILED, CANCELLED, BLOCKED_RIGHTS, REJECTED. Đây là state proposal kế thừa BRD; transition table chi tiết [TBD].
 
-### 6.4. MOD-04 — AI Provider Management & Exercise Generation
+### 6.4. WEB-MOD-04 — AI Provider Management & Exercise Generation
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -392,7 +408,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 **Exercise types:** multiple_choice, fill_in_the_blank, matching, word_formation là [PROPOSED] theo BRD; không phải danh sách MVP đã duyệt.
 
-### 6.5. MOD-05 — Validation, Exercise Review & Approval
+### 6.5. WEB-MOD-05 — Validation, Exercise Review & Approval
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -410,12 +426,12 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 - Tách lỗi schema (blocker) khỏi warning chất lượng nội dung.
 - Không khẳng định validation tự động chứng minh câu hỏi/đáp án đúng về mặt học thuật.
 
-### 6.6. MOD-06 — Multi-format Export
+### 6.6. WEB-MOD-06 — Multi-format Export
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | FR-23 | Chọn dataset/Unit cần export | Must | EDITOR/OWNER | selection → export scope | BR-20 | SCR-50 | [PROPOSED] |
-| FR-24 | Chọn định dạng export | Must | User with permission | JSON/CSV/XLSX → export request | BR-21 | SCR-50 | [CONFIRMED] về khả năng chọn format |
+| FR-24 | Chọn định dạng export | Must | User with permission | JSON/CSV/XLSX → export request | BR-21 | SCR-50 | [CONFIRMED] chọn một format cho mỗi export request |
 | FR-25 | Tạo JSON | Must | System | canonical dataset → JSON artifact | BR-22 | SCR-50 | [CONFIRMED] format; schema TBD |
 | FR-26 | Tạo CSV | Must | System | canonical dataset → CSV artifact | BR-23 | SCR-50 | [CONFIRMED] format; mapping TBD |
 | FR-27 | Tạo Excel XLSX | Must | System | canonical dataset → workbook | BR-24 | SCR-50 | [CONFIRMED] format; layout TBD |
@@ -429,7 +445,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 - XLSX sheet layout, formula injection handling, cell length, large workbook behavior [TBD].
 - Cho phép chọn nhiều format trong cùng một request [PROPOSED], chưa được xác nhận.
 
-### 6.7. MOD-07 — API Integration
+### 6.7. WEB-MOD-07 — API Integration
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -439,7 +455,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandbox and error mapping are all [TBD]. Không tạo endpoint giả định như thể đã tồn tại.
 
-### 6.8. MOD-08 — User, History & Rights Administration
+### 6.8. WEB-MOD-08 — User, History & Rights Administration
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -498,7 +514,7 @@ Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandb
 | SCR-30 | provider_id/model_id | ProcessingConfig | reference | Yes if AI run | Must reference active provider/model |
 | SCR-41 | question_text | Exercise | string | Yes | max length [TBD] |
 | SCR-41 | answer_payload | Exercise | JSON | Conditional | Type-specific validation |
-| SCR-50 | export_format | ExportRecord | enum | Yes | JSON / CSV / XLSX [CONFIRMED] |
+| SCR-50 | export_format | ExportRecord | enum | Yes | JSON / CSV / XLSX [CONFIRMED] (chọn một format/request) |
 | SCR-72 | rights_status | RightsRecord | enum | [TBD] | Values and policy [TBD] |
 
 Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy tắc dữ liệu chính thức phải được thống nhất trong Data Contract.
@@ -540,7 +556,7 @@ Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy t
 | BR-18 | Chỉnh sửa exercise phải tạo revision hoặc lưu audit trail | Save edit | Persist version/history | MSG-17 | Draft autosave [TBD] | [PROPOSED] |
 | BR-19 | Approval decision phải có actor/time/version | Approve/reject | Persist immutable review record | MSG-18 | Self-approval policy [TBD] | [PROPOSED] |
 | BR-20 | Export chỉ lấy đúng dataset/scope user chọn | Export | Resolve immutable dataset snapshot | MSG-19 | Partial export [TBD] | [PROPOSED] |
-| BR-21 | Người dùng có thể chọn JSON, CSV hoặc XLSX | Export setup | Validate selected format(s) | MSG-20 | Multi-select export [TBD] | [CONFIRMED] format choice; multiple simultaneous formats TBD |
+| BR-21 | Người dùng có thể chọn JSON, CSV hoặc XLSX | Export setup | Validate selected format | MSG-20 | Multi-select export [TBD] | [CONFIRMED] format choice; multiple simultaneous formats TBD |
 | BR-22 | JSON exporter tuân theo canonical schema đã duyệt | JSON export | Serialize canonical dataset | MSG-21 | Schema version compatibility [TBD] | [PROPOSED] |
 | BR-23 | CSV exporter phải có mapping rõ cho field phức hợp | CSV export | Apply approved column mapping | MSG-22 | Nested data mapping TBD | [PROPOSED] |
 | BR-24 | XLSX exporter phải có workbook layout được duyệt | XLSX export | Apply approved sheet/column layout | MSG-23 | Sheet layout TBD | [PROPOSED] |
@@ -689,20 +705,20 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 
 | BRD Req | Module | SRS FR | Rule | Screen | AC | Trạng thái |
 |---|---|---|---|---|---|---|
-| REQ-01/02 | MOD-01 | FR-01..04 | BR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
-| REQ-03 | MOD-02 | FR-05..07 | BR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
-| REQ-04/05 | MOD-02/03 | FR-08..10 | BR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
-| REQ-06 | MOD-03 | FR-11 | BR-09 | SCR-30 | AC-08 | [PROPOSED] |
-| REQ-07 | MOD-04 | FR-15..18 | BR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
-| REQ-08 | MOD-04 | FR-17..18 | BR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
-| REQ-09/10 | MOD-05 | FR-19..22 | BR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
-| REQ-11 | MOD-06 | FR-24..25 | BR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
-| REQ-12 | MOD-06 | FR-24/26 | BR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | MOD-06 | FR-24/27 | BR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
-| REQ-14 | MOD-06 | FR-24 | BR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
-| REQ-15 | MOD-07 | FR-30..32 | BR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
-| REQ-16 | MOD-08 | FR-35..36 | BR-32..33 | SCR-72/SCR-50 | AC-23 | [PROPOSED] |
-| REQ-17 | MOD-08 | FR-34 | BR-31 | SCR-71 | [TBD] | [PROPOSED] |
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | BR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | BR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
+| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | BR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
+| REQ-06 | WEB-MOD-03 | FR-11 | BR-09 | SCR-30 | AC-08 | [PROPOSED] |
+| REQ-07 | WEB-MOD-04 | FR-15..18 | BR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
+| REQ-08 | WEB-MOD-04 | FR-17..18 | BR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | BR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
+| REQ-11 | WEB-MOD-06 | FR-24..25 | BR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-24/26 | BR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-24/27 | BR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
+| REQ-14 | WEB-MOD-06 | FR-24 | BR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | BR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | BR-32..33 | SCR-72/SCR-50 | AC-23 | [PROPOSED] |
+| REQ-17 | WEB-MOD-08 | FR-34 | BR-31 | SCR-71 | [TBD] | [PROPOSED] |
 
 ### 13.2. Open Questions / Assumption Tracker
 
@@ -796,4 +812,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.1 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.2 (DRAFT / IN REVIEW).**
