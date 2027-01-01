@@ -1,0 +1,62 @@
+# PDF-to-Learning Tool — Worklog / Context Checkpoint
+
+> Last updated: 02/01/2027  
+> Current branch: `main`  
+> Repository: https://github.com/graceynrealli/pdf-to--json
+
+## Goal
+
+Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requirements baseline for the standalone Web PDF-to-Learning Tool. Keep confirmed decisions separate from proposals and unresolved questions.
+
+## Current baseline
+
+| Artifact | Version | Status | Latest known commit |
+|---|---|---|---|
+| `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `da667adbc8a45fb920894c4d251d45a4afa3a8bc` |
+| `docs/SRS-WEB.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `a93ca2d7effe8cee078d6b191d363bf2017178b7` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | initial | IN PROGRESS | Created in this checkpoint |
+| `docs/WORKLOG.md` | initial | ACTIVE | Created in this checkpoint |
+
+## Confirmed decisions
+
+- Standalone tool, not embedded in an existing LMS.
+- Local and server deployment support.
+- Web Application interface.
+- Multi-AI-provider direction.
+- JSON, CSV and Excel (.xlsx) output, with user-selectable format.
+- API integration direction for a learning platform; target and contract remain TBD.
+
+Important interpretation: user confirmed format selection, not multi-format export in one request. Multi-format-in-one-request remains TBD.
+
+## Governance rules
+
+- Use [CONFIRMED], [PROPOSED], [ASSUMPTION], [TBD], [OUT OF SCOPE] consistently.
+- Never promote a proposal or assumption to confirmed without explicit user/PO decision.
+- A documentation commit is not PO approval and is not implementation authorization.
+- Do not start code, database schema/migrations, API implementation, deployment, merge or release without explicit authorization.
+- Batch PO decisions by topic; do not interrupt with one small question at a time.
+- Verify actual GitHub file contents and commit results; do not claim work that was not verified.
+
+## Latest audit findings
+
+- AUD-001 FIXED: BRD platform status aligned to Web; Q-01 closed; DEC-09 recorded.
+- AUD-002 FIXED: SRS module IDs renamed to WEB-MOD-xx and crosswalk added to BRD MOD-xx.
+- AUD-003 OPEN: SRS still lacks complete User Flow, Status Lifecycle and per-screen A-F specifications required by Web Template v2.2.
+- AUD-004 IN PROGRESS: REQ-to-FR-to-AC traceability needs a full row-by-row audit.
+- AUD-005 FIXED: one selected output format per request is the confirmed interpretation; simultaneous multi-format remains TBD.
+- AUD-006..010 OPEN: approval/rights, authentication/RBAC, output contracts, NFR targets and FR/AC coverage.
+
+See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit.
+
+## Next execution sequence
+
+1. Complete SRS Template Coverage against `digo_srs_template_web.md` v2.2, including all required headings and explicit TBD/N/A rationale.
+2. Complete module User Flows, lifecycle tables and module UI rules.
+3. Complete A-F screen specifications for all screens in Screen Registry; do not invent brand/design values.
+4. Build a traceability/coverage matrix: BRD REQ → SRS FR → BR → Screen/API/Job → AC; identify orphan and many-to-many mappings.
+5. Prepare grouped PO decision packs for unresolved product, access, AI/OCR, export/API, compliance and operational questions.
+6. Re-run consistency audit and update this checkpoint.
+
+## Stop conditions
+
+Stop and request a consolidated PO decision only where the next documentation step requires choosing product behavior that cannot be safely represented as PROPOSED/TBD. Do not block on questions that can be documented as options with impacts.
