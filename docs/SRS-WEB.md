@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.4  
+> **Phiên bản:** v0.5  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.4 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.5 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -44,6 +44,7 @@
 | v0.2 | 02/01/2027 | Draft | Đồng bộ trạng thái nền tảng Web; phân biệt ID module của SRS với BRD; bổ sung crosswalk và làm rõ giới hạn xác nhận export | 1, 2, 3, 6, 13 |
 | v0.3 | 02/01/2027 | Draft | Đồng bộ sitemap, Screen Registry, module detail và traceability về cùng 8 WEB-MOD | 1, 3, 6, 13 |
 | v0.4 | 02/01/2027 | Draft | Tách namespace SBR khỏi BRD BR để loại bỏ ID collision | 1, 6, 8, 13 |
+| v0.5 | 02/01/2027 | Draft | Bổ sung User Flow và Status Lifecycle đề xuất cho 8 WEB-MOD | 6 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -335,6 +336,32 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 **Precondition:** Người dùng được xác thực/được cấp quyền nếu hệ thống áp dụng authentication [TBD].  
 **Trigger → End State:** Chọn PDF → tài liệu được lưu và có trạng thái tiếp nhận.
 
+#### User Flow — Document Intake [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | EDITOR | Mở Upload PDF và chọn tệp | File được chọn ở client |
+| 2 | System | Kiểm tra loại/signature, giới hạn file đã cấu hình và quyền thao tác | File hợp lệ hoặc lỗi validation |
+| 3 | EDITOR | Bổ sung metadata tài liệu và thông tin nguồn/quyền nếu được yêu cầu | Metadata draft |
+| 4 | System | Lưu file và tạo SourceDocument record | Document ID và trạng thái tiếp nhận |
+| 5 | EDITOR | Mở Document Detail hoặc danh sách | Theo dõi trạng thái tài liệu |
+
+Ngoại lệ: file không phải PDF, file hỏng/mã hóa, vượt giới hạn hoặc người dùng không có quyền. Giới hạn file và chính sách rights metadata [TBD].
+
+#### Status Lifecycle — Source Document [PROPOSED]
+
+| Current state | Event | Next state | Điều kiện / ghi chú |
+|---|---|---|---|
+| NEW | Upload accepted | UPLOADED | File đã lưu thành công |
+| NEW | Validation failed | REJECTED | Không tạo processing job |
+| UPLOADED | Extraction started | PROCESSING | Có job extraction |
+| PROCESSING | Extraction completed | PROCESSED | Extraction hoàn tất |
+| PROCESSING | Extraction failed | FAILED | Lưu lỗi theo stage |
+| UPLOADED / PROCESSED | Archive requested | ARCHIVED | Policy và dependency check cho phép |
+| ARCHIVED | Restore requested | UPLOADED / PROCESSED | Khả năng restore [TBD] |
+
+State và transition là đề xuất; cần thống nhất với lifecycle job và retention policy. Màu trạng thái [TBD].
+
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | FR-01 | Upload PDF | Must | OWNER/EDITOR | File → validate → Document record | SBR-01, SBR-02 | SCR-11 | [PROPOSED] |
@@ -373,6 +400,33 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 **Mục tiêu:** Trích xuất nội dung và cấu trúc tài liệu. [PROPOSED]
 
+#### User Flow — Extraction & Structure [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | System | Nhận document đã upload và tạo extraction task | Extraction pending |
+| 2 | System | Trích xuất text/metadata; gọi OCR nếu được cấu hình và cần thiết | Extracted pages/text |
+| 3 | System | Ghi nhận lỗi, confidence hoặc cảnh báo nếu engine cung cấp | Extraction result |
+| 4 | EDITOR / REVIEWER | Xem preview nội dung và cảnh báo | Nội dung có thể kiểm tra |
+| 5 | System | Nhận diện Unit/Section candidates | Structure draft |
+| 6 | EDITOR | Chỉnh sửa thứ tự, tên hoặc phạm vi Unit/Section | Structure revision được lưu |
+
+Ngoại lệ: không trích xuất được, OCR không khả dụng, nội dung confidence thấp hoặc không nhận diện được cấu trúc. Engine/ngôn ngữ OCR [TBD].
+
+#### Status Lifecycle — Extraction & Structure [PROPOSED]
+
+| Current state | Event | Next state | Điều kiện / ghi chú |
+|---|---|---|---|
+| PENDING | Extraction starts | EXTRACTING | Job được worker nhận |
+| EXTRACTING | Text extraction succeeds | EXTRACTED | Có thể cần OCR riêng |
+| EXTRACTING | Partial extraction | PARTIAL | Có trang lỗi/cảnh báo |
+| EXTRACTING | Extraction fails | FAILED | Lưu lỗi stage |
+| EXTRACTED / PARTIAL | Structure analysis starts | STRUCTURING | Tạo Unit/Section candidates |
+| STRUCTURING | Candidates generated | NEEDS_REVIEW | Người dùng có thể kiểm tra |
+| NEEDS_REVIEW | Structure saved | STRUCTURED | Revision được lưu |
+
+Tên state là đề xuất; confidence threshold, retry và partial-success policy [TBD]. Màu trạng thái [TBD].
+
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | FR-05 | Trích xuất text/metadata | Must | System | PDF → parser → extracted content | SBR-05 | SCR-20 | [PROPOSED] |
@@ -391,6 +445,40 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 ### 6.3. WEB-MOD-03 — Processing Configuration & Job Orchestration
 
+#### User Flow — Processing Configuration & Job Orchestration [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | EDITOR | Chọn document và toàn tài liệu hoặc Unit/Section | Processing scope |
+| 2 | EDITOR | Cấu hình language, exercise type, count, difficulty và provider | Processing configuration draft |
+| 3 | System | Validate scope và config | Validation result |
+| 4 | EDITOR | Xác nhận chạy xử lý | Create-job request |
+| 5 | System | Tạo job identity và đưa job vào queue | Job ID |
+| 6 | System | Cập nhật stage/status theo tiến trình thực tế | Job detail cập nhật |
+| 7 | OWNER / EDITOR | Retry hoặc cancel nếu state cho phép | Job state transition |
+
+Ngoại lệ: config không hợp lệ, scope không còn tồn tại, provider unavailable, worker failure hoặc job không cho retry/cancel.
+
+#### Status Lifecycle — Processing Job [PROPOSED]
+
+| Current state | Event | Next state |
+|---|---|---|
+| UPLOADED | Extraction starts | EXTRACTING |
+| EXTRACTING | Extraction succeeds | EXTRACTED |
+| EXTRACTED | Structure starts | STRUCTURING |
+| STRUCTURING | Structure ready | READY_FOR_AI |
+| READY_FOR_AI | Generation starts | PROCESSING |
+| PROCESSING | Generation completes | VALIDATING |
+| VALIDATING | Validation complete | NEEDS_REVIEW |
+| NEEDS_REVIEW | Approval recorded | APPROVED |
+| APPROVED | Export/delivery completed | EXPORTED |
+| Any eligible state | Unrecoverable error | FAILED |
+| Any cancellable state | User cancels | CANCELLED |
+| Before distribution | Rights policy blocks action | BLOCKED_RIGHTS |
+| NEEDS_REVIEW | Reviewer rejects | REJECTED |
+
+Transition conditions, retryable stages, partial success and whether approval is mandatory remain [TBD]/[PROPOSED]. Status colors [TBD].
+
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | FR-10 | Chọn phạm vi xử lý | Must | EDITOR | Whole document / Unit / Section → scope | SBR-08 | SCR-30 | [PROPOSED] |
@@ -402,6 +490,33 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 **Processing states đề xuất:** UPLOADED, EXTRACTING, EXTRACTED, STRUCTURING, READY_FOR_AI, PROCESSING, VALIDATING, NEEDS_REVIEW, APPROVED, EXPORTED; exceptional: FAILED, CANCELLED, BLOCKED_RIGHTS, REJECTED. Đây là state proposal kế thừa BRD; transition table chi tiết [TBD].
 
 ### 6.4. WEB-MOD-04 — AI Provider Management & Exercise Generation
+
+#### User Flow — AI Provider & Generation [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | OWNER / INTEGRATION_ADMIN | Chọn provider và nhập cấu hình/secret | Provider config draft |
+| 2 | System | Validate cấu hình bằng cơ chế an toàn | Validation result |
+| 3 | OWNER / INTEGRATION_ADMIN | Kích hoạt hoặc vô hiệu hóa provider | Provider availability |
+| 4 | EDITOR | Chọn provider/model được phép dùng cho job | Job provider selection |
+| 5 | System | Gửi nội dung và generation config tới provider | AI response |
+| 6 | System | Validate response envelope và lưu execution metadata | Exercise draft + execution record |
+
+Ngoại lệ: credentials sai, provider timeout/quota, model không hỗ trợ, response lỗi schema. Danh sách provider/model và fallback policy [TBD].
+
+#### Status Lifecycle — Provider & AI Execution [PROPOSED]
+
+| Entity | Current state | Event | Next state |
+|---|---|---|---|
+| ProviderConfig | DRAFT | Configuration validated | ACTIVE |
+| ProviderConfig | ACTIVE | Admin disables | DISABLED |
+| ProviderConfig | DRAFT / ACTIVE | Validation or health check fails | ERROR |
+| AIExecution | PENDING | Provider request starts | RUNNING |
+| AIExecution | RUNNING | Valid response received | SUCCEEDED |
+| AIExecution | RUNNING | Timeout/quota/provider error | FAILED |
+| AIExecution | PENDING / RUNNING | Cancellation accepted | CANCELLED |
+
+Secret lifecycle, health-check behavior, provider fallback and state colors [TBD]. Provider state transitions are proposals, not confirmed behavior.
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -415,6 +530,33 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 **Exercise types:** multiple_choice, fill_in_the_blank, matching, word_formation là [PROPOSED] theo BRD; không phải danh sách MVP đã duyệt.
 
 ### 6.5. WEB-MOD-05 — Validation, Exercise Review & Approval
+
+#### User Flow — Validation & Exercise Review [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | System | Validate canonical dataset theo schema và reference rules | Validation report |
+| 2 | EDITOR / REVIEWER | Xem danh sách exercise, filter theo Unit/type/status | Exercise list |
+| 3 | EDITOR / REVIEWER* | Mở exercise và xem nội dung, answer, explanation, source reference | Exercise detail |
+| 4 | EDITOR / REVIEWER* | Chỉnh sửa nội dung nếu có quyền | New revision |
+| 5 | REVIEWER* | Approve, reject hoặc request changes | Review record |
+| 6 | System | Cập nhật revision/dataset status và audit trail | Review outcome |
+
+* Vai trò được phép sửa/duyệt và separation of duties [TBD]. Approval gate bắt buộc trước export/API chưa được PO xác nhận.
+
+#### Status Lifecycle — Exercise / Review [PROPOSED]
+
+| Current state | Event | Next state | Ghi chú |
+|---|---|---|---|
+| DRAFT | Validation passes | NEEDS_REVIEW | Schema hợp lệ, chưa đồng nghĩa nội dung đúng |
+| DRAFT | Validation fails | VALIDATION_FAILED | Có lỗi cấu trúc |
+| VALIDATION_FAILED | User fixes data and saves | DRAFT | Chạy validate lại |
+| NEEDS_REVIEW | Reviewer requests changes | REVISION_REQUESTED | Gắn review record |
+| REVISION_REQUESTED | Editor submits revision | NEEDS_REVIEW | Revision mới chờ review |
+| NEEDS_REVIEW | Reviewer approves | APPROVED | Approval policy [TBD] |
+| NEEDS_REVIEW | Reviewer rejects | REJECTED | Có lý do/record |
+
+State names, edit permission, self-approval and approval requirements are [PROPOSED]/[TBD]. Status colors [TBD].
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -434,6 +576,31 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 
 ### 6.6. WEB-MOD-06 — Multi-format Export
 
+#### User Flow — Multi-format Export [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | Authorized user | Chọn dataset và scope cần export | Export scope |
+| 2 | User | Chọn đúng một format: JSON, CSV hoặc XLSX | Export request |
+| 3 | System | Kiểm tra quyền, dataset state và rights policy nếu được áp dụng | Request accepted/blocked |
+| 4 | System | Serialize canonical dataset theo contract của format | Export artifact |
+| 5 | User | Xem kết quả và tải artifact nếu có quyền | Download |
+| 6 | System | Lưu export history và trạng thái artifact | Export record |
+
+Ngoại lệ: format mapping chưa hỗ trợ, dataset invalid, policy block, export worker lỗi hoặc artifact hết hạn.
+
+#### Status Lifecycle — Export [PROPOSED]
+
+| Current state | Event | Next state |
+|---|---|---|
+| REQUESTED | Export worker starts | GENERATING |
+| GENERATING | File generated and validated | READY |
+| GENERATING | Generation fails | FAILED |
+| READY | Retention/expiry reached | EXPIRED |
+| READY | Admin/security revokes artifact | REVOKED |
+
+Một export request chọn một format. Hỗ trợ multi-format trong cùng request vẫn [TBD]. Artifact retention và download authorization [TBD]. Status colors [TBD].
+
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
 | FR-23 | Chọn dataset/Unit cần export | Must | EDITOR/OWNER | selection → export scope | SBR-20 | SCR-50 | [PROPOSED] |
@@ -449,9 +616,35 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 - Exporter không được tự ý sửa dữ liệu nguồn.
 - CSV representation cho nested options, matching pairs, explanation, metadata [TBD].
 - XLSX sheet layout, formula injection handling, cell length, large workbook behavior [TBD].
-- Cho phép chọn nhiều format trong cùng một request [PROPOSED], chưa được xác nhận.
+- Chọn nhiều format trong cùng một request [TBD]; không được suy ra từ xác nhận chọn định dạng.
 
 ### 6.7. WEB-MOD-07 — API Integration
+
+#### User Flow — API Integration [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | OWNER / INTEGRATION_ADMIN | Khai báo hệ thống đích, endpoint và auth config | Integration draft |
+| 2 | System | Validate config/connection theo contract đã cung cấp | Connection result |
+| 3 | Authorized user | Chọn dataset đủ điều kiện và yêu cầu gửi | Delivery request |
+| 4 | System | Map canonical dataset sang target payload và gửi request | Delivery response |
+| 5 | System | Ghi nhận request ID, trạng thái và response summary | Delivery record |
+| 6 | User | Theo dõi trạng thái delivery | Delivery result |
+
+Ngoại lệ: chưa có target contract, credentials sai, timeout, rate limit, payload mapping lỗi hoặc duplicate request. Không đặc tả endpoint/auth cụ thể khi chưa có tài liệu hệ thống đích.
+
+#### Status Lifecycle — API Delivery [PROPOSED]
+
+| Current state | Event | Next state |
+|---|---|---|
+| DRAFT | Integration config validated | ACTIVE |
+| PENDING | Delivery worker starts | SENDING |
+| SENDING | Target accepts request | ACCEPTED |
+| SENDING | Temporary error and retry allowed | RETRYING |
+| RETRYING | Retry starts | SENDING |
+| SENDING / RETRYING | Permanent error or retry exhausted | FAILED |
+
+Target-specific asynchronous callback, idempotency, retry policy and accepted-vs-completed semantics [TBD]. Status colors [TBD].
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -462,6 +655,26 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandbox and error mapping are all [TBD]. Không tạo endpoint giả định như thể đã tồn tại.
 
 ### 6.8. WEB-MOD-08 — User, History & Rights Administration
+
+#### User Flow — User, History & Rights Administration [PROPOSED]
+
+| Step | Actor | Action / System behavior | Result |
+|---|---|---|---|
+| 1 | OWNER | Mở khu vực quản lý user/role nếu user management được bật | User/role list |
+| 2 | OWNER | Tạo/cập nhật/vô hiệu hóa quyền truy cập theo policy | Access change + audit event |
+| 3 | Authorized user | Tìm kiếm và xem processing/audit history | History result |
+| 4 | OWNER / EDITOR | Ghi nhận nguồn, căn cứ và phạm vi quyền sử dụng PDF | Rights record |
+| 5 | System | Đánh giá rights record theo policy đã được PO/chủ sở hữu nội dung duyệt | Allow / block / needs decision |
+| 6 | Authorized user | Xem lý do và xử lý metadata/evidence còn thiếu | Rights record revision |
+
+Authentication, single-user/multi-user, authority to confirm rights and legal evidence requirements [TBD].
+
+#### Status Lifecycle — Administration Records [PROPOSED]
+
+- User lifecycle: [TBD] vì authentication và user model chưa được quyết định.
+- Rights lifecycle: [TBD] vì taxonomy và policy phân phối cần PO/chủ sở hữu nội dung/pháp lý phê duyệt.
+- AuditEvent: đề xuất append-only record; không đề xuất thao tác sửa/xóa trực tiếp. Retention và tamper protection [TBD].
+- Màu trạng thái và quyền override [TBD].
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -820,4 +1033,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.4 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.5 (DRAFT / IN REVIEW).**
