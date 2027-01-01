@@ -23,7 +23,7 @@
 | Tên dự án | PDF-to-Learning Tool |
 | Mã dự án | PRJ-PDF-LEARNING |
 | Loại hình | [CONFIRMED] Dự án / công cụ độc lập mới |
-| Nền tảng | [TBD] Web application; hỗ trợ triển khai local và server |
+| Nền tảng | [CONFIRMED] Web Application; hỗ trợ triển khai local và server |
 | Phiên bản | v0.2 |
 | Trạng thái | DRAFT / IN REVIEW |
 | Người lập | Chưa chỉ định |
@@ -352,7 +352,7 @@ Chưa xác nhận kênh thông báo. [TBD] Có thể xem xét thông báo trong 
 
 ### 7.1. Định hướng trải nghiệm
 
-- Nền tảng giao diện: [TBD] Chưa chốt web-only hay có client khác.
+- Nền tảng giao diện: [CONFIRMED] Web Application. Các client khác chưa nằm trong baseline.
 - Ngôn ngữ giao diện: [TBD].
 - Người dùng cần theo dõi được tài liệu đang ở công đoạn nào và lỗi phát sinh tại công đoạn nào. [PROPOSED]
 - Người dùng cần kiểm tra và chỉnh sửa bài tập trước khi phê duyệt. [PROPOSED]
@@ -411,7 +411,7 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 
 | ID | Hạng mục | Câu hỏi cần xác nhận | Trạng thái |
 |---|---|---|---|
-| Q-01 | Nền tảng | Giao diện sản phẩm là web application hay cần CLI/desktop client? | Open |
+| Q-01 | Nền tảng | Giao diện sản phẩm là web application hay cần CLI/desktop client? | **Closed** — Web Application [CONFIRMED] ngày 02/01/2027 |
 | Q-02 | PDF | Kích thước tối đa, số trang tối đa và các loại PDF cần hỗ trợ? | Open |
 | Q-03 | OCR | Có bắt buộc hỗ trợ PDF scan, ngôn ngữ OCR nào? | Open |
 | Q-04 | Cấu trúc | Có quy tắc nhận diện Unit/Section cụ thể hay cần cho phép người dùng tự đánh dấu? | Open |
@@ -454,6 +454,7 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | DEC-06 | Cho phép người dùng chọn định dạng đầu ra | [CONFIRMED] |
 | DEC-07 | Canonical dataset dùng chung cho các exporter; chi tiết schema và mapping vẫn cần đặc tả | [PROPOSED] |
 | DEC-08 | AI output cần được validation và human review trước khi được xem là nội dung đã duyệt | [PROPOSED] |
+| DEC-09 | Giao diện sản phẩm là Web Application; không suy ra có native mobile/desktop client | [CONFIRMED] |
 
 ---
 
