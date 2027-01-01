@@ -537,4 +537,4 @@
 
 ## Screen Coverage Remaining
 
-The following screens are present in the Screen Registry but do not yet have complete A–F specifications in this annex: SCR-01, SCR-02, SCR-03, SCR-40? [covered], SCR-70, SCR-71, SCR-80 and SCR-81. SCR-40 is specified above; SCR-70/71/80/81 and authentication screens remain open. This annex is therefore partial, not UI-ready.
+The following registered screens still need full A–F specifications: SCR-01, SCR-02, SCR-03, SCR-70, SCR-71, SCR-80 and SCR-81. This annex is therefore partial, not UI-ready.
