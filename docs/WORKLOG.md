@@ -13,7 +13,7 @@ Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requiremen
 | Artifact | Version | Status | Latest known commit |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `da667adbc8a45fb920894c4d251d45a4afa3a8bc` |
-| `docs/SRS-WEB.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `a93ca2d7effe8cee078d6b191d363bf2017178b7` |
+| `docs/SRS-WEB.md` | v0.4 | DRAFT / IN REVIEW; not PO-approved | `81842888aec970363fc87f5f11c487b248227c55` |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | initial | IN PROGRESS | Created in this checkpoint |
 | `docs/WORKLOG.md` | initial | ACTIVE | Created in this checkpoint |
 
@@ -40,9 +40,11 @@ Important interpretation: user confirmed format selection, not multi-format expo
 ## Latest audit findings
 
 - AUD-001 FIXED: BRD platform status aligned to Web; Q-01 closed; DEC-09 recorded.
-- AUD-002 FIXED: SRS module IDs renamed to WEB-MOD-xx and crosswalk added to BRD MOD-xx.
+- AUD-002 FIXED: SRS module IDs renamed to WEB-MOD-xx; 8-module sitemap, Screen Registry, module detail and BRD MOD-xx crosswalk aligned.
 - AUD-003 OPEN: SRS still lacks complete User Flow, Status Lifecycle and per-screen A-F specifications required by Web Template v2.2.
 - AUD-004 IN PROGRESS: REQ-to-FR-to-AC traceability needs a full row-by-row audit.
+- AUD-011 FIXED: SRS detailed rules renamed SBR-xx to avoid collision with BRD BR-xx.
+- AUD-012 FIXED: SRS 8-module sitemap, registry, module details and crosswalk aligned.
 - AUD-005 FIXED: one selected output format per request is the confirmed interpretation; simultaneous multi-format remains TBD.
 - AUD-006..010 OPEN: approval/rights, authentication/RBAC, output contracts, NFR targets and FR/AC coverage.
 
