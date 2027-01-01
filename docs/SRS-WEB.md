@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.7  
+> **Phiên bản:** v0.8  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.7 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.8 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -47,6 +47,7 @@
 | v0.5 | 02/01/2027 | Draft | Bổ sung User Flow và Status Lifecycle đề xuất cho 8 WEB-MOD | 6 |
 | v0.6 | 02/01/2027 | Draft | Liên kết phụ lục Screen Specification A-F cho 14 màn hình ưu tiên | 6.9 |
 | v0.7 | 02/01/2027 | Draft | Hoàn thiện A-F coverage cho toàn bộ 21 màn hình trong Screen Registry | 6.9 |
+| v0.8 | 02/01/2027 | Draft | Bổ sung AC-24..AC-36 để mọi FR-01..FR-36 có ít nhất một AC; cập nhật traceability | 12, 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -925,6 +926,19 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-21 | FR-28 | Permission | User không có quyền tải artifact | Download | Server từ chối | [PROPOSED] |
 | AC-22 | FR-31 | Integration | Target API contract và credentials đã cấu hình | Send dataset | Request theo contract; kết quả được lưu | [TBD] |
 | AC-23 | FR-36 | Rights | Rights record không đáp ứng policy phân phối đã duyệt | Export/API distribution | Hành động bị chặn hoặc yêu cầu xử lý theo policy | [TBD] |
+| AC-24 | FR-03 | Happy | Document tồn tại và user được phép xem | Mở Document Detail | Metadata, trạng thái extraction và latest job được hiển thị | [PROPOSED] |
+| AC-25 | FR-04 | Validation/Edge | Document đang được tham chiếu bởi job/dataset/export | Archive hoặc delete | Hệ thống kiểm tra dependency và áp dụng policy; không xóa âm thầm dữ liệu liên quan | [TBD] |
+| AC-26 | FR-07 | Happy | Extraction có nội dung và page reference | Mở Extraction Preview | Nội dung theo trang và cảnh báo chất lượng khả dụng được hiển thị | [PROPOSED] |
+| AC-27 | FR-16 | Validation | Provider/model đang disabled hoặc không khả dụng | Mở provider selector | Không cho chọn cấu hình không khả dụng; nêu lý do | [PROPOSED] |
+| AC-28 | FR-18 | Edge/Audit | AI execution thành công hoặc thất bại | Kết thúc provider call | Ghi nhận provider/model/config version/usage nếu provider cung cấp; redact secret | [PROPOSED] |
+| AC-29 | FR-20 | Permission | User có quyền xem một phạm vi exercise | Mở Exercise List và lọc | Chỉ trả về exercise trong phạm vi được phép và giữ đúng filter | [PROPOSED] |
+| AC-30 | FR-23 | Validation | Dataset hợp lệ và scope thuộc dataset | Chọn scope export | Export request lưu đúng dataset/scope đã chọn | [PROPOSED] |
+| AC-31 | FR-29 | Happy | Có export records user được phép xem | Mở Export History | Hiển thị actor, dataset, format, thời điểm và kết quả | [PROPOSED] |
+| AC-32 | FR-30 | Security | Integration admin nhập target config hợp lệ | Save/validate target | Config được lưu; credential không được trả về plaintext | [PROPOSED] |
+| AC-33 | FR-32 | Integration/Edge | Delivery request đã được gửi | Target phản hồi success/failure/pending | Delivery record lưu trạng thái và response summary; không nhầm accepted với completed | [PROPOSED] |
+| AC-34 | FR-33 | Permission | OWNER được cấp quyền quản lý user/role | Tạo/cập nhật role assignment | Thay đổi được authorization và audit; user không đủ quyền bị từ chối | [PROPOSED] |
+| AC-35 | FR-34 | Permission/Audit | User được phép xem processing history | Tìm kiếm theo filter | Chỉ hiển thị event trong scope và ghi nhận actor/action/resource/outcome | [PROPOSED] |
+| AC-36 | FR-35 | Validation/Rights | User ghi nhận source, permission basis và evidence reference | Save rights record | Rights metadata được lưu ở trạng thái cần review; hệ thống không tự kết luận quyền phân phối hợp pháp | [PROPOSED] |
 
 Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước khi SRS chuyển Approved. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
 
@@ -946,8 +960,8 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | REQ-13 | WEB-MOD-06 | FR-24/27 | SBR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
-| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23 | [PROPOSED] |
-| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | [TBD] | [PROPOSED] |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [PROPOSED] |
+| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
 
 ### 13.2. Open Questions / Assumption Tracker
 
@@ -1041,4 +1055,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.7 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.8 (DRAFT / IN REVIEW).**
