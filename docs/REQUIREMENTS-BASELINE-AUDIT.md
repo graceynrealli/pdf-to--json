@@ -10,7 +10,7 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | `docs/BRD.md` | v0.2, DRAFT / IN REVIEW | Giữ trạng thái draft; đồng bộ nền tảng Web đã được xác nhận |
-| `docs/SRS-WEB.md` | v0.2, DRAFT / IN REVIEW | Sửa governance/traceability; chưa phải SRS hoàn chỉnh theo template |
+| `docs/SRS-WEB.md` | v0.6, DRAFT / IN REVIEW | Có 8 module flows/lifecycles và link tới screen annex; 7 màn hình còn thiếu A-F |
 | `digo_srs_template_web.md` | Template v2.2 Standard | Xác minh trực tiếp từ file template được cung cấp |
 | `BRD_Template_Standard_v2.1.md` | Template Standard v2.1 | Xác minh trực tiếp từ file template được cung cấp |
 
@@ -60,7 +60,7 @@ Không được suy ra các điểm sau là confirmed: danh sách exercise types
 | 1 | SRS Template Coverage | Tất cả heading bắt buộc của Template v2.2 có nội dung hoặc TBD/N/A có lý do | Documentation only |
 | 2 | Module & Screen Specs | Mỗi WEB-MOD có flow, lifecycle, FR, UI rules; mỗi SCR có A-F | Documentation only |
 | 3 | Traceability & Test Coverage | Mọi BRD REQ map tới SRS FR, BR, Screen/API/Job và AC; không có orphan ID | Documentation only |
-| 4 | PO Decision Pack | Câu hỏi được gom theo chủ đề, có options, impact, recommendation và trạng thái | PROPOSED only; không tự chốt |
+| 4 | PO Decision Pack | Câu hỏi được gom theo chủ đề, có options, impact, recommendation và trạng thái | CREATED — `docs/PO-DECISION-PACK.md`; PROPOSED only, không tự chốt |
 | 5 | Baseline Readiness Review | Không còn ID collision, status contradiction hoặc untracked TBD; PO approval vẫn tách biệt | No coding / no DB / no API implementation / no deploy |
 
 ## 6. Approval status
