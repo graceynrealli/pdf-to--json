@@ -13,8 +13,8 @@ Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requiremen
 | Artifact | Version | Status | Latest known commit |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `da667adbc8a45fb920894c4d251d45a4afa3a8bc` |
-| `docs/SRS-WEB.md` | v0.6 | DRAFT / IN REVIEW; not PO-approved | `40f7f6107f7759731da399e4b5241e88ade0b08f` |
-| `docs/SRS-WEB-SCREEN-SPECS.md` | v0.1 | DRAFT / IN REVIEW; 14/21 screens covered | `17d4d17da9df89d36168e6e20fb2de470da009de` |
+| `docs/SRS-WEB.md` | v0.7 | DRAFT / IN REVIEW; not PO-approved | `d90ea50dd44095fb5beb7c4e9d046223c0faf0aa` |
+| `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `86e55c7a7c7fb8ece614537eab95f214a49361eb` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | PROPOSED / PENDING PO REVIEW | `c3abba0639349fdaefbbe2187a6461e5b95cd20c` |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.1 | IN PROGRESS | `1f0228bf55d2e3de497054d7b49b7e2bb0770279` |
 | `docs/WORKLOG.md` | v0.1 | ACTIVE | `3776de575b270a163f7fd9f8043bb9c138861fcd` |
@@ -43,7 +43,7 @@ Important interpretation: user confirmed format selection, not multi-format expo
 
 - AUD-001 FIXED: BRD platform status aligned to Web; Q-01 closed; DEC-09 recorded.
 - AUD-002 FIXED: SRS module IDs renamed to WEB-MOD-xx; 8-module sitemap, Screen Registry, module detail and BRD MOD-xx crosswalk aligned.
-- AUD-003 IN PROGRESS: User Flow and Status Lifecycle proposals are documented for all 8 WEB-MOD; detailed A-F specs cover 14/21 registered screens; 7 remain.
+- AUD-003 FIXED (template coverage): User Flow and Status Lifecycle proposals exist for all 8 WEB-MOD; A-F screen specs cover 21/21 registered screens. Remaining TBDs are explicit and decision-dependent.
 - AUD-004 IN PROGRESS: REQ-to-FR-to-AC traceability needs a full row-by-row audit.
 - AUD-011 FIXED: SRS detailed rules renamed SBR-xx to avoid collision with BRD BR-xx.
 - AUD-012 FIXED: SRS 8-module sitemap, registry, module details and crosswalk aligned.
@@ -54,7 +54,7 @@ See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit. See `docs/PO-D
 
 ## Next execution sequence
 
-1. Complete A-F specs for SCR-01, SCR-02, SCR-03, SCR-70, SCR-71, SCR-80 and SCR-81; then validate all 21 Screen Registry entries. Module User Flow and Status Lifecycle drafts exist for all 8 WEB-MOD.
+1. Run full row-by-row traceability/FR-AC coverage; validate screen annex against all 21 Screen Registry entries. Module User Flow and Status Lifecycle drafts exist for all 8 WEB-MOD.
 2. Complete module User Flows, lifecycle tables and module UI rules.
 3. Complete A-F screen specifications for all screens in Screen Registry; do not invent brand/design values.
 4. Build a traceability/coverage matrix: BRD REQ → SRS FR → BR → Screen/API/Job → AC; identify orphan and many-to-many mappings.
