@@ -1,0 +1,270 @@
+# PDF-to-Learning Tool — PO Decision Pack
+
+> **Version:** v0.1 · **Status:** PROPOSED / PENDING PO REVIEW · **Date:** 02/01/2027  
+> **Source baseline:** BRD v0.2, SRS Web v0.6 and open questions Q-02..Q-24.  
+> **Purpose:** Batch unresolved product decisions with options, impact and a recommendation. Nothing in this document is confirmed until the PO explicitly decides.
+
+## Decision status rules
+
+- **CONFIRMED:** only after explicit user/PO decision.
+- **RECOMMENDED:** BA/product recommendation for review; not approved.
+- **TBD:** missing input or external dependency.
+- Recommendations in this document must not be treated as implementation permission.
+
+## 1. Product workflow
+
+### PD-01 — Unit / Section identification (BRD Q-04; SRS Q-04)
+
+**Question:** How should document structure be identified and corrected?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Automatic detection only | Lowest manual effort, but weak control when PDF structure is irregular |
+| B | Manual Unit/Section definition only | Predictable but labor-intensive |
+| C | Automatic detection with manual review/correction | Balanced; requires structure editor and revision tracking |
+
+**Recommendation:** C. Use automatic detection as a draft, let the editor correct names/order/page ranges, and preserve the saved structure revision used by each processing job.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-02 — MVP exercise types (BRD Q-05)
+
+**Question:** Which exercise types are included in MVP?
+
+| Option | Scope | Impact |
+|---|---|---|
+| A | Multiple choice only | Simplest schema/export; narrow coverage |
+| B | Multiple choice + fill in the blank + matching | Moderate schema complexity |
+| C | All four BRD proposals: multiple choice, fill in the blank, matching, word formation | Broader coverage; more type-specific validation and export mapping |
+
+**Recommendation:** C as the candidate MVP list, but validate each type against representative PDFs before freezing schema. If schedule/capacity is tight, phase word formation separately rather than silently omitting it.
+
+**Status:** RECOMMENDED, not confirmed. All four types remain PROPOSED in BRD.
+
+### PD-03 — Generation mode (BRD Q-06)
+
+**Question:** Should the tool generate new exercises, extract/restructure existing exercises, or both?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Generate new questions from source content | Stronger authoring workflow; higher hallucination/quality-control risk |
+| B | Extract and normalize existing exercises | More faithful to source; depends heavily on PDF layout/OCR |
+| C | Support both as explicit processing modes | Covers both workflows; requires separate prompts, validations and provenance |
+
+**Recommendation:** C, with explicit mode selection per job and distinct provenance labels. Do not mix generated and extracted records without identifying origin.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-04 — Approval and draft export policy (BRD Q-09; SRS Q-09)
+
+**Question:** Is approval mandatory before every export/API delivery?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Only approved datasets can be exported or delivered | Strong control; slower internal iteration |
+| B | Draft export allowed for internal use; API/public distribution requires approval | Supports QA/review while retaining a distribution gate; needs clear draft labeling |
+| C | Any dataset can be exported/delivered | Fastest but highest quality and rights risk |
+
+**Recommendation:** B as a proposed operating model: allow clearly marked draft artifacts for internal review, block external API/public distribution until approval and rights policy are satisfied. The exact rights gate must be decided separately.
+
+**Status:** RECOMMENDED, not confirmed.
+
+## 2. Users, access and AI configuration
+
+### PD-05 — User model and authentication (BRD Q-10; SRS Q-19)
+
+**Question:** Is the product single-user or multi-user, and should local/server modes differ?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Single-user, no login in all modes | Simplest; unsuitable for shared server use and audit accountability |
+| B | Authentication and RBAC in both local and server modes | Consistent security model; more setup for local users |
+| C | Local single-user mode; server mode requires authentication/RBAC | Easier local onboarding while protecting shared deployments; two operating modes to document/test |
+
+**Recommendation:** C, subject to deployment/security requirements. Keep roles proposed until user model is approved.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-06 — Provider/model administration (BRD Q-07/Q-08)
+
+**Question:** Which providers/models are supported first, and who controls them?
+
+- Confirmed direction: multi-provider support.
+- Still TBD: initial provider list, model allowlist, fallback, quota/cost controls, prompt editing, temperature/token settings.
+- Option A: administrators configure providers/models; editors select only enabled options.
+- Option B: editors can also add/edit provider configuration.
+- Option C: one centrally managed provider config per deployment.
+
+**Recommendation:** A. Keep secrets server-side and write-only; expose only enabled provider/model choices to processing users. Start with a provider adapter contract and add providers after model/API review.
+
+**Status:** RECOMMENDED, not confirmed. Provider names remain TBD.
+
+## 3. Data and delivery contracts
+
+### PD-07 — Canonical exercise schema (BRD Q-13; SRS Q-13)
+
+**Question:** Reuse an existing schema or design a new one?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Adopt an existing LMS schema | Fast if a target platform/schema is known; creates target coupling |
+| B | Define a versioned canonical schema owned by this tool | Supports multi-format exports and multiple targets; requires schema governance |
+| C | Define a minimal common schema and target-specific extensions | Flexible but more complex validation/versioning |
+
+**Recommendation:** B for the first baseline, with explicit schema version and extensible type-specific payloads. Add target adapters only when an LMS contract is provided.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-08 — CSV representation (BRD Q-14)
+
+**Question:** How should nested options, matching pairs, answers and metadata be represented?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | One row per exercise; complex fields serialized as JSON strings in cells | Simple single-file export and loss-minimizing; less spreadsheet-friendly |
+| B | Multiple normalized CSV files (exercises, options, pairs, metadata) | Better relational structure; more files and import complexity |
+| C | Flatten repeated values into columns | Easy for simple MCQ; fragile across exercise types |
+
+**Recommendation:** B if the receiving workflow can accept a ZIP/package of CSV files; otherwise A with a documented, versioned column contract. Do not choose C as a universal format.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-09 — XLSX workbook layout (BRD Q-15)
+
+**Question:** What worksheet structure is required?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | One Exercises sheet with all fields | Easy to browse; nested data becomes difficult |
+| B | Exercises + Options + MatchingPairs + Metadata sheets linked by exercise_id | Preserves relationships and supports filtering; more complex workbook |
+| C | One sheet per Unit or exercise type | Familiar to reviewers; inconsistent layouts and difficult cross-unit analysis |
+
+**Recommendation:** B as the canonical review workbook candidate. Keep the sheet/column contract TBD until a representative output is reviewed.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-10 — Multi-format export request (SRS Q-23)
+
+**Question:** Can one request create multiple formats?
+
+- Current confirmed interpretation: user chooses an output format.
+- Option A: exactly one format per request.
+- Option B: multi-select formats and create several artifacts from one request.
+
+**Recommendation:** A for initial scope. Option B can be added later without changing the canonical dataset model.
+
+**Status:** A is the current working interpretation; simultaneous multi-format export remains TBD and is not confirmed.
+
+### PD-11 — LMS/API target (BRD Q-12; SRS Q-12)
+
+**Question:** Which learning platform and contract should the first integration target?
+
+Required inputs: platform name, API docs, sandbox, auth method, payload/schema, rate limits, idempotency, error semantics and test credentials.
+
+**Recommendation:** Do not freeze endpoint or payload design before receiving target documentation. Keep API integration as a confirmed direction only; implementation remains blocked on target contract.
+
+**Status:** TBD — external dependency.
+
+## 4. Rights, security and operations
+
+### PD-12 — Rights responsibility and evidence (BRD Q-16; SRS Q-16)
+
+**Question:** Who confirms rights, and what evidence is acceptable?
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Uploader self-declares only | Low friction; weak evidence |
+| B | Uploader records source/basis/evidence; designated owner/reviewer approves distribution | Stronger governance; requires role and evidence workflow |
+| C | Legal/compliance review required for every source | Strong control; potentially high operational overhead |
+
+**Recommendation:** B as a proposed workflow. The system should record evidence and scope, not make legal conclusions automatically. The responsible approver and evidence standard require PO/content-owner/legal input.
+
+**Status:** RECOMMENDED, not confirmed.
+
+### PD-13 — PDF limits and OCR (BRD Q-02/Q-03; SRS Q-02/Q-03)
+
+Required decisions:
+- Maximum file size, pages, concurrent uploads and batch size.
+- Whether scanned PDFs are in MVP.
+- OCR languages, engine/provider, confidence handling and per-page failure behavior.
+
+**Recommendation:** Support text extraction first and design an OCR extension point; decide scan/OCR scope after testing representative source PDFs. Do not set numeric limits without deployment capacity and sample-document evidence.
+
+**Status:** TBD.
+
+### PD-14 — Deployment topology and retention (BRD Q-11/Q-17)
+
+Required decisions:
+- Supported local OS and server OS.
+- Docker/container requirement.
+- Database, object/file storage and backup strategy.
+- Retention/deletion rules for PDFs, extracted text, prompts, AI outputs, exports, secrets and audit logs.
+
+**Recommendation:** Define local/server topology and retention by data class before architecture freeze. Avoid assuming a database, cloud vendor or container runtime.
+
+**Status:** TBD.
+
+### PD-15 — Scale, SLA and browser support (BRD Q-18; SRS Q-18/Q-21)
+
+Required decisions: concurrent users, PDFs/day, max pages, processing time targets, availability, RPO/RTO and browser/version matrix.
+
+**Recommendation:** Collect a small workload profile (normal day, peak day, largest expected PDF) and derive measurable NFR targets from it. Do not publish invented SLA values.
+
+**Status:** TBD.
+
+### PD-16 — Job updates (SRS Q-22)
+
+| Option | Behavior | Impact |
+|---|---|---|
+| A | Polling | Simplest infrastructure; repeated requests |
+| B | Server-Sent Events | Efficient one-way progress updates; reconnect behavior required |
+| C | WebSocket | Bidirectional and flexible; more operational complexity |
+
+**Recommendation:** B with polling fallback if deployment/proxy constraints permit. Confirm after local/server topology is known.
+
+**Status:** RECOMMENDED, not confirmed.
+
+## 5. UX foundation
+
+### PD-17 — UI language (SRS Q-20)
+
+Options: Vietnamese only; English only; bilingual Vietnamese/English.
+
+**Recommendation:** Keep UI localization-ready; select the initial language based on the actual operator group. Do not infer UI language from the language of PDF content.
+
+**Status:** TBD.
+
+### PD-18 — Design System (SRS Q-24)
+
+Required input: existing Figma, logo, brand guideline, component library or explicit permission to define a new visual system.
+
+**Recommendation:** Reuse an existing company/product Design System if one exists. Otherwise propose a small admin-tool UI kit for PO/design review before visual implementation.
+
+**Status:** TBD.
+
+## 6. PO decision register
+
+| Decision ID | Related question | Recommendation | Current status | Owner |
+|---|---|---|---|---|
+| PD-01 | Q-04 | Auto-detect + manual correction | RECOMMENDED | PO/BA |
+| PD-02 | Q-05 | Four candidate MVP exercise types | RECOMMENDED | PO |
+| PD-03 | Q-06 | Both generation and extraction modes | RECOMMENDED | PO |
+| PD-04 | Q-09 | Draft internal export; approval for distribution | RECOMMENDED | PO |
+| PD-05 | Q-10/Q-19 | Local single-user; server authenticated/RBAC | RECOMMENDED | PO/Tech Lead |
+| PD-06 | Q-07/Q-08 | Admin manages providers; editor selects enabled provider | RECOMMENDED | PO/Tech Lead |
+| PD-07 | Q-13 | Versioned canonical schema | RECOMMENDED | PO/Tech Lead |
+| PD-08 | Q-14 | Normalized CSV package or JSON-in-cell fallback | RECOMMENDED | PO/BA |
+| PD-09 | Q-15 | Multi-sheet XLSX | RECOMMENDED | PO/BA |
+| PD-10 | Q-23 | One format per request initially | WORKING INTERPRETATION | PO |
+| PD-11 | Q-12 | Defer contract until target API supplied | BLOCKED_EXTERNAL_INPUT | PO/Integration |
+| PD-12 | Q-16 | Evidence capture + designated approval | RECOMMENDED | PO/Content Owner |
+| PD-13 | Q-02/Q-03 | Decide after sample PDF/OCR evaluation | TBD | PO/Tech Lead |
+| PD-14 | Q-11/Q-17 | Decide topology and retention before architecture | TBD | Tech Lead/PO |
+| PD-15 | Q-18/Q-21 | Derive NFR from workload profile | TBD | PO/Tech Lead |
+| PD-16 | Q-22 | SSE with polling fallback | RECOMMENDED | Tech Lead |
+| PD-17 | Q-20 | Localization-ready; initial language TBD | TBD | PO |
+| PD-18 | Q-24 | Reuse existing Design System if available | TBD | PO/Designer |
+
+## 7. Governance note
+
+This pack is a decision-support artifact only. It does not change BRD/SRS status, approve any proposal, authorize coding, or authorize DB/API/deployment work. After PO decisions are received, update the relevant BRD/SRS sections and traceability rows first; only then should implementation planning be baselined.
