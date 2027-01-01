@@ -10,7 +10,7 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | `docs/BRD.md` | v0.2, DRAFT / IN REVIEW | Giữ trạng thái draft; đồng bộ nền tảng Web đã được xác nhận |
-| `docs/SRS-WEB.md` | v0.6, DRAFT / IN REVIEW | Có 8 module flows/lifecycles và link tới screen annex; 7 màn hình còn thiếu A-F |
+| `docs/SRS-WEB.md` | v0.7, DRAFT / IN REVIEW | Có 8 module flows/lifecycles và A-F coverage cho 21/21 màn hình; unresolved decisions vẫn TBD |
 | `digo_srs_template_web.md` | Template v2.2 Standard | Xác minh trực tiếp từ file template được cung cấp |
 | `BRD_Template_Standard_v2.1.md` | Template Standard v2.1 | Xác minh trực tiếp từ file template được cung cấp |
 
