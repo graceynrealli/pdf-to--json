@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.2  
+> **Phiên bản:** v0.3  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.2 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.3 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -42,6 +42,7 @@
 |---|---|---|---|---|
 | v0.1 | 02/01/2027 | Draft | Khởi tạo SRS Web từ BRD v0.2 và template Web | Toàn tài liệu |
 | v0.2 | 02/01/2027 | Draft | Đồng bộ trạng thái nền tảng Web; phân biệt ID module của SRS với BRD; bổ sung crosswalk và làm rõ giới hạn xác nhận export | 1, 2, 3, 6, 13 |
+| v0.3 | 02/01/2027 | Draft | Đồng bộ sitemap, Screen Registry, module detail và traceability về cùng 8 WEB-MOD; tách namespace SBR khỏi BRD BR | 1, 3, 6, 8, 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -114,7 +115,7 @@ Không tự đặt mã màu, font, breakpoint hoặc thư viện UI khi chưa c�
 | Screen | SCR-xx |
 | Role | ROLE-xx |
 | Function | FR-xx |
-| Business Rule | BR-xx |
+| Business Rule | SBR-xx (SRS Web); BR-xx dành cho business rule trong BRD |
 | Message | MSG-xx |
 | Component | CMP-<scr>-xx |
 | API | API-xx |
@@ -191,16 +192,19 @@ PDF-to-Learning Tool
 │  ├─ WEB-MOD-03 Processing
 │  │  ├─ SCR-30 Processing Configuration
 │  │  └─ SCR-31 Job Detail
-│  ├─ WEB-MOD-04 Exercise Review
+│  ├─ WEB-MOD-05 Exercise Review
 │  │  ├─ SCR-40 Exercise List
 │  │  └─ SCR-41 Exercise Editor/Review
-│  ├─ WEB-MOD-05 Export
+│  ├─ WEB-MOD-06 Export
 │  │  ├─ SCR-50 Export Center
 │  │  └─ SCR-51 Export Detail
-│  ├─ WEB-MOD-06 Integrations & AI Providers
+│  ├─ WEB-MOD-04 AI Providers & Generation
 │  │  ├─ SCR-60 AI Provider Settings
+│  ├─ WEB-MOD-07 API Integration
+│  │  └─ SCR-60 AI Provider Settings
+│  ├─ WEB-MOD-07 API Integration
 │  │  └─ SCR-61 Learning Platform Integration
-│  ├─ WEB-MOD-07 Administration
+│  ├─ WEB-MOD-08 Administration
 │  │  ├─ SCR-70 Users & Roles
 │  │  ├─ SCR-71 Processing History
 │  │  └─ SCR-72 Rights & Usage Records
@@ -225,15 +229,15 @@ Toàn bộ sitemap và danh sách màn hình trên là [PROPOSED]. Login, user m
 | WEB-MOD-02 | SCR-21 | Structure Editor | Full Page | /documents/:id/structure | ROLE-01/02 | [PROPOSED] |
 | WEB-MOD-03 | SCR-30 | Processing Configuration | Full Page | /documents/:id/process | ROLE-01/02 | [PROPOSED] |
 | WEB-MOD-03 | SCR-31 | Processing Job Detail | Full Page | /jobs/:id | Authorized roles | [PROPOSED] |
-| WEB-MOD-04 | SCR-40 | Exercise List | Full Page | /exercises | ROLE-01/02/03 | [PROPOSED] |
-| WEB-MOD-04 | SCR-41 | Exercise Editor/Review | Full Page | /exercises/:id | ROLE-01/02/03 | [PROPOSED] |
-| WEB-MOD-05 | SCR-50 | Export Center | Full Page | /exports | ROLE-01/02/03 | [PROPOSED] |
-| WEB-MOD-05 | SCR-51 | Export Detail | Full Page | /exports/:id | Authorized roles | [PROPOSED] |
-| WEB-MOD-06 | SCR-60 | AI Provider Settings | Full Page | /settings/providers | ROLE-01/04 | [PROPOSED] |
-| WEB-MOD-06 | SCR-61 | Platform Integration | Full Page | /settings/integrations | ROLE-01/04 | [PROPOSED] |
-| WEB-MOD-07 | SCR-70 | Users & Roles | Full Page | /settings/users | ROLE-01 | [PROPOSED] |
-| WEB-MOD-07 | SCR-71 | Processing History | Full Page | /history | ROLE-01/02/03/04 | [PROPOSED] |
-| WEB-MOD-07 | SCR-72 | Rights & Usage Records | Full Page | /rights | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-05 | SCR-40 | Exercise List | Full Page | /exercises | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-05 | SCR-41 | Exercise Editor/Review | Full Page | /exercises/:id | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-06 | SCR-50 | Export Center | Full Page | /exports | ROLE-01/02/03 | [PROPOSED] |
+| WEB-MOD-06 | SCR-51 | Export Detail | Full Page | /exports/:id | Authorized roles | [PROPOSED] |
+| WEB-MOD-04 | SCR-60 | AI Provider Settings | Full Page | /settings/providers | ROLE-01/04 | [PROPOSED] |
+| WEB-MOD-07 | SCR-61 | Platform Integration | Full Page | /settings/integrations | ROLE-01/04 | [PROPOSED] |
+| WEB-MOD-08 | SCR-70 | Users & Roles | Full Page | /settings/users | ROLE-01 | [PROPOSED] |
+| WEB-MOD-08 | SCR-71 | Processing History | Full Page | /history | ROLE-01/02/03/04 | [PROPOSED] |
+| WEB-MOD-08 | SCR-72 | Rights & Usage Records | Full Page | /rights | ROLE-01/02/03 | [PROPOSED] |
 | System | SCR-80 | Profile & Preferences | Full Page | /profile | Authenticated | [PROPOSED] |
 | System | SCR-81 | System Error Pages | Full Page | N/A | System | [PROPOSED] |
 
@@ -244,12 +248,13 @@ SRS sử dụng mã `WEB-MOD-xx` để phân rã module theo trải nghiệm Web
 | SRS Web Module | Phạm vi | BRD module được bao phủ | Ghi chú |
 |---|---|---|---|
 | WEB-MOD-01 | Document Intake & Management | MOD-01 | Tiếp nhận/quản lý PDF |
-| WEB-MOD-02 | PDF Extraction & Document Structuring | MOD-02, MOD-03 | Tách extraction và structuring ở BRD nhưng gom trong trải nghiệm Web |
+| WEB-MOD-02 | PDF Extraction & Document Structuring | MOD-02, MOD-03 | Gom extraction và structuring trong trải nghiệm Web |
 | WEB-MOD-03 | Processing Configuration & Job Orchestration | MOD-04 | Cấu hình và điều phối job |
-| WEB-MOD-04 | Exercise Review & Approval | MOD-07 | Validation/review |
-| WEB-MOD-05 | Multi-format Export | MOD-08 | JSON/CSV/XLSX |
-| WEB-MOD-06 | AI Provider Management & API Integration | MOD-05, MOD-09 | Hai phân hệ BRD được gom trong khu vực Integrations |
-| WEB-MOD-07 | User, History & Rights Administration | MOD-10, MOD-11, MOD-12 | Ba phân hệ quản trị BRD |
+| WEB-MOD-04 | AI Provider Management & Exercise Generation | MOD-05, MOD-06 | Quản lý provider và tạo/cấu trúc hóa bài tập |
+| WEB-MOD-05 | Validation, Exercise Review & Approval | MOD-07 | Validation/review |
+| WEB-MOD-06 | Multi-format Export | MOD-08 | JSON/CSV/XLSX |
+| WEB-MOD-07 | API Integration | MOD-09 | Tích hợp nền tảng học tập |
+| WEB-MOD-08 | User, History & Rights Administration | MOD-10, MOD-11, MOD-12 | Ba phân hệ quản trị BRD |
 | — | Cross-cutting shell / navigation | — | Không tạo module nghiệp vụ riêng |
 
 ### 3.3. High-level E2E Flow
@@ -534,6 +539,8 @@ Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy t
 
 ## 8. Business Rules & Messages
 
+> **ID namespace:** Các rule chi tiết trong SRS dùng mã `SBR-xx`. Mã `BR-xx` được giữ cho business rules cấp BRD. Không tái sử dụng cùng một ID cho hai nội dung khác nhau.
+
 ### 8.1. Business Rules (Full Logic)
 
 | Rule ID | Nội dung | Trigger | Xử lý | Message | Ngoại lệ | Trạng thái |
@@ -814,4 +821,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.2 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.3 (DRAFT / IN REVIEW).**
