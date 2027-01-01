@@ -15,6 +15,7 @@ Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requiremen
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `da667adbc8a45fb920894c4d251d45a4afa3a8bc` |
 | `docs/SRS-WEB.md` | v0.6 | DRAFT / IN REVIEW; not PO-approved | `40f7f6107f7759731da399e4b5241e88ade0b08f` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.1 | DRAFT / IN REVIEW; 14/21 screens covered | `93e7c9dee65c6eae6d98d7535c14d41a422bf5c7` |
+| `docs/PO-DECISION-PACK.md` | v0.1 | PROPOSED / PENDING PO REVIEW | `c3abba0639349fdaefbbe2187a6461e5b95cd20c` |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | initial | IN PROGRESS | Created in this checkpoint |
 | `docs/WORKLOG.md` | initial | ACTIVE | Created in this checkpoint |
 
@@ -49,7 +50,7 @@ Important interpretation: user confirmed format selection, not multi-format expo
 - AUD-005 FIXED: one selected output format per request is the confirmed interpretation; simultaneous multi-format remains TBD.
 - AUD-006..010 OPEN: approval/rights, authentication/RBAC, output contracts, NFR targets and FR/AC coverage.
 
-See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit.
+See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit. See `docs/PO-DECISION-PACK.md` for grouped unresolved decisions and recommendations.
 
 ## Next execution sequence
 
