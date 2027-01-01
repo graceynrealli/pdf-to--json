@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
 > **Version:** v0.1 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
-> **Source:** BRD v0.2, SRS Web v0.8.  
+> **Source:** BRD v0.2, SRS Web v0.9.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
 ## 1. Coverage summary
@@ -21,18 +21,18 @@
 
 | BRD REQ | SRS Web Module | SRS FR | SRS Rule | Screen | AC | Status |
 |---|---|---|---|---|---|---|
-| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04 | [PROPOSED] |
-| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06 | [PROPOSED] |
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04, AC-24..25 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26 | [PROPOSED] |
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
-| REQ-07 | WEB-MOD-04 | FR-15..18 | SBR-13..15 | SCR-60/SCR-30/SCR-31 | AC-12..14 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17..18 | SBR-14..15 | SCR-31 | AC-13..14 | [PROPOSED] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17 | [PROPOSED] |
-| REQ-11 | WEB-MOD-06 | FR-24..25 | SBR-21..22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-24/26 | SBR-21/23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | WEB-MOD-06 | FR-24/27 | SBR-21/24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
-| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18..20 | [CONFIRMED] |
-| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22 | [CONFIRMED] direction; contract TBD |
+| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [PROPOSED] |
+| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
+| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; contract TBD |
 | REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [PROPOSED] |
 | REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
 
