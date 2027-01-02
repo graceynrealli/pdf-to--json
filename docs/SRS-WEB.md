@@ -527,10 +527,12 @@ Secret lifecycle, health-check behavior, provider fallback and state colors [TBD
 |---|---|---|---|---|---|---|---|
 | FR-15 | Quản lý provider config | Must | OWNER/INTEGRATION_ADMIN | provider/model/secret → validate/save | SBR-13 | SCR-60 | [PROPOSED] |
 | FR-16 | Chọn provider/model cho job | Must | EDITOR | available provider/model → selected config | SBR-13 | SCR-30 | [PROPOSED] |
-| FR-17 | Tạo/cấu trúc hóa exercise | Must | System | source + config + provider → draft dataset | SBR-14 | SCR-31 | [PROPOSED] |
+| FR-17 | Xử lý exercise theo hai mode: generate mới hoặc extract/restructure từ PDF | Must | System | source + selected mode + config + provider → draft dataset | SBR-14 | SCR-31 | [CONFIRMED] hai mode; chi tiết pipeline TBD |
 | FR-18 | Ghi nhận AI execution metadata | Should | System | provider/model/prompt version/usage → execution record | SBR-15 | SCR-31/SCR-71 | [PROPOSED] |
 
 **Multi-provider:** Hỗ trợ nhiều provider là [CONFIRMED] ở mức định hướng. Danh sách provider/model, fallback strategy, prompt editor, temperature/token parameters, chi phí và quota [TBD].
+
+**Processing modes [CONFIRMED — PD-03]:** Mỗi processing job chọn một trong hai mode: (1) `generate_new` — tạo bài tập mới từ nội dung nguồn; hoặc (2) `extract_restructure` — trích xuất và chuẩn hóa/tái cấu trúc bài tập đã có trong PDF. Không mặc định trộn hai mode trong cùng một job. Provenance label/field, prompt riêng, validation theo mode và quy tắc xử lý trường hợp PDF có cả hai dạng nội dung vẫn [TBD]/[PROPOSED].
 
 **Exercise types:** [CONFIRMED] MVP core types: `multiple_choice`, `fill_in_the_blank`, `matching`, `word_formation`. [CONFIRMED] Product direction requires extensibility for other exercise types found in source PDFs. [TBD] Extension mechanism, custom type schema, validation rules, UI configuration, and JSON/CSV/XLSX/API mapping for additional types. Do not silently map an unknown type to one of the four core types.
 
@@ -917,7 +919,7 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-10 | FR-13 | Happy | Job đang chạy | Mở job detail | Status/stage mới nhất được hiển thị | [PROPOSED] |
 | AC-11 | FR-14 | Edge | Job ở trạng thái không cho retry/cancel | Gửi retry/cancel | Hệ thống từ chối transition không hợp lệ | [PROPOSED] |
 | AC-12 | FR-15 | Security | Admin lưu provider secret | Save và xem lại cấu hình | Secret không được trả về client dạng plaintext | [PROPOSED] |
-| AC-13 | FR-17 | Happy | Source và config hợp lệ, provider sẵn sàng | Generate | Exercise draft được lưu, gắn job/source reference | [PROPOSED] |
+| AC-13 | FR-17 | Happy | Source và config hợp lệ, provider sẵn sàng; một processing mode đã được chọn | Run processing | Exercise draft được lưu, gắn job/source reference và phản ánh mode đã chọn | [PROPOSED] |
 | AC-14 | FR-17 | Edge | Provider timeout/quota error | Generate | Job ghi nhận lỗi stage; không đánh dấu hoàn tất giả | [PROPOSED] |
 | AC-15 | FR-19 | Validation | Dataset thiếu field bắt buộc | Validate | Validation report chỉ rõ lỗi và dataset không đạt trạng thái valid | [PROPOSED] |
 | AC-16 | FR-21 | Permission | User không có quyền edit exercise | Save edit | Server từ chối và dữ liệu không đổi | [PROPOSED] |
@@ -955,7 +957,7 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [PROPOSED] |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [CONFIRMED] both modes; detailed pipeline/provenance [TBD] |
 | REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [PROPOSED] |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
 | REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
@@ -974,7 +976,7 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | Q-03 | OCR | Scan PDF và OCR languages nào bắt buộc? | PO/Tech Lead | Open |
 | Q-04 | Structure | Rule nhận diện Unit/Section; manual correction? | PO/BA | Open |
 | Q-05 | Exercise types | Core MVP types: multiple_choice, fill_in_the_blank, matching, word_formation; extensibility for other PDF types confirmed. Extension schema/handling TBD. | PO | Resolved — scope direction confirmed |
-| Q-06 | Generation mode | Generate new, extract/restructure existing, hay cả hai? | PO | Open |
+| Q-06 | Generation mode | Hỗ trợ cả generate_new và extract_restructure; chọn một mode cho từng processing job. Provenance, mode-specific prompt/validation và xử lý PDF chứa cả hai dạng TBD (PD-03). | PO | Resolved — scope confirmed; details TBD |
 | Q-07 | Providers | Provider/model ban đầu? | PO/Tech Lead | Open |
 | Q-08 | AI configuration | Ai được cấu hình provider, prompt, parameters? | PO | Open |
 | Q-09 | Approval | Approval bắt buộc trước mọi export/API hay draft export được phép? | PO | Open |
