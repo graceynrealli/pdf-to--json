@@ -22,8 +22,8 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/DATA-CONTRACT.md` | v0.3 | PROPOSED; schema and targeted semantic validation evidence linked; DC-01..12 remain open | `741e87a1b4d26f0640c4c64435197f8d6a43c893` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; Draft 2020-12 schema check and example validation passed; not a product validator | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
 | `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type; schema validation passed | `74d33589913a6a101a825143521fb3644b97dd9d` |
-| `docs/DATA-CONTRACT-REVIEW.md` | v0.2 | Review findings, formal schema validation and targeted semantic results recorded | `43c49c87839bc33a32371def310e8ed8e94cf06a` |
-| `docs/DATA-CONTRACT-TEST-VECTORS.md` | v0.2 | DV-P01..P04 and DV-N01..N11 partially executed; DV-X01..X05 NOT RUN | `e991a8881358a030193265266356804805bc9493` |
+| `docs/DATA-CONTRACT-REVIEW.md` | v0.2 | Review findings, formal schema validation and targeted semantic results recorded | `dfc474689ac46be7f8661cb151ee5de1f763cd43` |
+| `docs/DATA-CONTRACT-TEST-VECTORS.md` | v0.2 | DV-P01..P04 and DV-N01..N11 partially executed; DV-X01..X05 NOT RUN | `f057ecb936ca54fc9592ce0043bd6a1dc0f37821` |
 | `docs/DATA-CONTRACT-DECISION-REVIEW.md` | v0.1 | Consolidated DC-01..DC-12 recommendations; not PO/Tech Lead approved | `6975425c83095be4a4b4cb6624671b65674be268` |
 
 ## Governance
