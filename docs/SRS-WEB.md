@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.10  
+> **Phiên bản:** v0.11  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -33,7 +33,7 @@
 | Phạm vi tài liệu | Toàn hệ thống Web, gồm UI, API và background jobs |
 | Nền tảng giao diện | Web Application [CONFIRMED] |
 | Môi trường triển khai | Local và Server [CONFIRMED] |
-| Phiên bản / Trạng thái | v0.9 / DRAFT - IN REVIEW |
+| Phiên bản / Trạng thái | v0.11 / DRAFT - IN REVIEW |
 | Ngày cập nhật | 02/01/2027 |
 | Người lập / Người duyệt | Chưa chỉ định / Chưa chỉ định |
 | Tài liệu tham chiếu | BRD v0.2; SRS Web Template v2.2 |
@@ -50,6 +50,7 @@
 | v0.8 | 02/01/2027 | Draft | Bổ sung AC-24..AC-36 để mọi FR-01..FR-36 có ít nhất một AC | 12, 13 |
 | v0.9 | 02/01/2027 | Draft | Sửa mapping REQ→FR/SBR/AC để không gán trùng hoặc gán sai phạm vi yêu cầu | 13 |
 | v0.10 | 02/01/2027 | Draft | Mở rộng AC-37..AC-70 sau FR × scenario coverage review; bổ sung integrity, rights, mode, export và recovery cases; giữ TBD khi thiếu contract/policy | 12, 13 |
+| v0.11 | 02/01/2027 | Draft | Bổ sung Data Contract v0.1, JSON Schema candidate v1.0.0, CSV/XLSX mapping đề xuất và AC-71..AC-75 | 7, 12, 13, Phụ lục A-B |
 
 ### 1.2. Design System & Visual Direction
 
@@ -751,7 +752,19 @@ All 21 registered screens now have A–F coverage. Several screen behaviors inte
 
 Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy tắc dữ liệu chính thức phải được thống nhất trong Data Contract.
 
-### 7.3. Master Data / Enum / Seed Data
+### 7.3. Canonical Data Contract Reference
+
+Canonical exercise dataset and JSON/CSV/XLSX mapping are specified in [DATA-CONTRACT.md](./DATA-CONTRACT.md). The candidate JSON Schema is [schemas/exercise-dataset.schema.json](../schemas/exercise-dataset.schema.json). Both are **PROPOSED**, not approved. The schema validates structural shape; semantic checks such as unique IDs, references, placeholder matching and answer-key consistency require additional validation rules. The contract does not define an LMS/API payload because PD-11 remains blocked on external input.
+
+| Contract area | Current baseline | Status |
+|---|---|---|
+| Canonical envelope and exercise record | Versioned dataset + stable exercise IDs + provenance | [PROPOSED] |
+| Core type payloads | Four distinct type-specific structures | [CONFIRMED] core type list; payload fields [PROPOSED] |
+| Extensible exercise type | Preserve unknown type and opaque payload; registry required for strict support | [CONFIRMED] extensibility direction; mechanism [PROPOSED] |
+| CSV package/fallback | Normalized multi-file package; JSON-in-cell fallback | [CONFIRMED] direction; file/column mapping [PROPOSED] |
+| XLSX | Four confirmed sheets, joined by exercise_id | [CONFIRMED] sheets; column mapping [PROPOSED] |
+
+### 7.4. Master Data / Enum / Seed Data
 
 | Danh mục | Giá trị đề xuất | Ai quản lý | Trạng thái |
 |---|---|---|---|
@@ -925,7 +938,7 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-16 | FR-21 | Permission | User không có quyền edit exercise | Save edit | Server từ chối và dữ liệu không đổi | [PROPOSED] |
 | AC-17 | FR-22 | Happy | Reviewer có quyền, revision ở trạng thái chờ review | Approve | Review record ghi actor/time/revision | [PROPOSED] |
 | AC-18 | FR-24/25 | Happy | Dataset được chọn và JSON là format được hỗ trợ | Export JSON | JSON artifact được tạo theo schema version đã duyệt | [PROPOSED] |
-| AC-19 | FR-26 | Edge | Dataset có nested/multi-answer fields chưa có mapping CSV | Export CSV | Hệ thống không âm thầm làm mất dữ liệu; báo mapping chưa hỗ trợ | [PROPOSED] |
+| AC-19, AC-72..73 | FR-26 | Edge | Dataset có nested/multi-answer fields chưa có mapping CSV | Export CSV | Hệ thống không âm thầm làm mất dữ liệu; báo mapping chưa hỗ trợ | [PROPOSED] |
 | AC-20 | FR-27 | Happy | Dataset hợp lệ và workbook layout đã được duyệt | Export XLSX | Workbook được tạo theo layout đã duyệt | [PROPOSED] |
 | AC-21 | FR-28 | Permission | User không có quyền tải artifact | Download | Server từ chối | [PROPOSED] |
 | AC-22 | FR-31 | Integration | Target API contract và credentials đã cấu hình | Send dataset | Request theo contract; kết quả được lưu | [TBD] |
@@ -978,8 +991,13 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-68 | FR-34 | Permission | User không được cấp quyền xem history của resource | Query processing history | Không rò rỉ event details ngoài access scope | [PROPOSED] |
 | AC-69 | FR-35 | Validation | Rights record thiếu source hoặc permission basis | Save rights record | Không chuyển record sang reviewed/approved; phần thiếu được thể hiện rõ | [PROPOSED] |
 | AC-70 | FR-36 | Rights | Distribution request thiếu approval hợp lệ hoặc rights policy không đạt | Request API/public distribution | Không cho phép distribution; draft/internal export được phân biệt theo PD-04 | [CONFIRMED] |
+| AC-71 | FR-19 | Schema/version | Dataset declares schema_version and core exercise payloads follow the matching schema | Validate canonical dataset | Structural validation checks schema version and type-specific core payload shape; it does not claim academic correctness | [PROPOSED] |
+| AC-72 | FR-26 | CSV package | Dataset contains exercises of all four core types | Export normalized CSV package | Package manifest and related files preserve exercise, type-specific content, answer-key status and source references without silently dropping records | [PROPOSED] |
+| AC-73 | FR-26 | CSV fallback | Consumer cannot accept a multi-file package | Export single CSV fallback | Complex content, answer key, source refs and metadata are serialized as valid JSON strings in the agreed columns | [PROPOSED] |
+| AC-74 | FR-27 | XLSX contract | Dataset contains multiple exercise types and nested payloads | Export XLSX | Workbook contains Exercises, Options, MatchingPairs and Metadata; Exercises preserves full content/answer payloads and child rows link by exercise_id | [PROPOSED] |
+| AC-75 | FR-17 | Provenance | Job mode and exercise origin are available | Persist exercise record | Dataset retains job-level processing_mode and per-exercise provenance.origin without treating them as interchangeable | [PROPOSED] |
 
-Coverage review note: AC-01..AC-70 broaden FR × scenario coverage. [PROPOSED] ACs need PO review; [TBD] cases depend on missing policy/contract/evidence. No AC execution is implied. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
+Coverage review note: AC-01..AC-75 broaden FR × scenario coverage. [PROPOSED] ACs need PO review; [TBD] cases depend on missing policy/contract/evidence. No AC execution is implied. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
 
 ## 13. Traceability Matrix & Open Questions
 
@@ -992,11 +1010,11 @@ Coverage review note: AC-01..AC-70 broaden FR × scenario coverage. [PROPOSED] A
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08, AC-42..45 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08, AC-46..47 | [PROPOSED] |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28, AC-51..54 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53 | [CONFIRMED] both modes; detailed pipeline/provenance [TBD] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57 | [PROPOSED] |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53, AC-75 | [CONFIRMED] both modes; detailed pipeline/provenance [TBD] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71 | [PROPOSED] |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18, AC-60 | [CONFIRMED] format |
 | REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61 | [CONFIRMED] format |
+| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61, AC-74 | [CONFIRMED] format |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18, AC-59 | [CONFIRMED] |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33, AC-64..66 | [CONFIRMED] direction; contract TBD |
 | REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23, AC-36, AC-69..70 | [PROPOSED] |
@@ -1055,38 +1073,16 @@ Coverage review note: AC-01..AC-70 broaden FR × scenario coverage. [PROPOSED] A
 
 ## Phụ lục A — Data Contract / Exercise Schema
 
-**Trạng thái:** [PROPOSED] — minh họa cấu trúc logic, chưa phải JSON Schema chính thức.
+**Trạng thái:** [PROPOSED] — contract review baseline, chưa PO/Tech Lead approved.
 
-Một Exercise record dự kiến có các nhóm:
-- identity: id, dataset_id, unit_id, exercise_type;
-- content: prompt/question, options hoặc pairs;
-- answer: correct answer / answer key;
-- explanation;
-- metadata: language, difficulty, tags;
-- provenance: source_document_id, page/section references;
-- lifecycle: draft/review/approved và revision.
-
-Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
-
-```json
-{
-  "id": "EX-001",
-  "type": "multiple_choice",
-  "question": "Which of the following is a renewable energy source?",
-  "options": [
-    {"id": "A", "text": "Coal"},
-    {"id": "B", "text": "Solar energy"},
-    {"id": "C", "text": "Natural gas"},
-    {"id": "D", "text": "Petroleum"}
-  ],
-  "correct_answer": "B",
-  "explanation": "Solar energy is renewable because sunlight is naturally replenished.",
-  "difficulty": "easy",
-  "source": {"document_id": "DOC-001", "page": 12, "section": "Vocabulary"}
-}
-```
+- Canonical envelope, exercise record, four core type payloads, provenance, answer-key semantics and validation layers: [DATA-CONTRACT.md](./DATA-CONTRACT.md).
+- Candidate JSON Schema v1.0.0: [schemas/exercise-dataset.schema.json](../schemas/exercise-dataset.schema.json).
+- Example dataset containing the four core types and one extension type: [examples/canonical-dataset.example.json](../examples/canonical-dataset.example.json).
+- Field names and mappings remain proposed until DC-01..DC-12 are resolved. The schema is not a production API or database schema.
 
 ## Phụ lục B — Export Contract Questions
+
+The current proposed CSV/XLSX mapping is documented in [DATA-CONTRACT.md](./DATA-CONTRACT.md).
 
 | Format | Đã xác nhận | Cần chốt |
 |---|---|---|
@@ -1104,4 +1100,4 @@ Ví dụ payload chỉ nhằm minh họa, chưa khóa field names hoặc enum:
 | PM / BA | Chưa chỉ định | Pending | — |
 | Tech Lead / Solution Architect | Chưa chỉ định | Pending | — |
 
-**Kết thúc — PDF-to-Learning Tool SRS Web v0.10 (DRAFT / IN REVIEW).**
+**Kết thúc — PDF-to-Learning Tool SRS Web v0.11 (DRAFT / IN REVIEW).**
