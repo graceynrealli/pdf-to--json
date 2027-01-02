@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
-> **Version:** v0.4 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
-> **Source:** BRD v0.2, SRS Web v0.12.  
+> **Version:** v0.5 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
+> **Source:** BRD v0.2, SRS Web v0.13.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
 ## 1. Coverage summary
@@ -91,7 +91,7 @@ The following are coverage categories to review, not proof of product defects:
 
 ## 4.1. FR × scenario coverage review (AC-01..AC-77)
 
-The review added AC-37..AC-70. These are draft acceptance criteria, not executed tests.
+The review added AC-37..AC-70 and AC-76..AC-77. These are draft acceptance criteria, not executed tests.
 
 | Scenario / FR group | Review result | Evidence / remaining constraint |
 |---|---|---|
