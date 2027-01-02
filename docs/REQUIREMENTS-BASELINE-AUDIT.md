@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
-> **Version:** v0.6  
+> **Version:** v0.7  
 > **Ngày kiểm tra:** 02/01/2027  
 > **Phạm vi:** BRD v0.2, SRS Web v0.14, screen specs v0.2, traceability v0.6, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
@@ -35,9 +35,9 @@
 | AUD-013 | High | BRD BR-08 và Appendix A mâu thuẫn PD-10 | BR-08/Appendix A được sửa: đúng một format mỗi export request trong initial scope | FIXED IN THIS PASS |
 | AUD-014 | Medium | BRD đánh dấu bốn exercise types là PROPOSED và screen selector ghi enum TBD dù PD-02 đã chốt | BRD 5.4 và SCR-30 selector/sample data được sửa đủ bốn core types; extension contract tiếp tục TBD | FIXED IN THIS PASS |
 | AUD-015 | Low | Worklog và audit checkpoint chứa baseline SHA/trạng thái/next steps cũ | Cập nhật checkpoint theo các file hiện tại và các finding mới | IN THIS PASS |
-| AUD-016 | Medium | Canonical schema và export mapping chưa có contract artifact để review | DATA-CONTRACT.md v0.1, candidate JSON Schema v1.0.0 and synthetic example created; schema syntax checked only, semantic validator and PO/Tech Lead approval pending | PARTIALLY REMEDIATED — documentation draft only |
+| AUD-016 | Medium | Canonical schema và export mapping chưa có contract artifact để review | Data Contract v0.3, candidate JSON Schema v1.0.0 and synthetic example reviewed. Draft 2020-12 schema self-check and example validation passed with jsonschema 4.26.0; targeted semantic vectors executed with limitations recorded. PO/Tech Lead approval pending | PARTIALLY REMEDIATED — validation evidence added; approval pending |
 | AUD-017 | High | Normalized CSV package could silently omit fill-in-the-blank text templates and opaque extension payloads | Data Contract v0.2 adds lossless `exercise_content.csv.content_json` and `answer_key_status.csv.answer_data_json`; type-specific files are projections | FIXED — documentation mapping; exporter not implemented/tested |
-| AUD-018 | Medium | Semantic validation expectations were too broad to guide acceptance and schema limitations were not explicit | Data Contract Review v0.1 records exact proposed checks and schema limitations; SRS AC-77 added | PARTIALLY REMEDIATED — PO/Tech review and formal validator pending |
+| AUD-018 | Medium | Semantic validation expectations were too broad to guide acceptance and schema limitations were not explicit | Data Contract Review v0.2 and Test Vectors v0.2 record schema and targeted semantic execution; incomplete semantic coverage and exporter tests remain open | PARTIALLY REMEDIATED — PO/Tech review and full semantic/export verification pending |
 | AUD-020 | Medium | SRS data dictionary retained a TBD exercise-type enum after PD-02 and SCR-30 had confirmed the four core types plus extensibility | SRS v0.13 updates the SCR-30 data dictionary and references Data Contract v0.2/test vectors; crosswalk updated | FIXED — documentation consistency |
 | AUD-021 | Medium | SRS REQ→AC traceability matrix did not yet list newly added AC-76/AC-77 although the ACs existed | SRS v0.14 updates REQ-09/10 and REQ-12 rows; Traceability v0.6 source baseline synchronized | FIXED — documentation consistency |
 
@@ -72,16 +72,16 @@
 - Registered screens: 21/21 have A-F screen-spec coverage.
 - AC execution: 0; no implementation/runtime verification has been performed.
 - AC depth: incomplete. Permission-negative, validation, edge, retry/recovery and mode-specific coverage still need review.
-- Output approach is agreed, but canonical JSON fields, CSV package/container and projection details, XLSX formatting/safety rules and compatibility behavior remain proposed/TBD. Data Contract v0.2 closes the identified lossless CSV payload gap at documentation level.
+- Output approach is agreed, but canonical JSON fields, CSV package/container and projection details, XLSX formatting/safety rules and compatibility behavior remain proposed/TBD. Data Contract v0.3 records validation evidence and links a consolidated DC-01..DC-12 recommendation pack; no PO/Tech Lead approval is recorded.
 - API integration remains a direction only; no target contract is available.
 
 ## 5. Next documentation work
 
 1. Resolve remaining AC TBD dependencies (RBAC, rights policy, OCR, artifact retention and LMS contract); refine and execute tests only after approval and implementation.
 2. Review the full BRD ↔ SRS ↔ Screen Specs ↔ Traceability chain for status, ID, rule and screen ownership consistency.
-3. Specify canonical exercise schema and JSON/CSV/XLSX contracts at a reviewable level without inventing LMS-specific fields.
+3. Obtain PO/Tech Lead review of DC-01..DC-11 recommendations; keep DC-12 blocked until target LMS evidence is supplied.
 4. Close evidence-dependent questions for OCR, deployment/retention and measurable NFRs when representative inputs are available.
-5. Re-run baseline audit and update worklog.
+5. Complete the remaining BRD ↔ SRS ↔ Screen Specs ↔ Traceability review and refresh the worklog after each approved decision.
 
 ## 6. Approval and implementation boundary
 
@@ -135,3 +135,13 @@
 - Screen inventory: 21 unique Screen Registry IDs and 21 matching screen-spec annex headings; no missing or unregistered screen IDs.
 - SRS REQ→AC matrix now includes AC-76 under REQ-12 and AC-77 under REQ-09/10.
 - These are static document inventory/ID checks, not test execution, schema validation or runtime evidence.
+
+
+## 13. Data Contract validation and decision consolidation — 2027-01-02
+
+- Repository baseline verified: `main` at `88301b2689847722bfccc9025e9a2168bd371492` before this pass.
+- Formal structural validation executed with Python `jsonschema` 4.26.0 / Draft 2020-12. Schema self-check passed; the five-exercise synthetic example passed with date-time format assertion enabled.
+- Positive vectors DV-P01..P04 and negative vectors DV-N01..N11 were executed. Schema-level and targeted semantic results are recorded in Test Vectors v0.2. Targeted semantic checks are not a complete or committed product validator.
+- Export round-trip vectors DV-X01..X05 remain NOT RUN because exporter implementation does not exist.
+- Data Contract v0.3 links a consolidated DC-01..DC-12 recommendation pack. All DC recommendations remain PROPOSED; DC-12 remains BLOCKED_EXTERNAL_INPUT. No PO/Tech Lead approval is recorded.
+- BRD/SRS remain DRAFT / IN REVIEW. No product code, DB, API, exporter, deployment, merge or release was performed.
