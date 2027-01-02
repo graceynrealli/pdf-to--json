@@ -13,11 +13,11 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
-| `docs/SRS-WEB.md` | v0.9 | DRAFT / IN REVIEW; not PO-approved | `f741bcbb4935c79965cad2efb3527546d6d50dde` |
+| `docs/SRS-WEB.md` | v0.10 | DRAFT / IN REVIEW; not PO-approved | `Pending refresh after AC coverage update` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.1 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped | `1d5edc3090b2562b6b978411866f9d1af8bc7e6a` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.2 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 70 AC | `1d5edc3090b2562b6b978411866f9d1af8bc7e6a` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.2 | DOCUMENTATION AUDIT — IN PROGRESS | `5f18fbac55d13a3bb098a20e6f262b7cc70c951c` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.3 | DOCUMENTATION AUDIT — IN PROGRESS | `5f18fbac55d13a3bb098a20e6f262b7cc70c951c` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
 
 ## Governance
@@ -60,14 +60,14 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 - AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
 - AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
 - AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
-- AUD-010: OPEN — AC category depth and retry/recovery coverage incomplete; ACs not executed.
+- AUD-010: OPEN — AC-01..70 expanded; unresolved retry/recovery, OCR, RBAC, rights and LMS-contract cases remain TBD; ACs not executed.
 - AUD-013: FIXED — BRD export rule and appendix now agree with PD-10.
 - AUD-014: FIXED — BRD and SCR-30 reflect all four confirmed core exercise types.
 - AUD-015: FIXED — checkpoint refreshed in this worklog update.
 
 ## Next execution sequence
 
-1. Expand FR × AC coverage across Happy, Validation, Permission, Edge and Retry/Recovery where applicable.
+1. Resolve remaining AC TBD dependencies and refine ACs with PO/Tech Lead; execute only after requirements approval and implementation.
 2. Cross-check BRD, SRS, screen specs and traceability for status/ID/rule/screen consistency.
 3. Detail canonical schema and JSON/CSV/XLSX contracts without assuming a target LMS contract.
 4. Collect evidence for OCR, deployment/retention and NFR decisions.
@@ -83,3 +83,11 @@ If a decision requires unavailable external evidence or a product choice not saf
 - This audit pass detected and fixed two cross-document decision drift issues: BRD BR-08/Appendix A contradicted PD-10; BRD exercise-type table and SCR-30 selector/sample data contradicted PD-02.
 - Updated `docs/REQUIREMENTS-BASELINE-AUDIT.md` with current decision status and findings AUD-013..015.
 - BRD/SRS remain DRAFT / IN REVIEW. No implementation, DB/API coding or deployment was authorized.
+
+
+## 2027-01-02 — FR × AC coverage review
+
+- Reviewed all 36 SRS FR against scenario applicability and added AC-37..AC-70 (70 AC total).
+- Expanded traceability with scenario coverage summary and explicit unresolved dependencies.
+- Updated audit finding AUD-010 to PARTIALLY REMEDIATED; documentation coverage improved, but PO/evidence dependencies and test execution remain open.
+- No source code, database, API implementation, deployment, merge or release was performed.
