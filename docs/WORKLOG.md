@@ -13,11 +13,11 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
-| `docs/SRS-WEB.md` | v0.13 | DRAFT / IN REVIEW; 77 AC; not PO-approved | `afd735cff2566f6bc2465d20d04e01060aa6b2bc` |
+| `docs/SRS-WEB.md` | v0.14 | DRAFT / IN REVIEW; 77 AC; not PO-approved | `817bb78a714a9059cc6baf43b19b2389f2a6926e` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.5 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `429fe94189f477a9a7db725df126db61b307e73c` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.6 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `79d77e322f2377dd0e36138d9238c97f20e872f5` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `2f4bb7dd9d68940fdfb0c302f9d7b0a9c88a37d0` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `648dd9d7ec6fda36b205b7af8b2ebbc5885169b5` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
 | `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `0d36704ef311109d67a2fb095905b7cf8b993d90` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
@@ -67,6 +67,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 - AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending.
 - AUD-017: FIXED at documentation level — normalized CSV now carries lossless content and answer payload JSON; no exporter exists yet.
 - AUD-020: FIXED — SRS data dictionary exercise types now align with PD-02 and screen specs.
+- AUD-021: FIXED — SRS REQ→AC matrix now includes AC-76/AC-77 in the correct REQ rows.
 - AUD-018: PARTIALLY REMEDIATED — semantic rules and schema limitations documented; formal validator and PO/Tech Lead review pending.
 - AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
 - AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
@@ -118,5 +119,5 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Added `docs/DATA-CONTRACT-REVIEW.md` and `docs/DATA-CONTRACT-TEST-VECTORS.md`; updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
 - Added proposed semantic validation rules (including answer completeness by core type) and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
 - Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
-- SRS Web v0.13 has 77 AC; Traceability v0.5 maps 77/77 AC; audit v0.5 records AUD-017 and AUD-020 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
+- SRS Web v0.14 has 77 AC; Traceability v0.6 maps 77/77 AC; audit v0.5 records AUD-017, AUD-020 and AUD-021 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
 - All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.
