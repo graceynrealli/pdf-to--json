@@ -8,12 +8,13 @@ What works now:
 - `extract`: reads pages (text layer when present, otherwise the page image, using a vision model) and writes a canonical dataset (`schemas/exercise-dataset.schema.json`). Two modes: `extract_restructure` (copy what the book prints) and `generate_new`. Needs `ANTHROPIC_API_KEY`.
 - `key` / `apply-key`: reads an answer-key PDF laid out as `101 (B)` (side-by-side columns become one sheet each), fills missing answers and flags disagreements as `needs_review`.
 - `validate`: schema check plus rules a schema cannot express (unique ids, option and blank references, answer completeness).
+- `detect-structure`: guesses units from headings like "Unit 3" or "Test 2" in the text layer and writes a structure file (a saved revision). Edit the file by hand to correct it. Image scans have no text layer, so the file comes out empty and you write the units yourself. `extract --structure file --unit UNIT-01` then reads that unit's pages and fills `unit_id` and `structure_revision_id`.
 - `estimate`: rough token count for a run (and a cost if you pass the current per-million prices), before spending anything.
 - `export-csv`: the normalized CSV package in one ZIP (manifest plus eleven files, as in `docs/DATA-CONTRACT.md` section 7.1), or one CSV with `--single`. Marked as a draft export.
 - `export-xlsx`: a review workbook (Exercises, Options, MatchingPairs, Metadata, linked by exercise_id). Text is never written as a formula; text starting with `=`, `+`, `-` or `@` gets a leading apostrophe. A value longer than one cell can hold is rejected.
 - `export-app`: converts a dataset to lesson JSON for the IELTS practice app's admin import page (drafts only).
 
-Not built yet: structure detection (you give page ranges), the web UI, users and roles, job progress updates.
+Not built yet: structure detection for image scans, the web UI, users and roles, job progress updates.
 
 ## Usage
 

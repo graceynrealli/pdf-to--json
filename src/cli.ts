@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
+import { assignUnits, detectUnits, newStructure, pagesOfUnit, validateStructure, type Structure } from "./structure/structure.js";
 import { estimateRun } from "./estimate.js";
 import { buildXlsx } from "./export/xlsx.js";
 import { buildCsvPackage, buildSingleCsv } from "./export/csv.js";
@@ -14,8 +15,9 @@ import { inspectPages, pageCount, pageText, parsePageRange, renderPageJpeg } fro
 
 const USAGE = `Usage:
   pdf-to-json inspect <pdf> [--pages 1-20]
+  pdf-to-json detect-structure <pdf> --out <structure.json> [--doc-id ID]   guess units from headings; edit the file, then use it
   pdf-to-json estimate <pdf> --pages 20-25 [--group 1] [--price-in USD_PER_M --price-out USD_PER_M]
-  pdf-to-json extract <pdf> --pages 20-25 --out <dir> [--mode extract_restructure|generate_new] [--group 1] [--doc-id ID]
+  pdf-to-json extract <pdf> --pages 20-25 --out <dir> [--mode extract_restructure|generate_new] [--group 1] [--doc-id ID] [--structure structure.json --unit UNIT-01]
   pdf-to-json key <key.pdf> [--pages 1-4]                 list the answer sheets found (question count per sheet)
   pdf-to-json apply-key <dataset.json> <key.pdf> --sheet N --out <dataset.json>
   pdf-to-json validate <dataset.json>
@@ -80,20 +82,44 @@ const exportXlsx = async (file: string, values: { out?: string }): Promise<void>
   console.log(`Wrote ${values.out} (${dataset.exercises.length} exercise(s)). Draft export for internal review.`);
 };
 
-const extract = async (pdf: string, values: { pages?: string; out?: string; mode?: string; group?: string; "doc-id"?: string }): Promise<void> => {
-  if (!values.pages || !values.out) return fail(USAGE);
+const docIdOf = (pdf: string, given?: string): string => given ?? basename(pdf).replace(/\.pdf$/i, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40);
+
+const detectStructure = (pdf: string, values: { out?: string; "doc-id"?: string }): void => {
+  if (!values.out) return fail(USAGE);
+  const total = pageCount(pdf);
+  const pages = Array.from({ length: total }, (_v, i) => ({ page: i + 1, text: pageText(pdf, i + 1) }));
+  const units = detectUnits(pages);
+  const structure = newStructure(docIdOf(pdf, values["doc-id"]), units);
+  const issues = validateStructure(structure, total);
+  writeJson(values.out, structure);
+  console.log(`Found ${units.length} unit(s) in ${total} page(s); wrote ${values.out}.`);
+  if (units.length === 0) console.log("No headings in a text layer (image scans have none). Write the units by hand in that file.");
+  for (const i of issues) console.error(`  ${i.message}`);
+};
+
+const extract = async (pdf: string, values: { pages?: string; out?: string; mode?: string; group?: string; "doc-id"?: string; structure?: string; unit?: string }): Promise<void> => {
+  let structure: Structure | undefined;
+  let pageSpec = values.pages;
+  if (values.structure) {
+    structure = readJson<Structure>(values.structure);
+    const issues = validateStructure(structure, pageCount(pdf));
+    if (issues.length > 0) return fail(`Structure is invalid: ${issues[0]?.message ?? ""}`);
+    if (values.unit) pageSpec = pagesOfUnit(structure, values.unit).join(",");
+  }
+  if (!pageSpec || !values.out) return fail(USAGE);
   const mode = (values.mode ?? "extract_restructure") as ProcessingMode;
   if (mode !== "extract_restructure" && mode !== "generate_new") return fail(`Unknown mode: ${mode}`);
   const apiKey = process.env["ANTHROPIC_API_KEY"];
   if (!apiKey) return fail("Set ANTHROPIC_API_KEY first (see .env.example).");
-  const inputs: PageInput[] = parsePageRange(values.pages).map((page) => {
+  const inputs: PageInput[] = parsePageRange(pageSpec).map((page) => {
     const text = pageText(pdf, page);
     return (text.match(/[\p{L}\p{N}]/gu) ?? []).length >= 40 ? { page, kind: "text", text } : { page, kind: "image", jpegBase64: renderPageJpeg(pdf, page) };
   });
   const groups = chunk(inputs, Math.max(1, Number(values.group ?? 1)));
-  const sourceDocumentId = values["doc-id"] ?? basename(pdf).replace(/\.pdf$/i, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40);
+  const sourceDocumentId = structure?.source_document_id ?? docIdOf(pdf, values["doc-id"]);
   console.log(`Reading ${inputs.length} page(s) in ${groups.length} call(s) with ${process.env["PDF_TO_JSON_MODEL"] ?? DEFAULT_MODEL}...`);
   const { dataset, failed } = await extractDataset(groups, anthropicComplete(apiKey, process.env["PDF_TO_JSON_MODEL"]), { mode, sourceDocumentId });
+  if (structure) assignUnits(dataset, structure);
   const issues = validateDataset(dataset);
   const file = join(values.out, "dataset.json");
   writeJson(file, dataset);
@@ -145,10 +171,11 @@ const exportApp = (file: string, values: { id?: string; title?: string; level?: 
 const main = async (): Promise<void> => {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" }, "price-in": { type: "string" }, "price-out": { type: "string" }, single: { type: "boolean" } },
+    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" }, "price-in": { type: "string" }, structure: { type: "string" }, unit: { type: "string" }, "price-out": { type: "string" }, single: { type: "boolean" } },
   });
   const [command, first, second] = positionals;
   if (command === "inspect" && first) return inspect(first, values.pages);
+  if (command === "detect-structure" && first) return detectStructure(first, values);
   if (command === "estimate" && first) return estimate(first, values);
   if (command === "export-xlsx" && first) return exportXlsx(first, values);
   if (command === "export-csv" && first) return exportCsv(first, values);
