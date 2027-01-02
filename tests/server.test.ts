@@ -7,6 +7,8 @@ import { strFromU8, unzipSync } from "fflate";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Complete } from "../src/llm/extract.js";
 import { createApp, type AppDeps } from "../src/server/app.js";
+import { LoginLimiter, SessionStore, UserStore } from "../src/server/auth.js";
+import { ProviderConfig } from "../src/server/providers.js";
 import { DocumentStore } from "../src/server/documents.js";
 import { JobStore } from "../src/server/jobs.js";
 import type { PdfPort } from "../src/server/pdf-port.js";
@@ -31,12 +33,14 @@ let server: Server;
 let base: string;
 let pending: Promise<void>[];
 let complete: Complete | undefined;
-let authorize: AppDeps["authorize"];
+let auth: AppDeps["auth"];
+let users: UserStore;
 
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), "p2j-"));
   pending = [];
-  authorize = undefined;
+  auth = undefined;
+  users = new UserStore(join(dir, "users.json"));
   complete = async ({ content }) => {
     const page = Number(/Page (\d+)/.exec(content.map((c) => (c.type === "text" ? c.text : "")).join("\n"))?.[1]);
     return JSON.stringify({ exercises: [exercise(page)] });
@@ -45,10 +49,11 @@ beforeEach(async () => {
     pdf: fakePdf,
     documents: new DocumentStore(join(dir, "documents"), fakePdf),
     jobs: new JobStore(join(dir, "jobs")),
+    providers: new ProviderConfig(join(dir, "providers.json"), ["model-a", "model-b"]),
     completeFor: () => complete,
     maxUploadBytes: 1000,
     background: (work) => void pending.push(work),
-    authorize: (req) => authorize?.(req),
+    ...(auth ? { auth } : {}),
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -209,10 +214,34 @@ describe("export", () => {
   });
 });
 
-describe("authorization hook", () => {
-  it("lets health through and refuses the rest with 401", async () => {
-    authorize = () => "Sign in first";
-    expect((await fetch(`${base}/api/health`)).status).toBe(200);
-    expect((await fetch(`${base}/api/documents`)).status).toBe(401);
+describe("model choice", () => {
+  it("lists the enabled models and rejects one that is not enabled", async () => {
+    const list = (await (await fetch(`${base}/api/providers`)).json()) as { models: string[]; default: string };
+    expect(list).toEqual({ models: ["model-a", "model-b"], default: "model-a" });
+    const doc = await upload();
+    const res = await fetch(`${base}/api/documents/${doc.document_id}/jobs`, { method: "POST", body: JSON.stringify({ pages: [1], model: "other" }) });
+    expect(res.status).toBe(400);
+    const ok = await fetch(`${base}/api/documents/${doc.document_id}/jobs`, { method: "POST", body: JSON.stringify({ pages: [1], model: "model-b" }) });
+    expect(((await ok.json()) as { model: string }).model).toBe("model-b");
+    await Promise.all(pending);
+  });
+  it("saves a new list and keeps at least one model", async () => {
+    const put = (models: unknown) => fetch(`${base}/api/providers`, { method: "PUT", body: JSON.stringify({ models }) });
+    expect(((await (await put(["m1", " m2 ", "m1"])).json()) as { models: string[] }).models).toEqual(["m1", "m2"]);
+    expect((await put([])).status).toBe(400);
+    expect((await put(["bad id!"])).status).toBe(400);
+  });
+  it("never returns the API key or any secret", async () => {
+    process.env["ANTHROPIC_API_KEY"] = "sk-test-secret";
+    const text = await (await fetch(`${base}/api/providers`)).text();
+    delete process.env["ANTHROPIC_API_KEY"];
+    expect(text).not.toContain("sk-test");
+  });
+});
+
+describe("local mode", () => {
+  it("answers /api/me as the local admin without a login", async () => {
+    expect(await (await fetch(`${base}/api/me`)).json()).toEqual({ name: "local", role: "admin", mode: "local" });
+    expect((await fetch(`${base}/api/login`, { method: "POST", body: "{}" })).status).toBe(404);
   });
 });

@@ -7,9 +7,19 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><h1>Chuyển PDF thành bài tập</h1><span class="badge" id="conn">đang kết nối…</span></header>
+<header><h1>Chuyển PDF thành bài tập</h1><span><span class="badge" id="conn">đang kết nối…</span> <span class="badge" id="who" hidden></span> <button id="logout" class="link" hidden>Đăng xuất</button></span></header>
 <main>
-  <section id="docs-view">
+  <section id="login-view" hidden>
+    <form class="card" id="login-form">
+      <h2>Đăng nhập</h2>
+      <label>Tên đăng nhập<input id="login-name" autocomplete="username" required></label>
+      <label>Mật khẩu<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Đăng nhập</button>
+      <p id="login-msg" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="docs-view" hidden>
     <div class="card">
       <h2>Tải tài liệu lên</h2>
       <p class="muted">Chọn một file PDF. File chỉ lưu trên máy chủ này, không đưa vào git.</p>
@@ -50,6 +60,9 @@
             <option value="extract_restructure">Lấy bài tập có sẵn trong sách</option>
             <option value="generate_new">Tạo bài tập mới từ nội dung</option>
           </select>
+        </label>
+        <label>Mô hình
+          <select id="model"></select>
         </label>
         <label>Phạm vi
           <select id="scope"></select>

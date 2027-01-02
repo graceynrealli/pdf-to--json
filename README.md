@@ -16,7 +16,7 @@ What works now:
 
 Web UI: open http://127.0.0.1:3000 after `pnpm cli serve` (Vietnamese, plain HTML and JavaScript in `public/`, no build step): upload, page kinds, structure editor, run a job with live progress, review and fix multiple-choice answers, export.
 
-Not built yet: structure detection for image scans, users and roles, job progress updates.
+Not built yet: structure detection for image scans, a distribution approval step and rights evidence (PD-04, PD-12), audit log, users and roles, job progress updates.
 
 ## Local server
 
@@ -33,6 +33,12 @@ Not built yet: structure detection for image scans, users and roles, job progres
 | `POST /jobs/:id/cancel` | stop after the current group |
 | `GET/PUT /jobs/:id/dataset` | read, or save a corrected dataset (validated) |
 | `GET /jobs/:id/export?format=json\|csv\|csv-single\|xlsx\|app-lesson` | draft exports |
+
+### Modes and sign-in
+
+- **Local mode (default):** no login, one user. The server refuses to start on any address except loopback (`127.0.0.1`, `::1`).
+- **Server mode (`AUTH_MODE=server`):** sign-in with roles. Create users first: `echo 'a-long-password' | pnpm cli add-user --name ann --role editor` (roles: `viewer` reads and exports, `editor` also uploads, edits and runs jobs, `admin` also changes the enabled models). Passwords are stored as salted scrypt hashes in `users.json` (mode 0600); sessions are 12-hour cookies (`HttpOnly`, `SameSite=Strict`, add `COOKIE_SECURE=1` behind HTTPS); writes need the `X-Requested-With: pdf-to-json` header; five wrong passwords block that name and address for 15 minutes. Put it behind HTTPS before using it across a network.
+- **Models (`GET/PUT /api/providers`):** an administrator chooses which model ids people may pick; the API key stays in the server environment and no route returns it. Default list: `PDF_TO_JSON_MODEL` or the built-in default.
 
 Files are kept under `WORK_DIR` (ignored by git). Without a key, everything works except starting a job (503).
 
