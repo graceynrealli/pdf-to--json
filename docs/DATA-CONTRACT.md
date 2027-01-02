@@ -144,7 +144,7 @@ One export request creates one logical package. Candidate files and grain:
 |---|---|---|
 | `manifest.json` | One package | schema_version, dataset_id, revision, language, processing_mode, source_document_id, processing_job_id, structure_revision_id, file list |
 | `exercises.csv` | One row per exercise | dataset_id, exercise_id, unit_id, type, question_text, instructions, explanation, language, difficulty, provenance_origin |
-| `exercise_options.csv` | One row per option | exercise_id, option_id, position, text |
+| `exercise_options.csv` | One row per option | exercise_id, option_id, position, text, is_correct (nullable when answer is not provided or needs review) |
 | `exercise_blanks.csv` | One row per blank | exercise_id, blank_id, position |
 | `exercise_matching_items.csv` | One row per matching item | exercise_id, side (`left`/`right`), item_id, position, text |
 | `matching_pairs.csv` | One row per answer pair | exercise_id, left_item_id, right_item_id |
@@ -154,7 +154,7 @@ One export request creates one logical package. Candidate files and grain:
 | `source_refs.csv` | One row per source reference | exercise_id, source_document_id, unit_id, page_start, page_end, locator |
 | `metadata.csv` | One row per metadata entry | scope (`dataset`/`exercise`), record_id, key, value_json |
 
-`accepted_answers.csv` uses `answer_scope` to distinguish `blank` and `word_formation_item`; `item_id` is the corresponding blank/item ID. Multiple accepted answers use multiple rows with `position`.
+`accepted_answers.csv` uses `answer_scope` to distinguish `blank` and `word_formation_item`; `item_id` is the corresponding blank/item ID. Multiple accepted answers use multiple rows with `position`. Multiple-choice correct option references are represented by `is_correct` in `exercise_options.csv`; matching answers are represented in `matching_pairs.csv`.
 
 Core/extension payloads without a normalized table must not be dropped. The package may include a registered extension file, or export must fail with an explicit unsupported-mapping error. The extension-file registry is [TBD].
 
@@ -187,7 +187,7 @@ One row per exercise. Candidate columns:
 
 ### `Options` sheet
 One row per multiple-choice option:
-`exercise_id, option_id, position, text`.
+`exercise_id, option_id, position, text, is_correct` (nullable unless answer_key.status is `provided`).
 
 ### `MatchingPairs` sheet
 One row per matching answer pair:
