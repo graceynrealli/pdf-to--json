@@ -1,0 +1,38 @@
+# pdf-to--json
+
+Turns pages of a study-book PDF into exercise data. The requirements live in `docs/`; this folder is the first code: a command line engine.
+
+What works now:
+
+- `inspect`: tells, per page, whether a PDF has a text layer or is an image scan.
+- `extract`: reads pages (text layer when present, otherwise the page image, using a vision model) and writes a canonical dataset (`schemas/exercise-dataset.schema.json`). Two modes: `extract_restructure` (copy what the book prints) and `generate_new`. Needs `ANTHROPIC_API_KEY`.
+- `key` / `apply-key`: reads an answer-key PDF laid out as `101 (B)` (side-by-side columns become one sheet each), fills missing answers and flags disagreements as `needs_review`.
+- `validate`: schema check plus rules a schema cannot express (unique ids, option and blank references, answer completeness).
+- `export-app`: converts a dataset to lesson JSON for the IELTS practice app's admin import page (drafts only).
+
+Not built yet: structure detection (you give page ranges), the web UI, CSV/XLSX export, users and roles, job progress updates.
+
+## Usage
+
+```bash
+pnpm install
+pnpm cli inspect book.pdf --pages 1-30
+pnpm cli extract book.pdf --pages 20-25 --out work/unit1 --mode extract_restructure
+pnpm cli key answers.pdf                      # lists sheets, e.g. "sheet 1 (TEST 1): 100 answers"
+pnpm cli apply-key work/unit1/dataset.json answers.pdf --sheet 1 --out work/unit1/dataset.json
+pnpm cli validate work/unit1/dataset.json
+pnpm cli export-app work/unit1/dataset.json --id my-unit-1 --title "Unit 1" --level B1 --order 1 --out work/unit1/lesson.json
+```
+
+Needs `pdfinfo`, `pdftotext` and `pdftoppm` (poppler) on the PATH and Node 22 or newer. Copy `.env.example` to `.env` for the API key.
+
+The PDFs and everything in `work/` or `out/` are ignored by git on purpose: book content must not be committed.
+
+## Checks
+
+```bash
+pnpm typecheck
+pnpm test
+```
+
+Matching has no equivalent in the app yet, so it is exported as one choice question per left-hand item.
