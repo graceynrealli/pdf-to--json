@@ -939,7 +939,7 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-17 | FR-22 | Happy | Reviewer có quyền, revision ở trạng thái chờ review | Approve | Review record ghi actor/time/revision | [PROPOSED] |
 | AC-18 | FR-24/25 | Happy | Dataset được chọn và JSON là format được hỗ trợ | Export JSON | JSON artifact được tạo theo schema version đã duyệt | [PROPOSED] |
 | AC-19 | FR-26 | Edge | Dataset có nested/multi-answer fields chưa có mapping CSV được duyệt | Export CSV | Hệ thống không âm thầm làm mất dữ liệu; báo mapping chưa hỗ trợ | [PROPOSED] |
-| AC-72 | FR-26 | CSV package | Dataset chứa exercises thuộc cả bốn core types | Export normalized CSV package | Manifest và các file liên quan bảo toàn exercise, type-specific content, answer-key status và source refs | [PROPOSED] |
+| AC-72 | FR-26 | CSV package | Dataset chứa exercises thuộc cả bốn core types | Export normalized CSV package | Manifest và các file liên quan bảo toàn exercise, type-specific content, answer-key status/data và source refs | [PROPOSED] |
 | AC-73 | FR-26 | CSV fallback | Consumer không nhận được multi-file package | Export single CSV fallback | Complex content, answer key, source refs và metadata được serialize thành JSON string hợp lệ trong các cột đã định nghĩa | [PROPOSED] |
 | AC-20 | FR-27 | Happy | Dataset hợp lệ và workbook layout đã được duyệt | Export XLSX | Workbook được tạo theo layout đã duyệt | [PROPOSED] |
 | AC-21 | FR-28 | Permission | User không có quyền tải artifact | Download | Server từ chối | [PROPOSED] |
@@ -994,7 +994,7 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-69 | FR-35 | Validation | Rights record thiếu source hoặc permission basis | Save rights record | Không chuyển record sang reviewed/approved; phần thiếu được thể hiện rõ | [PROPOSED] |
 | AC-70 | FR-36 | Rights | Distribution request thiếu approval hợp lệ hoặc rights policy không đạt | Request API/public distribution | Không cho phép distribution; draft/internal export được phân biệt theo PD-04 | [CONFIRMED] |
 | AC-71 | FR-19 | Schema/version | Dataset declares schema_version and core exercise payloads follow the matching schema | Validate canonical dataset | Structural validation checks schema version and type-specific core payload shape; it does not claim academic correctness | [PROPOSED] |
-| AC-74 | FR-27 | XLSX contract | Dataset contains multiple exercise types and nested payloads | Export XLSX | Workbook contains Exercises, Options, MatchingPairs and Metadata; Exercises preserves full content/answer payloads and child rows link by exercise_id | [PROPOSED] |
+| AC-74 | FR-27 | XLSX contract | Dataset contains multiple exercise types and nested payloads | Export XLSX | Workbook contains Exercises, Options, MatchingPairs and Metadata; Exercises preserves full content/answer payloads, Options projects option correctness when available, and child rows link by exercise_id | [PROPOSED] |
 | AC-75 | FR-17 | Provenance | Job mode and exercise origin are available | Persist exercise record | Dataset retains job-level processing_mode and per-exercise provenance.origin without treating them as interchangeable | [PROPOSED] |
 
 Coverage review note: AC-01..AC-75 broaden FR × scenario coverage. [PROPOSED] ACs need PO review; [TBD] cases depend on missing policy/contract/evidence. No AC execution is implied. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
