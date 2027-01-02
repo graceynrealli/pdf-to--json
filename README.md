@@ -16,6 +16,24 @@ What works now:
 
 Not built yet: structure detection for image scans, the web UI, users and roles, job progress updates.
 
+## Local server
+
+`pnpm cli serve` starts a web server on `127.0.0.1:3000` (env: `PORT`, `HOST`, `WORK_DIR`, `MAX_UPLOAD_MB`, `ANTHROPIC_API_KEY`). JSON API, all under `/api`:
+
+| Route | What it does |
+|---|---|
+| `GET /health` | liveness |
+| `POST /documents?name=x.pdf` | upload a PDF (raw body, PDF header checked, size limit) |
+| `GET /documents`, `GET /documents/:id/pages` | list; text or image per page |
+| `GET/POST/PUT /documents/:id/structure` | read, auto-detect, save a corrected revision |
+| `POST /documents/:id/jobs` | start a job: `{mode, pages:[..] or unit, group}` |
+| `GET /jobs/:id`, `GET /jobs/:id/events` | state (polling); progress as server-sent events, replayed after `Last-Event-ID` |
+| `POST /jobs/:id/cancel` | stop after the current group |
+| `GET/PUT /jobs/:id/dataset` | read, or save a corrected dataset (validated) |
+| `GET /jobs/:id/export?format=json\|csv\|csv-single\|xlsx\|app-lesson` | draft exports |
+
+Files are kept under `WORK_DIR` (ignored by git). Without a key, everything works except starting a job (503).
+
 ## Usage
 
 ```bash

@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
+import { startServer } from "./server/main.js";
 import { assignUnits, detectUnits, newStructure, pagesOfUnit, validateStructure, type Structure } from "./structure/structure.js";
 import { estimateRun } from "./estimate.js";
 import { buildXlsx } from "./export/xlsx.js";
@@ -14,6 +15,7 @@ import { anthropicComplete, DEFAULT_MODEL, extractDataset, type PageInput } from
 import { inspectPages, pageCount, pageText, parsePageRange, renderPageJpeg } from "./pdf/pages.js";
 
 const USAGE = `Usage:
+  pdf-to-json serve                          local web server (env: PORT=3000, HOST=127.0.0.1, WORK_DIR=work/server, MAX_UPLOAD_MB=300)
   pdf-to-json inspect <pdf> [--pages 1-20]
   pdf-to-json detect-structure <pdf> --out <structure.json> [--doc-id ID]   guess units from headings; edit the file, then use it
   pdf-to-json estimate <pdf> --pages 20-25 [--group 1] [--price-in USD_PER_M --price-out USD_PER_M]
@@ -175,6 +177,7 @@ const main = async (): Promise<void> => {
   });
   const [command, first, second] = positionals;
   if (command === "inspect" && first) return inspect(first, values.pages);
+  if (command === "serve") return startServer();
   if (command === "detect-structure" && first) return detectStructure(first, values);
   if (command === "estimate" && first) return estimate(first, values);
   if (command === "export-xlsx" && first) return exportXlsx(first, values);
