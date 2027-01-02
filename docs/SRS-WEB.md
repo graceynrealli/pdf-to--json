@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.13  
+> **Phiên bản:** v0.14  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -53,6 +53,7 @@
 | v0.11 | 02/01/2027 | Draft | Bổ sung Data Contract v0.1, JSON Schema candidate v1.0.0, CSV/XLSX mapping đề xuất và AC-71..AC-75 | 7, 12, 13, Phụ lục A-B |
 | v0.12 | 02/01/2027 | Draft | Review Data Contract; bổ sung CSV lossless payload mapping, semantic validation rules và AC-76..AC-77 | 7, 12, 13, Phụ lục A-B |
 | v0.13 | 02/01/2027 | Draft | Đồng bộ Data Dictionary exercise_types với PD-02/SCR-30; tham chiếu Data Contract v0.2 và test vectors | 7, 13 |
+| v0.14 | 02/01/2027 | Draft | Đồng bộ REQ→AC traceability rows với AC-76..AC-77 trong ma trận SRS | 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -1016,9 +1017,9 @@ Coverage review note: AC-01..AC-77 broaden FR × scenario coverage. [PROPOSED] A
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08, AC-46..47 | [PROPOSED] |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28, AC-51..54 | [CONFIRMED] direction; details proposed |
 | REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53, AC-75 | [CONFIRMED] both modes; detailed pipeline/provenance [TBD] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71 | [PROPOSED] |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71, AC-77 | [PROPOSED] |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18, AC-60 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19, AC-72..73 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19, AC-72..73, AC-76 | [CONFIRMED] format |
 | REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61, AC-74 | [CONFIRMED] format |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18, AC-59 | [CONFIRMED] |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33, AC-64..66 | [CONFIRMED] direction; contract TBD |
