@@ -25,7 +25,9 @@
 
 **Recommendation:** C. Use automatic detection as a draft, let the editor correct names/order/page ranges, and preserve the saved structure revision used by each processing job.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option C**, explicitly selected by the PO on 02/01/2027. The system automatically detects Unit/Section candidates, then allows the user to review and correct names, order and page ranges. The saved structure revision is the one referenced by each processing job.
+
+**Status:** CONFIRMED (Option C).
 
 ### PD-02 — MVP exercise types (BRD Q-05)
 
@@ -246,7 +248,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 
 | Decision ID | Related question | Recommendation | Current status | Owner |
 |---|---|---|---|---|
-| PD-01 | Q-04 | Auto-detect + manual correction | RECOMMENDED | PO/BA |
+| PD-01 | Q-04 | Auto-detect + manual correction (Option C) | CONFIRMED | PO |
 | PD-02 | Q-05 | Four candidate MVP exercise types | RECOMMENDED | PO |
 | PD-03 | Q-06 | Both generation and extraction modes | RECOMMENDED | PO |
 | PD-04 | Q-09 | Draft internal export; approval for distribution | RECOMMENDED | PO |
