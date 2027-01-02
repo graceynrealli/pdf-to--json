@@ -111,5 +111,5 @@
 - Reviewed Data Contract v0.1, candidate JSON Schema v1.0.0 and the five-record synthetic example against PD-07..PD-10.
 - Found a high-severity normalized CSV lossless-mapping gap: `fill_in_the_blank.text_template` and arbitrary extension payloads were not preserved. Data Contract v0.2 adds `exercise_content.csv.content_json`; `answer_key_status.csv` now includes `answer_data_json`.
 - Added proposed semantic validation rules for ID uniqueness, page ranges, source/Unit references, blank placeholders and answer references/completeness. These checks are not fully enforced by the current JSON Schema.
-- Example JSON parse and targeted semantic checks passed (5 exercises, 5 unique IDs, no checked reference/placeholder issues). Formal JSON Schema validation, negative vectors and exporter round-trip tests were not run.
+- Example JSON parse and targeted semantic checks passed (5 exercises, 5 unique IDs, no checked reference/placeholder issues). `docs/DATA-CONTRACT-TEST-VECTORS.md` v0.1 now defines positive/negative schema and semantic cases plus future export round-trip cases. Formal JSON Schema validation, negative vectors and exporter round-trip tests were not run.
 - SRS Web v0.12 adds AC-76..AC-77; Traceability v0.4 maps 77/77 AC. Contract remains PROPOSED; PO/Tech Lead approval is pending.
