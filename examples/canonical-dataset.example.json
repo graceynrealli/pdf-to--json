@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "DS-EXAMPLE-001",
+  "revision": 1,
+  "status": "DRAFT",
+  "source_document_id": "DOC-EXAMPLE-001",
+  "processing_job_id": "JOB-EXAMPLE-001",
+  "structure_revision_id": "STRUCT-EXAMPLE-001",
+  "processing_mode": "generate_new",
+  "language": "en",
+  "created_at": "2027-01-02T08:00:00Z",
+  "updated_at": "2027-01-02T08:00:00Z",
+  "exercises": [
+    {
+      "exercise_id": "EX-MCQ-001",
+      "unit_id": "UNIT-01",
+      "type": "multiple_choice",
+      "question_text": "Which source is renewable?",
+      "content": {
+        "options": [
+          {"option_id": "A", "text": "Coal", "position": 0},
+          {"option_id": "B", "text": "Solar energy", "position": 1}
+        ]
+      },
+      "answer_key": {"status": "provided", "data": {"correct_option_ids": ["B"]}},
+      "explanation": "Solar energy is naturally replenished.",
+      "language": "en",
+      "difficulty": "easy",
+      "tags": ["energy"],
+      "provenance": {
+        "origin": "generated",
+        "source_refs": [{"source_document_id": "DOC-EXAMPLE-001", "unit_id": "UNIT-01", "page_start": 2, "page_end": 2}]
+      }
+    },
+    {
+      "exercise_id": "EX-FITB-001",
+      "unit_id": "UNIT-01",
+      "type": "fill_in_the_blank",
+      "question_text": "Complete the sentence.",
+      "content": {
+        "text_template": "Water freezes at {{blank_1}} degrees Celsius.",
+        "blanks": [{"blank_id": "blank_1", "position": 0}]
+      },
+      "answer_key": {"status": "provided", "data": {"blanks": [{"blank_id": "blank_1", "accepted_answers": ["zero", "0"]}]}},
+      "provenance": {
+        "origin": "extracted",
+        "source_refs": [{"source_document_id": "DOC-EXAMPLE-001", "unit_id": "UNIT-01", "page_start": 3, "page_end": 3}]
+      }
+    },
+    {
+      "exercise_id": "EX-MATCH-001",
+      "unit_id": "UNIT-02",
+      "type": "matching",
+      "question_text": "Match each term to its definition.",
+      "content": {
+        "left_items": [{"item_id": "L1", "text": "evaporation", "position": 0}, {"item_id": "L2", "text": "condensation", "position": 1}],
+        "right_items": [{"item_id": "R1", "text": "Gas changes into liquid", "position": 0}, {"item_id": "R2", "text": "Liquid changes into gas", "position": 1}]
+      },
+      "answer_key": {"status": "provided", "data": {"pairs": [{"left_item_id": "L1", "right_item_id": "R2"}, {"left_item_id": "L2", "right_item_id": "R1"}]}},
+      "provenance": {
+        "origin": "extracted",
+        "source_refs": [{"source_document_id": "DOC-EXAMPLE-001", "unit_id": "UNIT-02", "page_start": 5, "page_end": 5}]
+      }
+    },
+    {
+      "exercise_id": "EX-WF-001",
+      "unit_id": "UNIT-02",
+      "type": "word_formation",
+      "question_text": "Complete each sentence using the base word.",
+      "content": {
+        "items": [{"item_id": "W1", "base_word": "create", "sentence_template": "The artist showed great {{answer}} in the design.", "position": 0}]
+      },
+      "answer_key": {"status": "provided", "data": {"items": [{"item_id": "W1", "accepted_answers": ["creativity"]}]}},
+      "provenance": {
+        "origin": "generated",
+        "source_refs": [{"source_document_id": "DOC-EXAMPLE-001", "unit_id": "UNIT-02", "page_start": 6, "page_end": 6}]
+      }
+    },
+    {
+      "exercise_id": "EX-EXT-001",
+      "unit_id": "UNIT-02",
+      "type": "diagram_labeling",
+      "question_text": "Label the diagram.",
+      "content": {"diagram_asset_ref": "ASSET-001", "labels": [{"label_id": "A", "target_ref": "region-1"}]},
+      "answer_key": {"status": "needs_review", "data": {}},
+      "provenance": {
+        "origin": "extracted",
+        "source_refs": [{"source_document_id": "DOC-EXAMPLE-001", "unit_id": "UNIT-02", "page_start": 7, "page_end": 7}]
+      }
+    }
+  ]
+}
