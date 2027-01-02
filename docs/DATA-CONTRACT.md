@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — Canonical Data & Export Contract
 
-> **Version:** 0.1 · **Status:** PROPOSED / DRAFT · **Date:** 02/01/2027  
+> **Version:** 0.2 · **Status:** PROPOSED / DRAFT · **Date:** 02/01/2027  
 > **Applies to:** Canonical exercise dataset, JSON, CSV and XLSX  
 > **Source decisions:** PD-02, PD-04, PD-07, PD-08, PD-09, PD-10  
 > **Approval:** Not PO-approved. This is a review baseline, not implementation authorization.
@@ -145,18 +145,18 @@ One export request creates one logical package. Candidate files and grain:
 | `manifest.json` | One package | schema_version, dataset_id, revision, language, processing_mode, source_document_id, processing_job_id, structure_revision_id, file list |
 | `exercises.csv` | One row per exercise | dataset_id, exercise_id, unit_id, type, question_text, instructions, explanation, language, difficulty, provenance_origin |
 | `exercise_options.csv` | One row per option | exercise_id, option_id, position, text, is_correct (nullable when answer is not provided or needs review) |
-| `exercise_blanks.csv` | One row per blank | exercise_id, blank_id, position |
+| `exercise_content.csv` | One row per exercise | exercise_id, content_json; lossless JSON payload for every core/extension type, including `fill_in_the_blank.text_template` |
 | `exercise_matching_items.csv` | One row per matching item | exercise_id, side (`left`/`right`), item_id, position, text |
 | `matching_pairs.csv` | One row per answer pair | exercise_id, left_item_id, right_item_id |
 | `word_formation_items.csv` | One row per item | exercise_id, item_id, position, base_word, sentence_template |
 | `accepted_answers.csv` | One row per accepted answer | exercise_id, item_id, answer_scope, answer_value, position |
-| `answer_key_status.csv` | One row per exercise | exercise_id, answer_status |
+| `answer_key_status.csv` | One row per exercise | exercise_id, answer_status, answer_data_json; preserves the complete answer payload, including extension data |
 | `source_refs.csv` | One row per source reference | exercise_id, source_document_id, unit_id, page_start, page_end, locator |
 | `metadata.csv` | One row per metadata entry | scope (`dataset`/`exercise`), record_id, key, value_json |
 
 `accepted_answers.csv` uses `answer_scope` to distinguish `blank` and `word_formation_item`; `item_id` is the corresponding blank/item ID. Multiple accepted answers use multiple rows with `position`. Multiple-choice correct option references are represented by `is_correct` in `exercise_options.csv`; matching answers are represented in `matching_pairs.csv`.
 
-Core/extension payloads without a normalized table must not be dropped. The package may include a registered extension file, or export must fail with an explicit unsupported-mapping error. The extension-file registry is [TBD].
+`exercise_content.csv.content_json` and `answer_key_status.csv.answer_data_json` are the lossless payload columns and are authoritative for round-trip reconstruction. The other type-specific CSV files are query-friendly projections and must not replace or override these payloads. This explicitly preserves `fill_in_the_blank.text_template` and opaque extension payloads even when no normalized child table exists. An exporter may additionally emit registered extension files, but it must not silently omit or reinterpret data. The extension-file registry and projection rules are [TBD].
 
 ### 7.2. Single-CSV fallback
 
@@ -164,7 +164,7 @@ If the consumer cannot handle a multi-file package, one CSV may be generated. Ca
 
 `dataset_id, revision, exercise_id, unit_id, type, question_text, instructions, explanation, language, difficulty, provenance_origin, content_json, answer_key_json, source_refs_json, metadata_json`.
 
-Complex fields must be valid JSON strings, not ad-hoc delimiter concatenations. JSON strings must be UTF-8 and correctly escaped under the selected CSV dialect.
+`content_json`, `answer_data_json` and `source_refs_json` must be valid JSON strings, not ad-hoc delimiter concatenations. `answer_status` is a scalar column. JSON strings must be UTF-8 and correctly escaped under the selected CSV dialect.
 
 ### 7.3. CSV serialization rules
 
@@ -216,10 +216,23 @@ Every export record should capture `dataset_id`, dataset revision, selected form
 
 ## 10. Validation layers
 
+The following semantic rules are proposed for review and are not all expressible in the candidate JSON Schema:
+
+- IDs must be unique within their declared scope: exercise IDs within a dataset revision; option IDs within an exercise; blank IDs within an exercise; matching item IDs within each side; word-formation item IDs within an exercise.
+- A source reference with both `page_start` and `page_end` must satisfy `page_end >= page_start`. A source reference must identify the dataset source document unless multi-source datasets are explicitly introduced.
+- For `fill_in_the_blank`, every declared blank must have its placeholder in `text_template`; every answer blank reference must resolve to a declared blank. Placeholder multiplicity and escaping rules remain to be finalized.
+- For `multiple_choice`, each `correct_option_id` must resolve to an option. If answer status is `provided`, the type-specific answer must be complete and non-empty. `not_provided` must not imply a correct answer; `needs_review` data is provisional.
+- For `matching`, every pair endpoint must resolve to an item on the corresponding side. Duplicate-pair and cardinality rules remain subject to DC-04.
+- For `word_formation`, every answer item must resolve to a content item; a `provided` answer must contain at least one accepted answer per required item.
+- `unit_id` references must resolve against the saved source-document structure revision used by the job; that structure is external to this dataset JSON and must be supplied to semantic validation.
+- Dataset `APPROVED` status must not imply rights clearance.
+
+The candidate schema currently enforces the exercise type naming pattern but only checks `language` as a string of at least two characters. BCP 47 conformance is not enforced. JSON Schema `format: date-time` may be annotation-only unless the validator is configured to assert formats. The candidate schema also does not enforce cross-record uniqueness, page-range ordering, placeholder/reference integrity or answer completeness; those require semantic validation.
+
 | Layer | Checks | Does not prove |
 |---|---|---|
 | JSON Schema | Required fields, primitive types, core payload shapes | Academic correctness, rights, all cross-record references |
-| Semantic validation | Unique IDs, references, placeholders, answer references, type-specific invariants | Correctness of answer content |
+| Semantic validation | Unique IDs, page-range ordering, source/Unit references, placeholder-to-blank consistency, answer references, status/data consistency and type-specific invariants | Correctness of answer content |
 | Review | Human content quality and answer correctness | Legal distribution permission by itself |
 | Rights gate | Evidence and approval according to policy | Accuracy of exercise content |
 | Export validation | Format mapping, package completeness, round-trip semantics | Target LMS acceptance |
