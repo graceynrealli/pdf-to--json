@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pdf-to-learning:exercise-dataset:1.0.0",
+  "title": "PDF-to-Learning canonical exercise dataset",
+  "description": "Proposed canonical dataset schema. See docs/DATA-CONTRACT.md. Review baseline only; not an approved implementation contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "dataset_id", "revision", "status",
+    "source_document_id", "processing_job_id", "structure_revision_id",
+    "processing_mode", "language", "created_at", "updated_at", "exercises"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["DRAFT", "NEEDS_REVIEW", "APPROVED", "REJECTED"] },
+    "source_document_id": { "type": "string", "minLength": 1 },
+    "processing_job_id": { "type": "string", "minLength": 1 },
+    "structure_revision_id": { "type": "string", "minLength": 1 },
+    "processing_mode": { "enum": ["generate_new", "extract_restructure"] },
+    "language": { "type": "string", "minLength": 2 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "metadata": { "type": "object" },
+    "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_document_id"],
+      "properties": {
+        "source_document_id": { "type": "string", "minLength": 1 },
+        "unit_id": { "type": ["string", "null"] },
+        "page_start": { "type": "integer", "minimum": 1 },
+        "page_end": { "type": "integer", "minimum": 1 },
+        "locator": { "type": "string" }
+      }
+    },
+    "answerKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "data"],
+      "properties": {
+        "status": { "enum": ["provided", "not_provided", "needs_review"] },
+        "data": { "type": "object" }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option_id", "text"],
+      "properties": {
+        "option_id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "position": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "blank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blank_id"],
+      "properties": {
+        "blank_id": { "type": "string", "minLength": 1 },
+        "position": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "matchingItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "text"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "position": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "wordFormationItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "base_word", "sentence_template"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "base_word": { "type": "string", "minLength": 1 },
+        "sentence_template": { "type": "string", "minLength": 1 },
+        "position": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exercise_id", "type", "question_text", "content", "answer_key", "provenance"],
+      "properties": {
+        "exercise_id": { "type": "string", "minLength": 1 },
+        "unit_id": { "type": ["string", "null"] },
+        "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "question_text": { "type": "string", "minLength": 1 },
+        "instructions": { "type": "string" },
+        "content": { "type": "object" },
+        "answer_key": { "$ref": "#/$defs/answerKey" },
+        "explanation": { "type": "string" },
+        "language": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "source_refs"],
+          "properties": {
+            "origin": { "enum": ["generated", "extracted", "human_authored"] },
+            "source_refs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" } }
+          }
+        },
+        "metadata": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "multiple_choice" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "content": {
+                "type": "object",
+                "required": ["options"],
+                "properties": { "options": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/option" } } }
+              },
+              "answer_key": {
+                "properties": {
+                  "data": { "properties": { "correct_option_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } } } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "fill_in_the_blank" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "content": {
+                "type": "object",
+                "required": ["text_template", "blanks"],
+                "properties": {
+                  "text_template": { "type": "string" },
+                  "blanks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/blank" } }
+                }
+              },
+              "answer_key": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "blanks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["blank_id", "accepted_answers"],
+                          "properties": {
+                            "blank_id": { "type": "string" },
+                            "accepted_answers": { "type": "array", "items": { "type": "string" } }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "matching" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "content": {
+                "type": "object",
+                "required": ["left_items", "right_items"],
+                "properties": {
+                  "left_items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/matchingItem" } },
+                  "right_items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/matchingItem" } }
+                }
+              },
+              "answer_key": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "pairs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["left_item_id", "right_item_id"],
+                          "properties": {
+                            "left_item_id": { "type": "string" },
+                            "right_item_id": { "type": "string" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "word_formation" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "content": {
+                "type": "object",
+                "required": ["items"],
+                "properties": { "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/wordFormationItem" } } }
+              },
+              "answer_key": {
+                "properties": {
+                  "data": {
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["item_id", "accepted_answers"],
+                          "properties": {
+                            "item_id": { "type": "string" },
+                            "accepted_answers": { "type": "array", "items": { "type": "string" } }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
