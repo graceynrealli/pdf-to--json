@@ -293,7 +293,7 @@ Flow kế thừa BP-01 từ BRD; các cổng approval/rights là [PROPOSED], c�
 | ROLE-03 | REVIEWER | Review, yêu cầu sửa, approve/reject | [PROPOSED] |
 | ROLE-04 | INTEGRATION_ADMIN | Quản lý provider và API integration | [PROPOSED] |
 
-Q-10 chưa được chốt nên cả mô hình multi-user và role list đều là [PROPOSED]. Không được coi ma trận dưới đây là quyền đã phê duyệt.
+[CONFIRMED — PD-05] Local deployment là single-user; server deployment yêu cầu authentication và RBAC. Role catalog và function × role matrix bên dưới vẫn [PROPOSED] cho đến khi role matrix chi tiết được đặc tả.
 
 ### 4.2. Function × Role Matrix
 
@@ -318,7 +318,7 @@ Q-10 chưa được chốt nên cả mô hình multi-user và role list đều l
 |---|---|
 | Browser support | [TBD] Chrome/Edge/Firefox/Safari và phiên bản tối thiểu |
 | URL / Deep link | [PROPOSED] Route theo resource ID; authorization phải được kiểm tra khi mở deep link |
-| Authentication/session | [TBD] Cần xác nhận có login, SSO, local single-user hay multi-user |
+| Authentication/session | [CONFIRMED — PD-05] Local single-user; server authentication/RBAC. SSO/session mechanism [TBD] |
 | Upload | PDF [PROPOSED]; dung lượng, số trang, số file đồng thời [TBD] |
 | Export/download | JSON, CSV, XLSX [CONFIRMED] về định hướng; giới hạn kích thước và thời gian link [TBD] |
 | Localization | [TBD] |
@@ -525,8 +525,8 @@ Secret lifecycle, health-check behavior, provider fallback and state colors [TBD
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| FR-15 | Quản lý provider config | Must | OWNER/INTEGRATION_ADMIN | provider/model/secret → validate/save | SBR-13 | SCR-60 | [PROPOSED] |
-| FR-16 | Chọn provider/model cho job | Must | EDITOR | available provider/model → selected config | SBR-13 | SCR-30 | [PROPOSED] |
+| FR-15 | Quản lý provider config tập trung | Must | OWNER/INTEGRATION_ADMIN | provider/model/secret → validate/save | SBR-13 | SCR-60 | [CONFIRMED] admin-managed; detailed permissions TBD |
+| FR-16 | Chọn provider/model đã enable cho job | Must | EDITOR | available enabled provider/model → selected config | SBR-13 | SCR-30 | [CONFIRMED] selection policy; catalogue TBD |
 | FR-17 | Xử lý exercise theo hai mode: generate mới hoặc extract/restructure từ PDF | Must | System | source + selected mode + config + provider → draft dataset | SBR-14 | SCR-31 | [CONFIRMED] hai mode; chi tiết pipeline TBD |
 | FR-18 | Ghi nhận AI execution metadata | Should | System | provider/model/prompt version/usage → execution record | SBR-15 | SCR-31/SCR-71 | [PROPOSED] |
 
@@ -549,7 +549,7 @@ Secret lifecycle, health-check behavior, provider fallback and state colors [TBD
 | 5 | REVIEWER* | Approve, reject hoặc request changes | Review record |
 | 6 | System | Cập nhật revision/dataset status và audit trail | Review outcome |
 
-* Vai trò được phép sửa/duyệt và separation of duties [TBD]. Approval gate bắt buộc trước export/API chưa được PO xác nhận.
+* Vai trò được phép sửa/duyệt và separation of duties [TBD]. [CONFIRMED — PD-04] Draft export chỉ dùng nội bộ và phải gắn nhãn; API/public distribution yêu cầu approval và rights policy đạt yêu cầu.
 
 #### Status Lifecycle — Exercise / Review [PROPOSED]
 
@@ -606,7 +606,7 @@ Ngoại lệ: format mapping chưa hỗ trợ, dataset invalid, policy block, ex
 | READY | Retention/expiry reached | EXPIRED |
 | READY | Admin/security revokes artifact | REVOKED |
 
-Một export request chọn một format. Hỗ trợ multi-format trong cùng request vẫn [TBD]. Artifact retention và download authorization [TBD]. Status colors [TBD].
+[CONFIRMED — PD-10] Một export request chọn đúng một format trong initial scope. Draft artifact chỉ được dùng nội bộ và phải gắn nhãn; API/public distribution cần approval và rights gate theo PD-04/PD-12. Artifact retention và download authorization [TBD].
 
 | FR ID | Chức năng | Priority | Actor | Input → Xử lý → Output | Rule | Screen | Trạng thái |
 |---|---|---|---|---|---|---|---|
@@ -615,15 +615,14 @@ Một export request chọn một format. Hỗ trợ multi-format trong cùng re
 | FR-25 | Tạo JSON | Must | System | canonical dataset → JSON artifact | SBR-22 | SCR-50 | [CONFIRMED] format; schema TBD |
 | FR-26 | Tạo CSV | Must | System | canonical dataset → CSV artifact | SBR-23 | SCR-50 | [CONFIRMED] format; mapping TBD |
 | FR-27 | Tạo Excel XLSX | Must | System | canonical dataset → workbook | SBR-24 | SCR-50 | [CONFIRMED] format; layout TBD |
-| FR-28 | Download export artifact | Must | Authorized user | artifact → download | SBR-25 | SCR-51 | [PROPOSED] |
+| FR-28 | Download export artifact theo quyền và draft/internal label | Must | Authorized user | artifact → authorized download | SBR-25 | SCR-51 | [CONFIRMED] internal draft restriction; authorization detail TBD |
 | FR-29 | Xem lịch sử export | Should | Authorized user | export records → list/detail | SBR-26 | SCR-51 | [PROPOSED] |
 
 **Exporter contract**
-- Canonical dataset là nguồn dữ liệu chuẩn [PROPOSED].
-- Exporter không được tự ý sửa dữ liệu nguồn.
-- CSV representation cho nested options, matching pairs, explanation, metadata [TBD].
-- XLSX sheet layout, formula injection handling, cell length, large workbook behavior [TBD].
-- Chọn nhiều format trong cùng một request [TBD]; không được suy ra từ xác nhận chọn định dạng.
+- [CONFIRMED — PD-07] Tool sở hữu canonical exercise schema có version, độc lập với export targets. Exporter không được tự ý sửa dữ liệu nguồn.
+- [CONFIRMED — PD-08] CSV ưu tiên normalized multi-file package; nếu consumer không nhận package thì dùng một CSV với complex fields serialized as JSON strings. Column/package contract [TBD].
+- [CONFIRMED — PD-09] XLSX dùng Exercises + Options + MatchingPairs + Metadata sheets liên kết bằng exercise_id. Columns, formatting, formula injection handling, cell length và large workbook behavior [TBD].
+- [CONFIRMED — PD-10] Một format cho mỗi export request trong initial scope.
 
 ### 6.7. WEB-MOD-07 — API Integration
 
@@ -674,7 +673,7 @@ Endpoint, method, authentication, payload, retry, idempotency, rate limit, sandb
 | 5 | System | Đánh giá rights record theo policy đã được PO/chủ sở hữu nội dung duyệt | Allow / block / needs decision |
 | 6 | Authorized user | Xem lý do và xử lý metadata/evidence còn thiếu | Rights record revision |
 
-Authentication, single-user/multi-user, authority to confirm rights and legal evidence requirements [TBD].
+[CONFIRMED — PD-05] Local single-user; server authentication/RBAC. [CONFIRMED — PD-12] Uploader records source, permission basis and evidence; designated owner/reviewer approves distribution. Authority assignment, acceptable evidence standard and detailed policy rules [TBD].
 
 #### Status Lifecycle — Administration Records [PROPOSED]
 
@@ -687,10 +686,10 @@ Authentication, single-user/multi-user, authority to confirm rights and legal ev
 |---|---|---|---|---|---|---|---|
 | FR-33 | Quản lý user/role | Should | OWNER | user/role → access control | SBR-30 | SCR-70 | [PROPOSED] |
 | FR-34 | Xem processing history | Should | Authorized roles | filters → audit/job history | SBR-31 | SCR-71 | [PROPOSED] |
-| FR-35 | Ghi nhận rights/usage basis | Must* | EDITOR/OWNER | source/permission/evidence → rights record | SBR-32 | SCR-72 | [PROPOSED] |
-| FR-36 | Kiểm tra rights trước distribution | Must* | System | rights record + target action → allow/block | SBR-33 | SCR-50/SCR-61 | [PROPOSED] |
+| FR-35 | Ghi nhận source/permission basis/evidence và gửi review | Must* | EDITOR/OWNER | source/permission/evidence → rights record | SBR-32 | SCR-72 | [CONFIRMED] workflow direction; approver/evidence standard TBD |
+| FR-36 | Kiểm tra rights và approval trước distribution | Must* | System | rights record + approval + target action → allow/block | SBR-33 | SCR-50/SCR-61 | [CONFIRMED] gate direction; detailed policy TBD |
 
-* Quy tắc pháp lý, trách nhiệm xác nhận và bằng chứng chấp nhận phải được PO/chủ sở hữu nội dung chốt. Không coi checkbox tự khai là bằng chứng pháp lý đầy đủ.
+* [CONFIRMED — PD-12] Hệ thống ghi nhận source, permission basis và evidence; designated owner/reviewer duyệt distribution. Người dùng tự khai không tự động chứng minh quyền hợp pháp. Vai trò approver và evidence standard [TBD].
 
 ---
 
@@ -977,23 +976,23 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | Q-04 | Structure | Rule nhận diện Unit/Section; manual correction? | PO/BA | Open |
 | Q-05 | Exercise types | Core MVP types: multiple_choice, fill_in_the_blank, matching, word_formation; extensibility for other PDF types confirmed. Extension schema/handling TBD. | PO | Resolved — scope direction confirmed |
 | Q-06 | Generation mode | Hỗ trợ cả generate_new và extract_restructure; chọn một mode cho từng processing job. Provenance, mode-specific prompt/validation và xử lý PDF chứa cả hai dạng TBD (PD-03). | PO | Resolved — scope confirmed; details TBD |
-| Q-07 | Providers | Provider/model ban đầu? | PO/Tech Lead | Open |
-| Q-08 | AI configuration | Ai được cấu hình provider, prompt, parameters? | PO | Open |
-| Q-09 | Approval | Approval bắt buộc trước mọi export/API hay draft export được phép? | PO | Open |
-| Q-10 | User model | Single-user hay multi-user/RBAC? | PO | Open |
+| Q-07 | Providers | Admin quản lý tập trung; editor chỉ chọn cấu hình enabled. Provider/model ban đầu TBD (PD-06). | PO/Tech Lead | Partially resolved; catalogue TBD |
+| Q-08 | AI configuration | Provider/model config do admin quản lý; quyền prompt/parameters chi tiết TBD (PD-06). | PO | Partially resolved; details TBD |
+| Q-09 | Approval | Draft export nội bộ có label; API/public distribution cần approval + rights gate (PD-04). | PO | Resolved — CONFIRMED policy direction |
+| Q-10 | User model | Local single-user; server authentication/RBAC; detailed role matrix TBD (PD-05). | PO | Resolved — split confirmed; details TBD |
 | Q-11 | Deployment | OS, Docker, DB, storage, local topology? | Tech Lead | Open |
-| Q-12 | LMS API | Hệ thống đích, docs, sandbox, auth? | PO/Integration owner | Open |
-| Q-13 | JSON schema | Có schema hiện hữu hay cần thiết kế? Versioning? | PO/Tech Lead | Open |
-| Q-14 | CSV mapping | Nested options, matching, explanation, metadata mapping? | PO/BA | Open |
-| Q-15 | XLSX layout | Sheets/columns/formatting? | PO/BA | Open |
+| Q-12 | LMS API | Target platform/API docs/sandbox/auth/payload chưa được cung cấp (PD-11). | PO/Integration owner | Blocked — external input required |
+| Q-13 | JSON schema | Tool-owned versioned canonical schema; fields/versioning policy TBD (PD-07). | PO/Tech Lead | Resolved — approach confirmed; details TBD |
+| Q-14 | CSV mapping | Normalized multi-file package; JSON-in-cell fallback if package unsupported (PD-08). Column contract TBD. | PO/BA | Resolved — approach confirmed; details TBD |
+| Q-15 | XLSX layout | Exercises + Options + MatchingPairs + Metadata sheets linked by exercise_id (PD-09); columns/format TBD. | PO/BA | Resolved — approach confirmed; details TBD |
 | Q-16 | Rights | Ai xác nhận quyền và evidence nào hợp lệ? | PO/Legal | Open |
 | Q-17 | Retention | Retention và deletion policy cho từng entity/artifact? | PO/Tech Lead | Open |
 | Q-18 | Scale/SLA | Volume, concurrency, processing time, RPO/RTO? | PO/Tech Lead | Open |
 | Q-19 | Authentication | Login, SSO, local single-user mode? | PO | Open |
 | Q-20 | UI language | Ngôn ngữ UI và content locale? | PO | Open |
 | Q-21 | Browser | Browser/version support matrix? | PO/Tech Lead | Open |
-| Q-22 | Job updates | Polling, SSE hay WebSocket? | Tech Lead | Open |
-| Q-23 | Export policy | Một hay nhiều format trong cùng export request? | PO | Open |
+| Q-22 | Job updates | SSE với polling fallback (PD-16); feasibility/reconnect behavior TBD. | Tech Lead | Resolved — approach confirmed; details TBD |
+| Q-23 | Export policy | Một format cho mỗi export request trong initial scope (PD-10). | PO | Resolved — CONFIRMED |
 | Q-24 | Design System | Có Figma/brand guideline/UI library không? | PO/Designer | Open |
 
 ### 13.3. Decision Log
