@@ -15,7 +15,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
 | `docs/SRS-WEB.md` | v0.10 | DRAFT / IN REVIEW; not PO-approved | `60dc7a7da3f7249362cfe7acef3aa6f2af8d3130` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.2 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 70 AC | `d88ab32ad36c53146bd958ef82e82b90a7a476fd` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.3 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 75 AC | `d88ab32ad36c53146bd958ef82e82b90a7a476fd` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.3 | DOCUMENTATION AUDIT — IN PROGRESS | `a02aa21a92e1abbe8df9a230082e4d7f0cb48a6a` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
@@ -91,3 +91,12 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Expanded traceability with scenario coverage summary and explicit unresolved dependencies.
 - Updated audit finding AUD-010 to PARTIALLY REMEDIATED; documentation coverage improved, but PO/evidence dependencies and test execution remain open.
 - No source code, database, API implementation, deployment, merge or release was performed.
+
+
+## 2027-01-02 — Data Contract checkpoint
+
+- Added docs/DATA-CONTRACT.md and schemas/exercise-dataset.schema.json as proposed contract artifacts.
+- Added examples/canonical-dataset.example.json with all four core types and an extension type using synthetic content.
+- Updated SRS to v0.11 and expanded AC count to 75; updated traceability and audit state.
+- Canonical field names, CSV package columns, XLSX columns, answer-key exposure, extension registry and schema version remain proposed pending review.
+- No source code, DB, API implementation, exporter implementation, deployment, merge or release was performed.
