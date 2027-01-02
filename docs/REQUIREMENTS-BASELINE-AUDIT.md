@@ -1,71 +1,85 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2 và SRS Web v0.9 trên nhánh `main`, đối chiếu với các template được cung cấp trong conversation.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.9, screen specs v0.2, traceability v0.1, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
-> **Giới hạn:** Chỉ rà soát tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
+> **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
-## 1. Baseline đã kiểm tra
+## 1. Baseline và trạng thái
 
 | Artifact | Baseline | Kết quả |
 |---|---|---|
-| `docs/BRD.md` | v0.2, DRAFT / IN REVIEW | Giữ trạng thái draft; đồng bộ nền tảng Web đã được xác nhận |
-| `docs/SRS-WEB.md` | v0.7, DRAFT / IN REVIEW | Có 8 module flows/lifecycles và A-F coverage cho 21/21 màn hình; unresolved decisions vẫn TBD |
-| `digo_srs_template_web.md` | Template v2.2 Standard | Xác minh trực tiếp từ file template được cung cấp |
-| `BRD_Template_Standard_v2.1.md` | Template Standard v2.1 | Xác minh trực tiếp từ file template được cung cấp |
+| BRD | v0.2, DRAFT / IN REVIEW | Đã đối chiếu PD-01..PD-18; sửa mâu thuẫn export và trạng thái exercise types |
+| SRS Web | v0.9, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
+| Screen specs | v0.2, DRAFT / IN REVIEW | Đã sửa exercise selector để phản ánh đủ bốn core MVP types |
+| Traceability | v0.1, DRAFT / IN REVIEW | 17/17 REQ và 36/36 FR có mapping; chất lượng AC theo từng loại tình huống chưa đầy đủ |
+| PO decision pack | v0.1, DRAFT / IN REVIEW | PD-01..PD-10, PD-12, PD-16 đã được chốt/áp dụng; PD-11 bị block; PD-13..15, PD-17..18 mới chốt hướng xử lý |
 
-## 2. Findings
+## 2. Findings register
 
-| ID | Severity | Finding | Evidence / Impact | Remediation | Status |
-|---|---|---|---|---|---|
-| AUD-001 | High | BRD còn ghi Platform là TBD dù người dùng đã xác nhận Web | BRD mục 0.1, 7.1, Q-01 không nhất quán với SRS và quyết định ngày 02/01/2027 | Đồng bộ Web [CONFIRMED], đóng Q-01, ghi DEC-09 | FIXED |
-| AUD-002 | High | BRD và SRS dùng chung namespace `MOD-xx` nhưng phân rã khác nhau | BRD có 12 business modules; SRS có 8 Web modules. Dễ gây nhầm lẫn khi trace FR, API, test và backlog | Đổi mã module SRS thành `WEB-MOD-xx`; thêm crosswalk tới BRD `MOD-xx`; đồng bộ sitemap, registry và module detail | FIXED |
-| AUD-003 | High | SRS template coverage thiếu User Flow, Status Lifecycle và A-F screen specifications | User Flow/Status Lifecycle có bản PROPOSED cho 8 WEB-MOD; annex A-F bao phủ đủ 21/21 màn hình. Một số behavior còn TBD theo PO decisions | Giữ TBD có lý do; không coi coverage là approval/implementation readiness | FIXED (coverage); TBDs remain |
-| AUD-004 | Medium | Traceability BRD REQ → SRS module/FR/AC cần được kiểm tra sau khi chuẩn hóa module crosswalk | Traceability matrix đã map đủ REQ-01..17; coverage annex xác nhận FR-01..36 đều có ít nhất một AC và không phát hiện orphan ID | Duy trì coverage matrix khi thay đổi requirement; tiếp tục kiểm tra chất lượng nội dung AC | FIXED (ID mapping); AC depth remains open |
-| AUD-005 | Medium | Xác nhận chọn định dạng export có nguy cơ bị hiểu thành chọn nhiều định dạng cùng lúc | User xác nhận có option chọn định dạng; chưa xác nhận multi-select trong cùng một request. BRD phụ lục và SRS có một số câu dùng số nhiều | Giữ chọn format là confirmed; multi-format cùng request là TBD | FIXED |
-| AUD-006 | Medium | Approval và rights gate vẫn là đề xuất, không phải baseline đã duyệt | BRD Q-09 và Q-16; SRS AC-23 còn TBD. Không đủ cơ sở khóa export policy | Giữ PROPOSED/TBD; đưa thành quyết định PO theo nhóm, không tự triển khai | OPEN |
-| AUD-007 | Medium | User model/authentication và RBAC chưa được xác nhận | BRD Q-10; SRS Q-19; role catalog và permission matrix mới là đề xuất | Giữ các role/permission là PROPOSED; không coi login/RBAC là confirmed | OPEN |
-| AUD-008 | Medium | Output contracts chưa đủ chi tiết để nghiệm thu hoặc implement | JSON schema, CSV mapping, XLSX layout, API target/auth/idempotency đều TBD | Tạo decision package cho Q-12..Q-15 và liên kết với FR/AC | OPEN |
-| AUD-009 | Medium | NFR chưa có target đo lường | File size/pages, throughput, SLA, availability, RPO/RTO, retention, browser matrix chưa có số liệu | Thu thập product/technical constraints; không tự bịa target | OPEN |
-| AUD-010 | Low | SRS cần rà soát độ đầy đủ của từng FR và AC | SRS hiện ghi rõ mỗi FR cần Happy/Validation/Permission; AC chỉ bao phủ một phần trường hợp và nhiều AC còn TBD | Tạo coverage matrix FR × Happy × Validation × Permission × Edge/Retry | OPEN |
-| AUD-011 | High | SRS và BRD tái sử dụng cùng namespace `BR-xx` cho hai tập business rules khác nhau | BRD có BR-01..09; SRS có BR-01..33 với nội dung khác nhau, khiến trích dẫn rule không rõ nguồn | Đổi rule chi tiết SRS thành `SBR-xx`; giữ `BR-xx` cho BRD | FIXED |
-| AUD-012 | High | Sitemap, Screen Registry, module detail và crosswalk trước đó không cùng một phân rã module | SRS có 8 module detail nhưng sitemap/crosswalk chỉ phản ánh 7 nhóm và gán nhầm Exercise Review/AI Provider | Chuẩn hóa 8 WEB-MOD, screen ownership và BRD crosswalk | FIXED |
+| ID | Severity | Finding | Remediation / Evidence | Status |
+|---|---|---|---|---|
+| AUD-001 | High | BRD platform và SRS platform từng không đồng nhất | BRD/SRS hiện thống nhất Web Application [CONFIRMED] | FIXED |
+| AUD-002 | High | BRD MOD-xx và SRS module decomposition có nguy cơ va chạm namespace | SRS dùng WEB-MOD-xx và có crosswalk về BRD MOD-xx | FIXED |
+| AUD-003 | High | Thiếu User Flow, Status Lifecycle và A-F screen specs | Có module flow/lifecycle draft và 21/21 screen A-F; TBD còn lại được giữ rõ | FIXED — documentation coverage |
+| AUD-004 | Medium | Traceability có nguy cơ orphan sau chuẩn hóa module | 17/17 REQ và 36/36 FR có mapping; đây không phải bằng chứng test đã chạy | FIXED — ID mapping |
+| AUD-005 | Medium | Hiểu nhầm chọn format thành multi-select trong cùng request | PD-10 chốt một format/request; BRD và SRS được đối chiếu lại | FIXED |
+| AUD-006 | Medium | Approval và rights gate chưa được quyết định | PD-04/PD-12 đã chốt: draft export nội bộ có nhãn; external/API distribution cần approval và rights gate. Approver/evidence standard TBD | FIXED — direction; details TBD |
+| AUD-007 | Medium | Local/server auth và RBAC chưa được quyết định | PD-05 chốt local single-user không bắt buộc login; server cần authentication/RBAC. Role matrix TBD | FIXED — deployment split; details TBD |
+| AUD-008 | Medium | Output contract chưa đủ chi tiết để nghiệm thu/implement | PD-07..09 chốt canonical schema, CSV strategy, XLSX sheets; fields/columns/versioning/edge behavior TBD. PD-11 API contract blocked | PARTIALLY RESOLVED |
+| AUD-009 | Medium | NFR chưa có target đo lường | PD-13..15 chốt hướng thu thập evidence; file/page limits, OCR scope, topology, retention, workload/SLA/browser matrix chưa có dữ liệu | OPEN — evidence required |
+| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | 36/36 FR có ít nhất một AC nhưng nhiều FR thiếu negative/permission/recovery coverage; AC chưa được execute | OPEN |
+| AUD-011 | High | BRD BR-xx và SRS rule IDs từng trùng namespace | SRS detailed rules dùng SBR-xx; BR-xx dành cho BRD | FIXED |
+| AUD-012 | High | Sitemap, Screen Registry, module detail và crosswalk từng không đồng nhất | Chuẩn hóa 8 WEB-MOD và crosswalk với BRD | FIXED |
+| AUD-013 | High | BRD BR-08 và Appendix A mâu thuẫn PD-10 | BR-08/Appendix A được sửa: đúng một format mỗi export request trong initial scope | FIXED IN THIS PASS |
+| AUD-014 | Medium | BRD đánh dấu bốn exercise types là PROPOSED và screen selector ghi enum TBD dù PD-02 đã chốt | BRD 5.4 và SCR-30 selector/sample data được sửa đủ bốn core types; extension contract tiếp tục TBD | FIXED IN THIS PASS |
+| AUD-015 | Low | Worklog và audit checkpoint chứa baseline SHA/trạng thái/next steps cũ | Cập nhật checkpoint theo các file hiện tại và các finding mới | IN THIS PASS |
 
-## 3. Confirmed baseline sau audit
+## 3. Decision baseline
 
-Các điểm được phép coi là confirmed theo trao đổi hiện có:
+### Confirmed decisions
+- PD-01: Auto-detect Unit/Section candidates; user reviews/corrects and saves a structure revision.
+- PD-02: Core MVP exercise types are `multiple_choice`, `fill_in_the_blank`, `matching`, `word_formation`; extensibility for other types found in source PDFs is required.
+- PD-03: Support `generate_new` and `extract_restructure` as distinct per-job processing modes.
+- PD-04: Draft exports are internal-only and clearly labeled; API/public distribution requires approval and rights gate.
+- PD-05: Local is single-user without mandatory login; server requires authentication and RBAC.
+- PD-06: Provider/model configuration is centrally administered; processing users select enabled configurations only.
+- PD-07: Tool owns a versioned canonical exercise schema independent of export targets.
+- PD-08: Prefer normalized related CSV files/package; use one CSV with complex fields serialized as JSON strings when package consumption is unavailable.
+- PD-09: XLSX workbook uses Exercises, Options, MatchingPairs and Metadata sheets linked by `exercise_id`.
+- PD-10: Exactly one output format per export request in initial scope.
+- PD-12: Uploader records source, permission basis and evidence; designated owner/reviewer approves distribution.
+- PD-16: SSE for one-way job progress with polling fallback, subject to deployment/proxy feasibility.
 
-- Sản phẩm là công cụ độc lập, không phải module nhúng trong LMS.
-- Deployment cần hỗ trợ local và server.
-- Giao diện sản phẩm là Web Application.
-- Hỗ trợ multi-provider ở mức định hướng.
-- Đầu ra hỗ trợ JSON, CSV, Excel (.xlsx), có lựa chọn định dạng.
-- Có định hướng tích hợp nền tảng học tập qua API; API contract vẫn TBD.
+### Blocked / unresolved
+- PD-11: LMS/API target contract is blocked on platform docs, sandbox, authentication, payload and test credentials.
+- PD-13: Text extraction first and OCR extension point; scanned-PDF scope, languages, engine and numeric limits need representative-PDF evidence.
+- PD-14: Local/server topology, storage, backup and retention-by-data-class need architecture input.
+- PD-15: NFR/SLA/browser matrix must be derived from workload and support evidence.
+- PD-17: Localization-ready direction accepted; initial UI language TBD.
+- PD-18: Reuse existing Design System or prepare a small admin UI kit for review; no visual system approved.
 
-Không được suy ra các điểm sau là confirmed: danh sách exercise types, multi-user/RBAC, authentication, OCR languages/engine, approval policy, rights evidence policy, schema JSON, CSV/XLSX layout, API contract, SLA, stack hoặc database.
+## 4. Coverage and readiness
 
-## 4. Quyết định / câu hỏi cần PO xử lý theo nhóm
-
-1. **Product workflow:** Q-04, Q-05, Q-06, Q-09 — cấu trúc Unit/Section, exercise types, generation mode, approval policy.
-2. **Users & access:** Q-08, Q-10, Q-19 — ai dùng, authentication, role và quyền cấu hình.
-3. **AI & document processing:** Q-02, Q-03, Q-07 — giới hạn PDF, OCR, provider/model khởi điểm.
-4. **Data & delivery contracts:** Q-12, Q-13, Q-14, Q-15, Q-23 — LMS API, JSON schema, CSV/XLSX mapping, single/multi-format export.
-5. **Operations & compliance:** Q-11, Q-16, Q-17, Q-18, Q-21, Q-22 — deployment topology, rights, retention, scale/SLA, browser, job updates.
-6. **UX foundation:** Q-20, Q-24 — UI language và Design System.
+- BRD REQ mapping: 17/17.
+- SRS FR mapping: 36/36 have at least one AC reference.
+- Registered screens: 21/21 have A-F screen-spec coverage.
+- AC execution: 0; no implementation/runtime verification has been performed.
+- AC depth: incomplete. Permission-negative, validation, edge, retry/recovery and mode-specific coverage still need review.
+- Output approach is agreed, but canonical JSON fields, CSV columns/package manifest, XLSX column/formatting rules and compatibility behavior remain TBD.
+- API integration remains a direction only; no target contract is available.
 
 ## 5. Next documentation work
 
-| Order | Work package | Exit criteria | Permission boundary |
-|---|---|---|---|
-| 1 | SRS Template Coverage | Tất cả heading bắt buộc của Template v2.2 có nội dung hoặc TBD/N/A có lý do | Documentation only |
-| 2 | Module & Screen Specs | Mỗi WEB-MOD có flow, lifecycle, FR, UI rules; mỗi SCR có A-F | Documentation only |
-| 3 | Traceability & Test Coverage | 17/17 REQ map; 36/36 FR có AC; 21/21 screen có A-F | Initial mapping matrix created in `docs/TRACEABILITY-COVERAGE.md`; test-type depth remains open |
-| 4 | PO Decision Pack | Câu hỏi được gom theo chủ đề, có options, impact, recommendation và trạng thái | CREATED — `docs/PO-DECISION-PACK.md`; PROPOSED only, không tự chốt |
-| 5 | Baseline Readiness Review | Không còn ID collision, status contradiction hoặc untracked TBD; PO approval vẫn tách biệt | No coding / no DB / no API implementation / no deploy |
+1. Expand the AC matrix so each applicable FR has positive, validation, permission, edge and retry/recovery cases.
+2. Review the full BRD ↔ SRS ↔ Screen Specs ↔ Traceability chain for status, ID, rule and screen ownership consistency.
+3. Specify canonical exercise schema and JSON/CSV/XLSX contracts at a reviewable level without inventing LMS-specific fields.
+4. Close evidence-dependent questions for OCR, deployment/retention and measurable NFRs when representative inputs are available.
+5. Re-run baseline audit and update worklog.
 
-## 6. Approval status
+## 6. Approval and implementation boundary
 
 - BRD: DRAFT / IN REVIEW — NOT PO APPROVED.
 - SRS: DRAFT / IN REVIEW — NOT PO APPROVED.
-- Documentation audit: findings recorded; remediation partially completed.
-- Implementation authorization: NOT GRANTED by this documentation audit.
+- Documentation audit: IN PROGRESS.
+- Implementation authorization: NOT GRANTED. No code, DB, API implementation, deployment, merge or release is authorized by these documentation updates.
