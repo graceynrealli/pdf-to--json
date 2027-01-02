@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
-> **Version:** v0.3 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
-> **Source:** BRD v0.2, SRS Web v0.11.  
+> **Version:** v0.4 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
+> **Source:** BRD v0.2, SRS Web v0.12.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
 ## 1. Coverage summary
@@ -10,7 +10,7 @@
 |---|---:|---|
 | BRD business requirements | 17/17 | Each REQ has a row in the SRS traceability matrix |
 | SRS functional requirements | 36/36 | Every FR maps to at least one AC |
-| Acceptance criteria | 75/75 | AC-01..AC-75 are present; 5 data-contract criteria added |
+| Acceptance criteria | 77/77 | AC-01..AC-77 are present; data-contract and semantic-integrity criteria added |
 | Registered screens | 21/21 | A-F specifications are linked from SRS and detailed in screen annex |
 | PO approval | 0/1 | BRD/SRS remain DRAFT / IN REVIEW; no PO approval recorded |
 | Runtime verification | 0 | No code/runtime implementation was part of this documentation audit |
@@ -27,9 +27,9 @@
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08, AC-46..47 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28, AC-51..54 | [CONFIRMED] multi-provider + centrally managed config; provider catalogue/details TBD |
 | REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53, AC-75 | [CONFIRMED] both processing modes; detailed provenance/pipeline TBD |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71, AC-77 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18, AC-59..60 | [CONFIRMED] JSON format; versioned canonical schema approach confirmed, fields TBD |
-| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19, AC-72..73 | [CONFIRMED] CSV format + normalized package/JSON-in-cell fallback; columns TBD |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19, AC-72..73, AC-76 | [CONFIRMED] CSV format + normalized package/JSON-in-cell fallback; columns TBD |
 | REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61, AC-74 | [CONFIRMED] XLSX format + multi-sheet linked layout; columns/formatting TBD |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] one format per request in initial scope |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33, AC-64..66 | [CONFIRMED] direction; target contract blocked on external input |
@@ -58,14 +58,14 @@
 | FR-16 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Chọn provider/model cho job | SBR-13 | SCR-30 | AC-27, AC-52 | Validation |
 | FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Process exercise using generate_new or extract_restructure mode | SBR-14 | SCR-31 | AC-13, AC-14, AC-53, AC-75 | Happy, Edge; both modes confirmed, mode-specific coverage TBD |
 | FR-18 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Ghi nhận AI execution metadata | SBR-15 | SCR-31/SCR-71 | AC-28, AC-54 | Edge/Audit |
-| FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema | SBR-16 | SCR-40 | AC-15, AC-55, AC-71 | Validation |
+| FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema and semantic integrity | SBR-16 | SCR-40 | AC-15, AC-55, AC-71, AC-77 | Validation / Integrity |
 | FR-20 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem danh sách exercise | SBR-17 | SCR-40 | AC-29 | Permission |
 | FR-21 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem/chỉnh sửa exercise | SBR-18 | SCR-41 | AC-16, AC-56 | Permission |
 | FR-22 | WEB-MOD-05 — Validation, Exercise Review & Approval | Approve/reject/request changes | SBR-19 | SCR-41 | AC-17, AC-57 | Happy |
 | FR-23 | WEB-MOD-06 — Multi-format Export | Chọn dataset/Unit cần export | SBR-20 | SCR-50 | AC-30, AC-58 | Validation |
 | FR-24 | WEB-MOD-06 — Multi-format Export | Chọn định dạng export | SBR-21 | SCR-50 | AC-18, AC-59 | Happy |
 | FR-25 | WEB-MOD-06 — Multi-format Export | Tạo JSON | SBR-22 | SCR-50 | AC-18, AC-60 | Happy |
-| FR-26 | WEB-MOD-06 — Multi-format Export | Tạo CSV | SBR-23 | SCR-50 | AC-19, AC-72..73 | Edge |
+| FR-26 | WEB-MOD-06 — Multi-format Export | Tạo CSV | SBR-23 | SCR-50 | AC-19, AC-72..73, AC-76 | Edge / Lossless mapping |
 | FR-27 | WEB-MOD-06 — Multi-format Export | Tạo Excel XLSX | SBR-24 | SCR-50 | AC-20, AC-61, AC-74 | Happy |
 | FR-28 | WEB-MOD-06 — Multi-format Export | Download export artifact | SBR-25 | SCR-51 | AC-21, AC-62 | Permission |
 | FR-29 | WEB-MOD-06 — Multi-format Export | Xem lịch sử export | SBR-26 | SCR-51 | AC-31, AC-63 | Happy |
@@ -85,11 +85,11 @@ The following are coverage categories to review, not proof of product defects:
 - Positive-flow ACs were added for FR-09..13, FR-16..17, FR-19, FR-21, FR-24..25 and FR-27. These remain proposed unless tied to confirmed decisions.
 - FR-04, FR-06, FR-14, FR-22, FR-28, FR-30..32 and FR-35..36 retain policy/contract-dependent cases; do not treat guardrail ACs as a complete specification.
 - Retry/recovery is still partial: SSE reconnect/polling fallback and eligible retry/cancel checks are represented, but retry count/backoff, stage resumability, cancellation races and idempotency remain TBD.
-- CSV package/fallback cases are now represented by AC-72..73; encoding, escaping, BOM, package/container and extension file registry remain TBD.
+- CSV package/fallback cases are represented by AC-72..73 and AC-76; encoding, escaping, BOM, package/container and extension projection registry remain TBD.
 - FR-33..34 need the approved server RBAC matrix; FR-35..36 need evidence taxonomy, approver assignment and distribution policy.
 - FR-30..32 need the external LMS API contract, sandbox, credentials and error semantics.
 
-## 4.1. FR × scenario coverage review (AC-01..AC-75)
+## 4.1. FR × scenario coverage review (AC-01..AC-77)
 
 The review added AC-37..AC-70. These are draft acceptance criteria, not executed tests.
 
@@ -120,7 +120,7 @@ The review added AC-37..AC-70. These are draft acceptance criteria, not executed
 ## 6. Next verification
 
 1. Resolve the outstanding policy and evidence dependencies listed in §4.1.
-2. Complete CSV contract ACs after canonical schema/column mapping is reviewed.
+2. Review and approve CSV lossless payload columns, semantic validation rules and the remaining DC decisions.
 3. Review proposed AC wording and test data with PO/Tech Lead.
 4. After SRS approval and implementation authorization, derive executable test cases and runtime evidence.
 
