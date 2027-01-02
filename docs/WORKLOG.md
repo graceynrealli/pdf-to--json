@@ -19,7 +19,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `a303edeb87eb53cb33b44b8c99d2b446b3184b9b` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
-| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `e0fd75ffc0bd69e458580c27e6a91bdfb866ccdd` |
+| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `c4daca858988a8f9376e586d9237759064596bb0` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
 | `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
 | `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
@@ -114,7 +114,7 @@ If a decision requires unavailable external evidence or a product choice not saf
 ## 2027-01-02 — Data Contract Review checkpoint
 
 - Added `docs/DATA-CONTRACT-REVIEW.md` and updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
-- Added proposed semantic validation rules and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
+- Added proposed semantic validation rules (including answer completeness by core type) and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
 - Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
 - SRS Web v0.12 has 77 AC; Traceability v0.4 maps 77/77 AC; audit v0.5 records AUD-017 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
 - All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.
