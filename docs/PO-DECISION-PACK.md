@@ -291,4 +291,4 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 
 ## 7. Governance note
 
-This pack is a decision-support artifact only. It does not change BRD/SRS status, approve any proposal, authorize coding, or authorize DB/API/deployment work. After PO decisions are received, update the relevant BRD/SRS sections and traceability rows first; only then should implementation planning be baselined.
+The PO explicitly authorized applying the remaining recommendations on 02/01/2027. Concrete recommended options PD-04..PD-10, PD-12 and PD-16 are therefore recorded as CONFIRMED. For PD-13..PD-15 and PD-17..PD-18, only the recommended planning direction is accepted; values or product details that require evidence, external input or design review remain TBD. PD-11 remains BLOCKED_EXTERNAL_INPUT. This pack and the related BRD/SRS remain DRAFT / IN REVIEW and do not authorize coding, DB/API implementation or deployment.
