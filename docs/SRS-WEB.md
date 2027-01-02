@@ -157,7 +157,8 @@ KPI và target định lượng: [TBD].
 - [CONFIRMED] Hỗ trợ nhiều AI provider.
 - [CONFIRMED] Có định hướng đầu ra JSON, CSV, Excel (.xlsx), cho phép chọn một định dạng cho mỗi export request.
 - [CONFIRMED] Có định hướng tích hợp hệ thống học tập qua API.
-- [PROPOSED] Upload/quản lý PDF, extraction/OCR, nhận diện Unit/Section.
+- [PROPOSED] Upload/quản lý PDF và extraction/OCR.
+- [CONFIRMED] Tự động nhận diện Unit/Section candidates, sau đó cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự và phạm vi trang; lưu cấu trúc revision để processing job tham chiếu.
 - [PROPOSED] AI generation/structuring, validation, human review, rights control, lịch sử xử lý.
 
 ### 2.4. Out of Scope
@@ -436,8 +437,8 @@ Tên state là đề xuất; confidence threshold, retry và partial-success pol
 | FR-05 | Trích xuất text/metadata | Must | System | PDF → parser → extracted content | SBR-05 | SCR-20 | [PROPOSED] |
 | FR-06 | OCR khi cần | Must* | System | PDF pages → OCR → text + confidence | SBR-05 | SCR-20 | [PROPOSED] |
 | FR-07 | Preview nội dung trích xuất | Must | EDITOR/REVIEWER | extracted content → preview | SBR-06 | SCR-20 | [PROPOSED] |
-| FR-08 | Nhận diện Unit/Section | Must | System | extracted content → structure candidates | SBR-07 | SCR-21 | [PROPOSED] |
-| FR-09 | Chỉnh sửa cấu trúc Unit/Section | Should | EDITOR | structure → edit → saved structure | SBR-07 | SCR-21 | [PROPOSED] |
+| FR-08 | Tự động nhận diện Unit/Section candidates | Must | System | extracted content → structure candidates | SBR-07 | SCR-21 | [CONFIRMED] workflow direction; detection details proposed/TBD |
+| FR-09 | Người dùng kiểm tra/chỉnh sửa tên, thứ tự và phạm vi Unit/Section; lưu structure revision | Must | EDITOR | structure candidates → review/correct → saved structure revision | SBR-07 | SCR-21 | [CONFIRMED] workflow direction; detailed validation TBD |
 
 * OCR languages, scanned PDF support and OCR engine [TBD].
 
