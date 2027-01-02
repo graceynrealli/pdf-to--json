@@ -2,7 +2,7 @@
 
 > **Version:** 0.2 · **Date:** 02/01/2027  
 > **Status:** PARTIALLY EXECUTED — SEE §6; EXPORT ROUND-TRIP NOT RUN.  
-> **References:** `docs/DATA-CONTRACT.md` v0.2, `schemas/exercise-dataset.schema.json` candidate v1.0.0, `examples/canonical-dataset.example.json`.
+> **References:** `docs/DATA-CONTRACT.md` v0.3, `schemas/exercise-dataset.schema.json` candidate v1.0.0, `examples/canonical-dataset.example.json`.
 
 ## 1. Purpose
 
@@ -49,13 +49,13 @@ Define positive and negative cases that a Draft 2020-12 schema validator and the
 2. Execute DV-P01..P04 and DV-N01..N11; record validator name/version, command/configuration, actual result and evidence.
 3. Implement semantic validation only after the proposed semantic rules are reviewed; execute all semantic vectors separately from schema validation.
 4. Execute DV-X01..X05 only after exporter implementation is separately authorized and available.
-5. Do not report schema, semantic or round-trip test coverage as passed based on this document alone.
+5. Report only the executed results and evidence boundary recorded in §7; never infer unexecuted semantic or export coverage.
 
 ## 6. Governance
 
 These vectors do not approve the canonical schema, settle DC-01..DC-12, or authorize source code, database, API, exporter or deployment work.
 
-## 6. Execution record — 2027-01-02
+## 7. Execution record — 2027-01-02
 
 **Environment:** Python `jsonschema` 4.26.0; Draft 2020-12; `Draft202012Validator.check_schema` passed; `FormatChecker` explicitly enabled for date-time assertions.
 
