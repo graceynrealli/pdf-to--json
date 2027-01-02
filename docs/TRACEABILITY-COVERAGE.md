@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
-> **Version:** v0.5 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
-> **Source:** BRD v0.2, SRS Web v0.13.  
+> **Version:** v0.6 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
+> **Source:** BRD v0.2, SRS Web v0.14.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
 ## 1. Coverage summary
