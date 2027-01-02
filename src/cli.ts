@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { estimateRun } from "./estimate.js";
+import { buildXlsx } from "./export/xlsx.js";
 import { buildCsvPackage, buildSingleCsv } from "./export/csv.js";
 import { toAppLesson, type AdapterOptions } from "./adapter/to-app-lesson.js";
 import { validateDataset } from "./contract/validate.js";
@@ -19,6 +20,7 @@ const USAGE = `Usage:
   pdf-to-json apply-key <dataset.json> <key.pdf> --sheet N --out <dataset.json>
   pdf-to-json validate <dataset.json>
   pdf-to-json export-csv <dataset.json> --out <file.zip>  [--single]   (--single writes one CSV instead of a ZIP package)
+  pdf-to-json export-xlsx <dataset.json> --out <file.xlsx>
   pdf-to-json export-app <dataset.json> --id <lesson-id> --title <text> --level B1 --order 1 --out <lesson.json>
 
 Keep the PDFs and every output directory outside git (they are in .gitignore).`;
@@ -65,6 +67,16 @@ const exportCsv = (file: string, values: { out?: string; single?: boolean }): vo
   if (issues.length > 0) return fail(`Dataset is invalid (${issues.length} issue(s)); run validate first.`);
   mkdirSync(dirname(values.out), { recursive: true });
   writeFileSync(values.out, values.single ? buildSingleCsv(dataset) : buildCsvPackage(dataset));
+  console.log(`Wrote ${values.out} (${dataset.exercises.length} exercise(s)). Draft export for internal review.`);
+};
+
+const exportXlsx = async (file: string, values: { out?: string }): Promise<void> => {
+  if (!values.out) return fail(USAGE);
+  const dataset = readJson<Dataset>(file);
+  const issues = validateDataset(dataset);
+  if (issues.length > 0) return fail(`Dataset is invalid (${issues.length} issue(s)); run validate first.`);
+  mkdirSync(dirname(values.out), { recursive: true });
+  writeFileSync(values.out, await buildXlsx(dataset));
   console.log(`Wrote ${values.out} (${dataset.exercises.length} exercise(s)). Draft export for internal review.`);
 };
 
@@ -138,6 +150,7 @@ const main = async (): Promise<void> => {
   const [command, first, second] = positionals;
   if (command === "inspect" && first) return inspect(first, values.pages);
   if (command === "estimate" && first) return estimate(first, values);
+  if (command === "export-xlsx" && first) return exportXlsx(first, values);
   if (command === "export-csv" && first) return exportCsv(first, values);
   if (command === "extract" && first) return extract(first, values);
   if (command === "key" && first) return key(first, values.pages);
