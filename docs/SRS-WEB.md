@@ -1004,6 +1004,16 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | DEC-03 | 02/01/2027 | Local và Server là hai môi trường triển khai cần hỗ trợ | Kế thừa BRD | User | [CONFIRMED] |
 | DEC-04 | 02/01/2027 | Hỗ trợ multi-provider và JSON/CSV/XLSX output | Kế thừa BRD | User | [CONFIRMED] |
 | DEC-05 | 02/01/2027 | Dùng canonical dataset làm nguồn dữ liệu cho exporters | Tránh sai khác giữa format | Draft recommendation | [PROPOSED] |
+| DEC-06 | 02/01/2027 | Hỗ trợ generate_new và extract_restructure, chọn mode theo từng job | PO xác nhận PD-03 Option C | User/PO | [CONFIRMED] |
+| DEC-07 | 02/01/2027 | Draft export nội bộ; API/public distribution cần approval và rights gate | PO ủy quyền áp dụng PD-04 Option B | User/PO | [CONFIRMED] |
+| DEC-08 | 02/01/2027 | Local single-user; server cần authentication/RBAC | PO ủy quyền áp dụng PD-05 Option C | User/PO | [CONFIRMED] |
+| DEC-09 | 02/01/2027 | Provider config tập trung do admin quản lý; editor chọn cấu hình enabled | PO ủy quyền áp dụng PD-06 Option A | User/PO | [CONFIRMED] |
+| DEC-10 | 02/01/2027 | Tool-owned versioned canonical exercise schema | PO ủy quyền áp dụng PD-07 Option B | User/PO | [CONFIRMED] |
+| DEC-11 | 02/01/2027 | CSV normalized package với JSON-in-cell fallback | PO ủy quyền áp dụng PD-08 | User/PO | [CONFIRMED] |
+| DEC-12 | 02/01/2027 | XLSX gồm Exercises, Options, MatchingPairs, Metadata liên kết exercise_id | PO ủy quyền áp dụng PD-09 Option B | User/PO | [CONFIRMED] |
+| DEC-13 | 02/01/2027 | Một format cho mỗi export request trong initial scope | PO ủy quyền áp dụng PD-10 Option A | User/PO | [CONFIRMED] |
+| DEC-14 | 02/01/2027 | Rights evidence capture và designated distribution approval | PO ủy quyền áp dụng PD-12 Option B | User/PO | [CONFIRMED] |
+| DEC-15 | 02/01/2027 | SSE với polling fallback cho job progress | PO ủy quyền áp dụng PD-16 Option B | User/PO | [CONFIRMED] |
 
 ---
 
