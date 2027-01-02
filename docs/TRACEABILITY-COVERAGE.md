@@ -24,7 +24,7 @@
 | REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04, AC-24..25 | [PROPOSED] |
 | REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26 | [PROPOSED] |
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
-| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [PROPOSED] |
+| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
 | REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [PROPOSED] |
 | REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [PROPOSED] |
@@ -50,7 +50,7 @@
 | FR-08 | WEB-MOD-02 — PDF Extraction & Document Structuring | Tự động nhận diện Unit/Section candidates | SBR-07 | SCR-21 | AC-07 | Happy; workflow direction [CONFIRMED] |
 | FR-09 | WEB-MOD-02 — PDF Extraction & Document Structuring | Người dùng review/chỉnh sửa tên, thứ tự, phạm vi trang và lưu structure revision | SBR-07 | SCR-21 | AC-07 | Happy; workflow direction [CONFIRMED] |
 | FR-10 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Chọn phạm vi xử lý | SBR-08 | SCR-30 | AC-08 | Validation |
-| FR-11 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Cấu hình bài tập | SBR-09 | SCR-30 | AC-08 | Validation |
+| FR-11 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Cấu hình bài tập; core types + extensibility for other source-PDF types | SBR-09 | SCR-30 | AC-08 | Validation; scope direction [CONFIRMED], extension details TBD |
 | FR-12 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Khởi chạy processing job | SBR-10 | SCR-30 | AC-09 | Permission |
 | FR-13 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Theo dõi job | SBR-11 | SCR-31 | AC-10 | Happy |
 | FR-14 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Retry/cancel job | SBR-12 | SCR-31 | AC-11 | Edge |
