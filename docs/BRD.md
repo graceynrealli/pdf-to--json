@@ -231,7 +231,7 @@ flowchart TD
 | REQ-05 | MOD-04 | Người dùng có thể chọn phạm vi xử lý toàn tài liệu hoặc phần/Unit được chọn | Must | [PROPOSED] |
 | REQ-06 | MOD-04 | Người dùng có thể cấu hình ngôn ngữ, loại bài tập, số lượng và độ khó; MVP hỗ trợ multiple choice, fill in the blank, matching, word formation và cho phép mở rộng để xử lý loại bài tập khác xuất hiện trong PDF nguồn | Must | [CONFIRMED] core types and extensibility direction; additional-type schema/handling TBD |
 | REQ-07 | MOD-05 | Hệ thống hỗ trợ cấu hình và sử dụng nhiều AI provider thay vì phụ thuộc một nhà cung cấp | Must | [CONFIRMED] |
-| REQ-08 | MOD-06 | Hệ thống hỗ trợ hai chế độ xử lý riêng: tạo bài tập mới từ nội dung nguồn và trích xuất/tái cấu trúc bài tập đã có trong PDF; chế độ được xác định cho từng processing job | Must | [CONFIRMED] hai chế độ; provenance và quy tắc xử lý chi tiết TBD |
+| REQ-08 | MOD-06 | Hệ thống hỗ trợ hai chế độ xử lý riêng: tạo bài tập mới từ nội dung nguồn và trích xuất/tái cấu trúc bài tập đã có trong PDF; chế độ được xác định cho từng processing job | Must | [CONFIRMED] |
 | REQ-09 | MOD-07 | Hệ thống kiểm tra cấu trúc dữ liệu đầu ra trước khi cho phép phê duyệt | Must | [PROPOSED] |
 | REQ-10 | MOD-07 | Người dùng có quyền có thể xem, chỉnh sửa, duyệt hoặc từ chối bài tập | Must | [PROPOSED] |
 | REQ-11 | MOD-08 | Hệ thống hỗ trợ xuất dữ liệu bài tập ở định dạng JSON | Must | [CONFIRMED] |
@@ -417,18 +417,18 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | Q-04 | Cấu trúc | Tự động nhận diện Unit/Section và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang (PD-01, Option C) | Resolved — CONFIRMED |
 | Q-05 | Exercise types | MVP gồm multiple choice, fill in the blank, matching, word formation; có khả năng mở rộng để hỗ trợ loại khác xuất hiện trong PDF. Cơ chế/schema cho loại bổ sung TBD (PD-02) | Resolved — CONFIRMED (scope direction) |
 | Q-06 | Nội dung | Hỗ trợ cả tạo bài tập mới và trích xuất/tái cấu trúc bài tập có sẵn như hai chế độ xử lý riêng; chọn chế độ cho từng job. Provenance và khác biệt chi tiết giữa hai pipeline TBD (PD-03). | Resolved — [CONFIRMED] scope; details TBD |
-| Q-07 | AI providers | Danh sách provider/model cần hỗ trợ đầu tiên? | Open |
-| Q-08 | AI configuration | Ai được cấu hình provider, prompt và tham số model? | Open |
-| Q-09 | Review | Có bắt buộc approval trước mọi loại export hay cho phép export draft? | Open |
-| Q-10 | Users/RBAC | Công cụ dùng cá nhân hay nhiều người dùng với phân quyền? | Open |
+| Q-07 | AI providers | Admin quản lý tập trung; editor chỉ chọn cấu hình enabled. Provider/model ban đầu TBD (PD-06). | Partially resolved; catalogue TBD |
+| Q-08 | AI configuration | Admin quản lý provider/model config; quyền chỉnh prompt/parameters chi tiết TBD (PD-06). | Partially resolved; details TBD |
+| Q-09 | Review | Draft export chỉ dùng nội bộ và phải gắn nhãn; API/public distribution cần approval và rights gate (PD-04). | Resolved — CONFIRMED |
+| Q-10 | Users/RBAC | Local single-user; server deployment yêu cầu authentication/RBAC. Role matrix TBD (PD-05). | Resolved — split confirmed; details TBD |
 | Q-11 | Deployment | Yêu cầu cụ thể về hệ điều hành, Docker, database và storage cho local/server? | Open |
-| Q-12 | API | Hệ thống học tập đích là gì? Có API documentation/sandbox chưa? | Open |
+| Q-12 | API | Target platform/API docs/sandbox/auth/payload contract chưa được cung cấp (PD-11). | Blocked — external input required |
 | Q-13 | JSON | Schema JSON đầu ra đã có sẵn hay cần thiết kế mới? | Open |
-| Q-14 | CSV | Cách biểu diễn câu hỏi nhiều đáp án, matching, explanation và metadata trong CSV? | Open |
-| Q-15 | Excel | Workbook cần sheet theo Unit, loại bài hay một sheet tổng hợp? | Open |
-| Q-16 | Rights | Ai xác nhận quyền sử dụng/phân phối và bằng chứng nào được chấp nhận? | Open |
+| Q-14 | CSV | Normalized multi-file CSV package; JSON-in-cell fallback nếu consumer không nhận package (PD-08). Contract TBD. | Resolved — approach confirmed; details TBD |
+| Q-15 | Excel | Exercises + Options + MatchingPairs + Metadata sheets liên kết exercise_id (PD-09); columns/format TBD. | Resolved — approach confirmed; details TBD |
+| Q-16 | Rights | Uploader ghi source/basis/evidence; designated owner/reviewer duyệt distribution. Approver/evidence standard TBD (PD-12). | Resolved — workflow confirmed; details TBD |
 | Q-17 | Retention | Thời hạn lưu PDF, dữ liệu trích xuất, lịch sử và file export? | Open |
-| Q-18 | Scale/SLA | Sản lượng xử lý dự kiến và thời gian xử lý chấp nhận được? | Open |
+| Q-18 | Scale/SLA | Derive measurable NFR từ workload profile; không tự đặt SLA/limits khi chưa có dữ liệu (PD-15). | Open — evidence required |
 
 ### 8.4. Rủi ro
 
