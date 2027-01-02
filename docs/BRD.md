@@ -253,7 +253,7 @@ flowchart TD
 | BR-05 | Việc có thể trích xuất hoặc tạo nội dung không đồng nghĩa với việc có quyền phân phối nội dung đó. | [PROPOSED] |
 | BR-06 | Không được âm thầm chuyển một dạng bài tập không hỗ trợ thành dạng khác; hệ thống phải báo rõ dạng không hỗ trợ hoặc yêu cầu người dùng lựa chọn thay thế. | [PROPOSED] |
 | BR-07 | Mỗi kết quả xử lý cần có khả năng truy vết về tài liệu nguồn và phạm vi nội dung được sử dụng khi dữ liệu nguồn cho phép. | [PROPOSED] |
-| BR-08 | Một lần export có thể chọn một hoặc nhiều định dạng. | [PROPOSED] |
+| BR-08 | Mỗi export request chỉ tạo đúng một định dạng được người dùng chọn trong initial scope; tạo nhiều định dạng trong cùng request không thuộc initial scope. | [CONFIRMED — PD-10] |
 | BR-09 | Việc gửi API phải tuân theo contract, xác thực và quy tắc idempotency do hệ thống đích thống nhất. | [TBD] |
 
 ### 5.3. Vòng đời trạng thái
@@ -268,7 +268,7 @@ Các điều kiện chuyển trạng thái, khả năng retry, xử lý một ph
 
 ### 5.4. Loại bài tập
 
-Các dạng dưới đây là đề xuất cho MVP, chưa phải danh sách được PO chốt:
+Bốn dạng dưới đây là core exercise types đã được PO chốt cho MVP. Sản phẩm đồng thời phải giữ khả năng mở rộng để hỗ trợ dạng bài khác xuất hiện trong PDF nguồn; schema, validation, UI và export mapping cho dạng bổ sung vẫn [TBD] (PD-02).
 
 | Exercise type | Mô tả | Trạng thái |
 |---|---|---|
@@ -486,7 +486,7 @@ Tài liệu hiện ở trạng thái **DRAFT / IN REVIEW**. Việc lưu tài li�
 2. JSON phù hợp với dữ liệu có cấu trúc và tích hợp máy-máy.
 3. CSV phù hợp với trao đổi dữ liệu dạng bảng; các trường phức hợp cần mapping rõ ràng.
 4. Excel (.xlsx) phù hợp với kiểm tra và thao tác thủ công; cấu trúc workbook cụ thể sẽ được chốt ở SRS.
-5. Người dùng chọn định dạng trước khi export. Khả năng chọn nhiều định dạng trong cùng một lần export là [PROPOSED].
+5. [CONFIRMED — PD-10] Người dùng chọn đúng một định dạng cho mỗi export request trong initial scope. Tạo nhiều định dạng trong cùng một request chưa thuộc initial scope.
 6. Không được làm mất dữ liệu nghiệp vụ quan trọng một cách âm thầm. Nếu định dạng không biểu diễn trực tiếp được cấu trúc nào, exporter phải có quy tắc mapping hoặc cảnh báo.
 
 ## Phụ lục B — Lưu ý về quyền sử dụng nội dung
