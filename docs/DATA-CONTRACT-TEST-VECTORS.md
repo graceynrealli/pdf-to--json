@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Canonical Data Contract Test Vectors
 
 > **Version:** 0.2 · **Date:** 02/01/2027  
-> **Status:** PARTIALLY EXECUTED — SEE §6; EXPORT ROUND-TRIP NOT RUN.  
+> **Status:** PARTIALLY EXECUTED — SEE §7; EXPORT ROUND-TRIP NOT RUN.  
 > **References:** `docs/DATA-CONTRACT.md` v0.3, `schemas/exercise-dataset.schema.json` candidate v1.0.0, `examples/canonical-dataset.example.json`.
 
 ## 1. Purpose
