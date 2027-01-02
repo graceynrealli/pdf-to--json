@@ -13,12 +13,15 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
-| `docs/SRS-WEB.md` | v0.10 | DRAFT / IN REVIEW; not PO-approved | `60dc7a7da3f7249362cfe7acef3aa6f2af8d3130` |
+| `docs/SRS-WEB.md` | v0.11 | DRAFT / IN REVIEW; 75 AC; not PO-approved | `f1eda7cb496d7e742d9d8db3b00398dbdab9d179` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.3 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 75 AC | `d88ab32ad36c53146bd958ef82e82b90a7a476fd` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.3 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 75 AC | `8088a6421a9b3c5af8c31f14d29f3dbd6e0eb305` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.3 | DOCUMENTATION AUDIT — IN PROGRESS | `a02aa21a92e1abbe8df9a230082e4d7f0cb48a6a` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.4 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-016 partially remediated | `a3f7c52201dc75440abe8c0ea6274ecccf4e94b5` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
+| `docs/DATA-CONTRACT.md` | v0.1 | PROPOSED; pending PO/Tech Lead review | `f83231d90c3dba7e62b15c2d2f38e714eda92b76` |
+| `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
+| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
 
 ## Governance
 
@@ -56,11 +59,14 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 
 ## Latest audit findings
 
-- AUD-001..005, AUD-011..012: FIXED.
+- AUD-001..005, AUD-011..012: FIXED
+- AUD-008: PARTIALLY RESOLVED — Data Contract v0.1 and candidate schema drafted; approval pending.
+- AUD-010: PARTIALLY REMEDIATED — 75 AC; policy/evidence dependencies and execution remain open.
+- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending..
 - AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
 - AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
 - AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
-- AUD-010: OPEN — AC-01..70 expanded; unresolved retry/recovery, OCR, RBAC, rights and LMS-contract cases remain TBD; ACs not executed.
+- AUD-010: OPEN — AC-01..75 expanded; data contract draft added; unresolved retry/recovery, OCR, RBAC, rights and LMS-contract cases remain TBD; ACs not executed.
 - AUD-013: FIXED — BRD export rule and appendix now agree with PD-10.
 - AUD-014: FIXED — BRD and SCR-30 reflect all four confirmed core exercise types.
 - AUD-015: FIXED — checkpoint refreshed in this worklog update.
