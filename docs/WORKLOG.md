@@ -13,15 +13,15 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
-| `docs/SRS-WEB.md` | v0.11 | DRAFT / IN REVIEW; 75 AC; not PO-approved | `3a6444b3139c33240270b9d859f32996aaadb1ff` |
+| `docs/SRS-WEB.md` | v0.12 | DRAFT / IN REVIEW; 77 AC; not PO-approved | `9b304b1f4762e2616e33e41d12d465e2a8804ee3` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.3 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 75 AC | `8088a6421a9b3c5af8c31f14d29f3dbd6e0eb305` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.4 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `7d794b5da9b2dc9f89f7cfc4f3a25a2d6272ba7c` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.4 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-016 partially remediated | `a3f7c52201dc75440abe8c0ea6274ecccf4e94b5` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `a303edeb87eb53cb33b44b8c99d2b446b3184b9b` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
-| `docs/DATA-CONTRACT.md` | v0.1 | PROPOSED; pending PO/Tech Lead review | `74638a4268c88aff21d64f28d00842494042b606` |
+| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `e0fd75ffc0bd69e458580c27e6a91bdfb866ccdd` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
-| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
+| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |\n| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
 
 ## Governance
 
@@ -62,7 +62,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 - AUD-001..005, AUD-011..012: FIXED
 - AUD-008: PARTIALLY RESOLVED — Data Contract v0.1 and candidate schema drafted; approval pending.
 - AUD-010: PARTIALLY REMEDIATED — 75 AC; policy/evidence dependencies and execution remain open.
-- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending..
+- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending.\n- AUD-017: FIXED at documentation level — normalized CSV now carries lossless content and answer payload JSON; no exporter exists yet.\n- AUD-018: PARTIALLY REMEDIATED — semantic rules and schema limitations documented; formal validator and PO/Tech Lead review pending.
 - AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
 - AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
 - AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
@@ -73,11 +73,11 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 
 ## Next execution sequence
 
-1. Resolve remaining AC TBD dependencies and refine ACs with PO/Tech Lead; execute only after requirements approval and implementation.
-2. Cross-check BRD, SRS, screen specs and traceability for status/ID/rule/screen consistency.
-3. Detail canonical schema and JSON/CSV/XLSX contracts without assuming a target LMS contract.
-4. Collect evidence for OCR, deployment/retention and NFR decisions.
-5. Re-run documentation audit and update this checkpoint.
+1. Run formal Draft 2020-12 schema validation and positive/negative vectors when a validator is available; do not claim validation until executed.
+2. Review/approve the Data Contract v0.2 field and export mappings with PO/Tech Lead; keep DC-01..DC-12 open until decided.
+3. Continue the BRD ↔ SRS ↔ Screen Specs ↔ Traceability consistency audit.
+4. Collect representative PDF/workload/deployment evidence for OCR, retention, topology and measurable NFR decisions.
+5. Keep LMS/API mapping blocked until target docs, sandbox, auth and payload contract are supplied.
 
 ## Stop conditions
 
@@ -106,3 +106,4 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Updated SRS to v0.11 and expanded AC count to 75; updated traceability and audit state.
 - Canonical field names, CSV package columns, XLSX columns, answer-key exposure, extension registry and schema version remain proposed pending review.
 - No source code, DB, API implementation, exporter implementation, deployment, merge or release was performed.
+\n\n## 2027-01-02 — Data Contract Review checkpoint\n\n- Added `docs/DATA-CONTRACT-REVIEW.md` and updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.\n- Added proposed semantic validation rules and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).\n- Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.\n- SRS Web v0.12 has 77 AC; Traceability v0.4 maps 77/77 AC; audit v0.5 records AUD-017 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.\n- All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.\n
