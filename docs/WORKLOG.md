@@ -17,7 +17,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
 | `docs/TRACEABILITY-COVERAGE.md` | v0.6 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `79d77e322f2377dd0e36138d9238c97f20e872f5` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `648dd9d7ec6fda36b205b7af8b2ebbc5885169b5` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.6 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017/AUD-020/AUD-021 fixed at documentation level, AUD-018 partially remediated | `940653486531226de3c5fc8a4c2f53d825e4712b` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
 | `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `0d36704ef311109d67a2fb095905b7cf8b993d90` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
@@ -119,5 +119,5 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Added `docs/DATA-CONTRACT-REVIEW.md` and `docs/DATA-CONTRACT-TEST-VECTORS.md`; updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
 - Added proposed semantic validation rules (including answer completeness by core type) and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
 - Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
-- SRS Web v0.14 has 77 AC; Traceability v0.6 maps 77/77 AC; audit v0.5 records AUD-017, AUD-020 and AUD-021 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
+- SRS Web v0.14 has 77 unique AC; Traceability v0.6 maps 77/77 AC; audit v0.6 records AUD-017, AUD-020 and AUD-021 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
 - All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.
