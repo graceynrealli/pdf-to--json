@@ -6,8 +6,14 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
+class LoginNeeded extends Error {}
+
 const api = async (path, options = {}) => {
-  const res = await fetch(`/api${path}`, options);
+  const res = await fetch(`/api${path}`, { ...options, headers: { "x-requested-with": "pdf-to-json", ...(options.headers ?? {}) } });
+  if (res.status === 401 && path !== "/login") {
+    showLogin();
+    throw new LoginNeeded("Cần đăng nhập");
+  }
   if (!res.ok) {
     let message = `Lỗi ${res.status}`;
     try {
@@ -29,7 +35,37 @@ const say = (id, text, kind = "") => {
 const state = { doc: null, job: null, dataset: null, source: null, poll: null };
 
 const show = (view) => {
-  for (const id of ["docs-view", "doc-view", "job-view"]) $(id).hidden = id !== view;
+  for (const id of ["login-view", "docs-view", "doc-view", "job-view"]) $(id).hidden = id !== view;
+};
+
+// ---------- sign-in ----------
+const showLogin = () => {
+  stopWatching();
+  $("who").hidden = true;
+  $("logout").hidden = true;
+  show("login-view");
+};
+
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  try {
+    await api("/login", { method: "POST", body: JSON.stringify({ name: $("login-name").value, password: $("login-password").value }) });
+    $("login-password").value = "";
+    say("login-msg", "");
+    await start();
+  } catch (error) {
+    say("login-msg", error.message, "error");
+  }
+});
+
+$("logout").addEventListener("click", async () => {
+  await api("/logout", { method: "POST" }).catch(() => undefined);
+  showLogin();
+});
+
+const loadModels = async () => {
+  const { models, default: def } = await api("/providers");
+  $("model").replaceChildren(...models.map((m) => el("option", { value: m, textContent: m, selected: m === def })));
 };
 
 // ---------- documents ----------
@@ -159,7 +195,7 @@ const parseRange = (text) => {
 $("run").addEventListener("click", async () => {
   try {
     const unit = $("scope").value;
-    const body = { mode: $("mode").value, group: Number($("group").value) || 1, ...(unit ? { unit } : { pages: parseRange($("range").value) }) };
+    const body = { mode: $("mode").value, model: $("model").value, group: Number($("group").value) || 1, ...(unit ? { unit } : { pages: parseRange($("range").value) }) };
     const job = await api(`/documents/${state.doc.document_id}/jobs`, { method: "POST", body: JSON.stringify(body) });
     openJob(job);
   } catch (error) {
@@ -315,9 +351,21 @@ $("lesson-download").addEventListener("click", (event) => {
 });
 
 // ---------- start ----------
+const start = async () => {
+  const me = await api("/me");
+  $("conn").textContent = "đã kết nối";
+  if (me.mode === "server") {
+    $("who").textContent = `${me.name} (${me.role})`;
+    $("who").hidden = false;
+    $("logout").hidden = false;
+  }
+  $("save-structure").disabled = $("run").disabled = $("upload").disabled = me.role === "viewer";
+  show("docs-view");
+  await Promise.all([loadDocs(), loadModels()]);
+};
+
 api("/health")
-  .then(() => {
-    $("conn").textContent = "đã kết nối";
-    return loadDocs();
-  })
-  .catch(() => ($("conn").textContent = "không kết nối được máy chủ"));
+  .then(start)
+  .catch((error) => {
+    if (!(error instanceof LoginNeeded)) $("conn").textContent = "không kết nối được máy chủ";
+  });

@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { startServer } from "./server/main.js";
+import { ROLES, UserStore, type Role } from "./server/auth.js";
+import { startServer, usersFileOf } from "./server/main.js";
 import { assignUnits, detectUnits, newStructure, pagesOfUnit, validateStructure, type Structure } from "./structure/structure.js";
 import { estimateRun } from "./estimate.js";
 import { buildXlsx } from "./export/xlsx.js";
@@ -15,6 +16,7 @@ import { anthropicComplete, DEFAULT_MODEL, extractDataset, type PageInput } from
 import { inspectPages, pageCount, pageText, parsePageRange, renderPageJpeg } from "./pdf/pages.js";
 
 const USAGE = `Usage:
+  pdf-to-json add-user --name <name> --role viewer|editor|admin    password from PDF_TO_JSON_PASSWORD or the first line of stdin
   pdf-to-json serve                          local web server (env: PORT=3000, HOST=127.0.0.1, WORK_DIR=work/server, MAX_UPLOAD_MB=300)
   pdf-to-json inspect <pdf> [--pages 1-20]
   pdf-to-json detect-structure <pdf> --out <structure.json> [--doc-id ID]   guess units from headings; edit the file, then use it
@@ -170,14 +172,32 @@ const exportApp = (file: string, values: { id?: string; title?: string; level?: 
   for (const w of warnings) console.log(`  warning: ${w}`);
 };
 
+const addUser = async (values: { name?: string; role?: string }): Promise<void> => {
+  if (!values.name || !values.role) return fail(USAGE);
+  if (!ROLES.includes(values.role as Role)) return fail(`Role must be one of ${ROLES.join(", ")}`);
+  let password = process.env["PDF_TO_JSON_PASSWORD"];
+  if (password === undefined) {
+    const chunks: Buffer[] = [];
+    for await (const chunk of process.stdin as AsyncIterable<Buffer>) chunks.push(chunk);
+    password = Buffer.concat(chunks).toString("utf8").split("\n")[0] ?? "";
+  }
+  try {
+    await new UserStore(usersFileOf(process.env)).add(values.name, values.role as Role, password);
+    console.log(`Saved user ${values.name} (${values.role}).`);
+  } catch (error) {
+    fail(error instanceof Error ? error.message : "Could not save the user");
+  }
+};
+
 const main = async (): Promise<void> => {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" }, "price-in": { type: "string" }, structure: { type: "string" }, unit: { type: "string" }, "price-out": { type: "string" }, single: { type: "boolean" } },
+    options: { name: { type: "string" }, role: { type: "string" }, pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" }, "price-in": { type: "string" }, structure: { type: "string" }, unit: { type: "string" }, "price-out": { type: "string" }, single: { type: "boolean" } },
   });
   const [command, first, second] = positionals;
   if (command === "inspect" && first) return inspect(first, values.pages);
   if (command === "serve") return startServer();
+  if (command === "add-user") return addUser(values);
   if (command === "detect-structure" && first) return detectStructure(first, values);
   if (command === "estimate" && first) return estimate(first, values);
   if (command === "export-xlsx" && first) return exportXlsx(first, values);

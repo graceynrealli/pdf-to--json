@@ -138,3 +138,10 @@ If a decision requires unavailable external evidence or a product choice not saf
 - PD-11 resolved by a target change: the first target is the owner's own IELTS practice app (lesson JSON via its admin import). DC-12 stays blocked for third-party LMS targets.
 - PD-13 approach confirmed: per-page text layer, else vision model; numeric limits TBD.
 - Documentation only. No code, deployment, merge or release.
+
+
+## 2027-01-02 — Implementation started
+
+- The PO asked for the tool to be built and merged ("hoàn thành dev, test, push và merge main"), which is the separate authorization this worklog required.
+- Built as small stacked PRs: core engine and CLI, cost estimate and CSV, XLSX, structure detection, local server with jobs and progress events, web UI, sign-in and model list. Details are in the PR descriptions and the README.
+- Not implemented: distribution approval and rights evidence workflow (PD-04, PD-12), audit log, OCR-free structure detection for image scans, LMS/API delivery (PD-11 now targets the IELTS app import), measured cost and limits (PD-13/PD-15), any run against a real model (no key was available).

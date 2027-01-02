@@ -8,21 +8,24 @@ import { buildCsvPackage, buildSingleCsv } from "../export/csv.js";
 import { buildXlsx } from "../export/xlsx.js";
 import type { Complete } from "../llm/extract.js";
 import { detectUnits, newStructure, pagesOfUnit, reviseStructure, validateStructure, type Structure, type Unit } from "../structure/structure.js";
+import { canDo, LoginLimiter, parseCookie, SessionStore, UserStore } from "./auth.js";
 import { DocumentStore } from "./documents.js";
 import { datasetPath, isTerminal, JobStore, readDataset, runJob } from "./jobs.js";
 import type { PdfPort } from "./pdf-port.js";
+import type { ProviderConfig } from "./providers.js";
 import { writeFileSync } from "node:fs";
 
 export type AppDeps = {
   pdf: PdfPort;
   documents: DocumentStore;
   jobs: JobStore;
-  /** Returns the model call for the job, or undefined when no provider is configured. */
-  completeFor: () => Complete | undefined;
+  providers: ProviderConfig;
+  /** Returns the model call for the chosen model, or undefined when no provider key is configured. */
+  completeFor: (model: string) => Complete | undefined;
   maxUploadBytes: number;
   staticDir?: string;
-  /** Return a message to refuse the request with 401, or undefined to let it through. */
-  authorize?: (req: IncomingMessage) => string | undefined;
+  /** Server mode: sign-in, sessions and roles. Left out for local single-user mode, where the server must stay on a loopback address. */
+  auth?: { users: UserStore; sessions: SessionStore; limiter: LoginLimiter; secureCookie: boolean };
   /** Jobs are awaited in tests; in production they run in the background. */
   background?: (work: Promise<void>) => void;
 };
@@ -106,8 +109,45 @@ export const createApp = (deps: AppDeps): Server => {
       throw new HttpError(404, "Not found");
     }
     if (path === "/api/health") return send(res, 200, { ok: true });
-    const refused = deps.authorize?.(req);
-    if (refused) throw new HttpError(401, refused);
+    if (deps.auth) {
+      const { users, sessions, limiter, secureCookie } = deps.auth;
+      const cookieFlags = `HttpOnly; SameSite=Strict; Path=/${secureCookie ? "; Secure" : ""}`;
+      if (path === "/api/login" && method === "POST") {
+        const body = (await readJsonBody(req)) as { name?: unknown; password?: unknown };
+        const name = typeof body.name === "string" ? body.name : "";
+        const key = `${name}|${req.socket.remoteAddress ?? ""}`;
+        if (limiter.blocked(key)) throw new HttpError(429, "Quá nhiều lần đăng nhập sai. Thử lại sau 15 phút.");
+        const user = typeof body.password === "string" ? await users.verify(name, body.password) : undefined;
+        if (!user) {
+          limiter.fail(key);
+          throw new HttpError(401, "Sai tên hoặc mật khẩu");
+        }
+        limiter.clear(key);
+        const session = sessions.create(user.name, user.role);
+        return send(res, 200, user, { "set-cookie": `sid=${session.id}; ${cookieFlags}; Max-Age=${12 * 3600}` });
+      }
+      const session = sessions.get(parseCookie(req.headers.cookie, "sid"));
+      if (path === "/api/me") return session ? send(res, 200, { name: session.name, role: session.role, mode: "server" }) : send(res, 401, { error: "Chưa đăng nhập" });
+      if (!session) throw new HttpError(401, "Chưa đăng nhập");
+      if (path === "/api/logout" && method === "POST") {
+        sessions.destroy(session.id);
+        return send(res, 200, { ok: true }, { "set-cookie": `sid=; ${cookieFlags}; Max-Age=0` });
+      }
+      if (!canDo(session.role, method, path)) throw new HttpError(403, "Tài khoản này không có quyền làm việc này");
+      // A cross-site form cannot set this header, which backs up SameSite=Strict.
+      if (method !== "GET" && method !== "HEAD" && req.headers["x-requested-with"] !== "pdf-to-json") throw new HttpError(403, "Thiếu tiêu đề X-Requested-With");
+    } else if (path === "/api/me") return send(res, 200, { name: "local", role: "admin", mode: "local" });
+
+    if (path === "/api/providers" && method === "GET") return send(res, 200, { models: deps.providers.models(), default: deps.providers.default() });
+    if (path === "/api/providers" && method === "PUT") {
+      const body = (await readJsonBody(req)) as { models?: unknown };
+      if (!Array.isArray(body.models)) throw new HttpError(400, "models must be a list");
+      try {
+        return send(res, 200, { models: deps.providers.setModels(body.models.map(String)) });
+      } catch (error) {
+        throw new HttpError(400, error instanceof Error ? error.message : "bad models");
+      }
+    }
 
     if (path === "/api/documents" && method === "GET") return send(res, 200, documents.list());
     if (path === "/api/documents" && method === "POST") {
@@ -166,9 +206,11 @@ export const createApp = (deps: AppDeps): Server => {
         }
       } else pages = parsePages(body.pages, meta.pages);
       const group = body.group === undefined ? 1 : asPositiveInt(body.group, "group");
-      const complete = deps.completeFor();
+      const model = (body as { model?: unknown }).model ?? deps.providers.default();
+      if (typeof model !== "string" || !deps.providers.isEnabled(model)) throw new HttpError(400, "Mô hình này chưa được bật trên máy chủ");
+      const complete = deps.completeFor(model);
       if (!complete) throw new HttpError(503, "No model provider is configured on this server (set ANTHROPIC_API_KEY)");
-      const job = jobs.create({ document_id: meta.document_id, mode, pages, group, ...(structure ? { structure_revision_id: structure.structure_revision_id } : {}) });
+      const job = jobs.create({ document_id: meta.document_id, mode, pages, group, model, ...(structure ? { structure_revision_id: structure.structure_revision_id } : {}) });
       background(runJob(jobs, job, { pdf: deps.pdf, file: documents.file(meta.document_id), complete, sourceDocumentId: meta.document_id, ...(structure ? { structure } : {}) }));
       return send(res, 202, job);
     }

@@ -17,6 +17,7 @@ export type Job = {
   mode: ProcessingMode;
   pages: number[];
   group: number;
+  model: string;
   status: JobStatus;
   done: number;
   total: number;
@@ -56,7 +57,7 @@ export class JobStore {
     return join(this.dir, id);
   }
 
-  create(input: { document_id: string; mode: ProcessingMode; pages: number[]; group: number; structure_revision_id?: string }): Job {
+  create(input: { document_id: string; mode: ProcessingMode; pages: number[]; group: number; model: string; structure_revision_id?: string }): Job {
     const stamp = this.now().toISOString();
     const job: Job = { job_id: randomUUID(), ...input, status: "queued", done: 0, total: Math.ceil(input.pages.length / input.group), created_at: stamp, updated_at: stamp, failed_groups: [], dataset_issues: [] };
     this.jobs.set(job.job_id, job);
