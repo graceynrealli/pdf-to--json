@@ -19,7 +19,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.4 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-016 partially remediated | `a3f7c52201dc75440abe8c0ea6274ecccf4e94b5` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
-| `docs/DATA-CONTRACT.md` | v0.1 | PROPOSED; pending PO/Tech Lead review | `f83231d90c3dba7e62b15c2d2f38e714eda92b76` |
+| `docs/DATA-CONTRACT.md` | v0.1 | PROPOSED; pending PO/Tech Lead review | `74638a4268c88aff21d64f28d00842494042b606` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
 | `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
 
