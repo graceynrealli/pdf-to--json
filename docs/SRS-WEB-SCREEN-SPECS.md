@@ -202,7 +202,7 @@
 - **Primary Action:** Start processing. **Above the fold:** document/scope; exercise config; provider/model.
 
 ### B. Layout & Regions
-- Header with document readiness; scope selector; language/type/count/difficulty; provider/model; configuration summary; footer Save/Start.
+- Header with document readiness; scope selector; language/type/count/difficulty; explicit processing mode (generate new / extract and restructure); provider/model; configuration summary; footer Save/Start.
 
 ### C. UI Components & UI-Facing Rules
 
@@ -212,7 +212,8 @@
 | CMP-SCR30-02 | Language selector | Main | Output language | Input | Supported values TBD | MSG-09 |
 | CMP-SCR30-03 | Exercise type selector | Main | Exercise types | Input | MVP enum TBD | Unsupported type |
 | CMP-SCR30-04 | Count/difficulty | Main | Count / Difficulty | Input | Range and scale TBD | Inline validation |
-| CMP-SCR30-05 | Provider/model | Main | AI provider / model | Input | Active provider only | Provider unavailable |
+| CMP-SCR30-05 | Provider/model | Main | AI provider / model | Input | Only centrally enabled provider/model configs are selectable | Provider unavailable |
+| CMP-SCR30-07 | Processing mode | Main | Generate new / Extract and restructure | Input | Exactly one mode per processing job; provenance recorded by job/output (field contract TBD) | Mode required |
 | CMP-SCR30-06 | Start processing | Footer | Start | Input | Disabled when invalid | MSG-09/10 |
 
 ### D. Realistic Sample Data
@@ -226,6 +227,7 @@
 | Count | 20 | Range TBD |
 | Difficulty | Intermediate | Scale TBD |
 | Provider/model | Provider A / Model X | Placeholder |
+| Processing mode | generate_new | CONFIRMED mode; sample selection |
 
 ### E. UI States
 - Default: document context prefilled. Loading: providers/config validation. Empty: no eligible document/scope.
@@ -367,7 +369,7 @@
 | CMP-SCR50-01 | Dataset selector | Main | Select dataset | Input | Required | MSG-19 |
 | CMP-SCR50-02 | Scope selector | Main | All / Unit / selected exercises | Input | Scope belongs to dataset | MSG-19 |
 | CMP-SCR50-03 | Format selector | Main | JSON / CSV / Excel (.xlsx) | Input | One format per request (confirmed interpretation) | MSG-20 |
-| CMP-SCR50-04 | Eligibility panel | Main | Validation/approval/rights | Display | Do not infer policy outcome | MSG-30 |
+| CMP-SCR50-04 | Eligibility panel | Main | Validation/approval/rights | Display | Draft export: internal-only label; API/public distribution blocked until approval and rights policy pass | MSG-30 |
 | CMP-SCR50-05 | Create export | Footer | Create file | Input | Disabled if request invalid | Export error |
 
 ### D. Realistic Sample Data
@@ -383,7 +385,8 @@
 - Error: unsupported mapping/request failure. Success: export created and SCR-51 opened. Read-only: no create action.
 
 ### F. Interaction & Responsive Behavior
-- Format selector is single-select. Multi-format-in-one-request remains TBD.
+- Format selector is single-select: one format per export request in initial scope [CONFIRMED — PD-10].
+- Draft exports are for internal review only and must be clearly labeled. API/public distribution requires approval and rights eligibility [CONFIRMED — PD-04/PD-12].
 - Eligibility details link to validation/rights records. Desktop two columns; tablet stacked; mobile [TBD].
 
 ## SCR-51 — Export Detail
@@ -425,13 +428,13 @@
 ## SCR-60 — AI Provider Settings
 
 ### A. Screen Info, Design Mode & Visual Hierarchy
-- **Type:** Full Page. **Access:** proposed OWNER/INTEGRATION_ADMIN. **Related FR:** FR-15, FR-16, FR-18.
+- **Type:** Full Page. **Access:** provider configuration is centrally administered by authorized admin roles [CONFIRMED — PD-06]; exact role mapping TBD. **Related FR:** FR-15, FR-16, FR-18.
 - **Navigation:** Settings → AI Providers → provider detail.
 - **Primary Action:** Save/validate provider configuration.
 - **Above the fold:** configured providers; status; safe credential controls.
 
 ### B. Layout & Regions
-- Header/Add Provider; provider list; selected provider config; model availability/health result; Save/Validate/Enable actions.
+- Header/Add Provider; centrally managed provider list; selected provider config; model availability/health result; Save/Validate/Enable actions. Processing users can select only enabled configurations.
 
 ### C. UI Components & UI-Facing Rules
 
@@ -500,7 +503,7 @@
 ## SCR-72 — Rights & Usage Records
 
 ### A. Screen Info, Design Mode & Visual Hierarchy
-- **Type:** Full Page. **Access:** proposed OWNER/EDITOR/REVIEWER; final authority TBD.
+- **Type:** Full Page. **Access:** uploader/editor records source, permission basis and evidence; designated owner/reviewer approves distribution [CONFIRMED — PD-12]. Exact role assignment TBD.
 - **Related FR:** FR-35, FR-36. **Navigation:** Document Detail → Rights → export eligibility.
 - **Primary Action:** Record/update rights metadata.
 - **Above the fold:** source document; rights state; permitted use/scope and missing evidence.
@@ -531,15 +534,15 @@
 - Error: evidence/save failure. Success: revision and audit event recorded. Read-only: no edit/decision actions.
 
 ### F. Interaction & Responsive Behavior
-- Rights record is document-scoped; distribution gate applies only after policy approval.
-- Do not infer distribution rights from ownership/purchase alone.
-- Evidence storage/retention and approval authority [TBD]. Responsive single-column form.
+- Rights record is document-scoped. Uploader records source, permission basis and evidence; designated owner/reviewer approves distribution [CONFIRMED — PD-12].
+- Draft exports are internal-only; API/public distribution requires approval and rights eligibility [CONFIRMED — PD-04].
+- Do not infer distribution rights from ownership/purchase alone. Evidence standard, storage/retention and exact approver assignment [TBD]. Responsive single-column form.
 
-## SCR-01 — Login [TBD pending authentication decision]
+## SCR-01 — Login [Server deployment only; conditional]
 
 ### A. Screen Info, Design Mode & Visual Hierarchy
 - **Type:** Full Page/Auth frame. **Design Mode:** EXPLORE [PROPOSED].
-- **Access:** Public route if authentication is selected. **Related:** Authentication decision Q-19.
+- **Access:** Server deployment sign-in route. Local single-user deployment does not require this screen [CONFIRMED — PD-05]. SSO/password method remains TBD.
 - **Navigation:** /login → workspace landing route [TBD]. **Primary Action:** Sign in.
 - **Above the fold:** sign-in method; credential/identity fields; authentication error.
 
@@ -565,7 +568,7 @@
 | — | — | Required-field validation |
 
 ### E. UI States
-- Default: sign-in form if auth enabled. Loading: submitting state. Empty: no identity entered.
+- Default: sign-in form in server deployment; not used in local single-user mode. Loading: submitting state. Empty: no identity entered.
 - Error: generic authentication failure without account enumeration. Success: redirect to allowed landing route.
 - Read-only/no permission: N/A for public sign-in; account lock state [TBD].
 
