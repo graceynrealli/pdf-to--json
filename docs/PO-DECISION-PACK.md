@@ -73,7 +73,9 @@
 
 **Recommendation:** B as a proposed operating model: allow clearly marked draft artifacts for internal review, block external API/public distribution until approval and rights policy are satisfied. The exact rights gate must be decided separately.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B**, authorized by the PO on 02/01/2027. Draft exports are permitted for internal review with clear draft labeling; external API delivery/public distribution requires approval and satisfaction of the applicable rights policy.
+
+**Status:** CONFIRMED (Option B); approval roles and detailed rights policy remain governed by PD-12 and detailed requirements.
 
 ## 2. Users, access and AI configuration
 
@@ -89,7 +91,9 @@
 
 **Recommendation:** C, subject to deployment/security requirements. Keep roles proposed until user model is approved.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option C**, authorized by the PO on 02/01/2027. Local deployment is single-user without mandatory login; server deployment requires authentication and role-based access control.
+
+**Status:** CONFIRMED (Option C); detailed RBAC and local security controls TBD.
 
 ### PD-06 — Provider/model administration (BRD Q-07/Q-08)
 
@@ -103,7 +107,9 @@
 
 **Recommendation:** A. Keep secrets server-side and write-only; expose only enabled provider/model choices to processing users. Start with a provider adapter contract and add providers after model/API review.
 
-**Status:** RECOMMENDED, not confirmed. Provider names remain TBD.
+**PO decision:** **CONFIRMED — Option A**, authorized by the PO on 02/01/2027. Provider/model configuration is centrally administered; processing users can select only enabled provider/model configurations. Initial provider list and model allowlist remain TBD.
+
+**Status:** CONFIRMED (Option A); provider/model catalogue TBD.
 
 ## 3. Data and delivery contracts
 
@@ -119,7 +125,9 @@
 
 **Recommendation:** B for the first baseline, with explicit schema version and extensible type-specific payloads. Add target adapters only when an LMS contract is provided.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B**, authorized by the PO on 02/01/2027. The tool owns a versioned canonical exercise schema independent of export targets; target-specific adapters/extensions may be added when required.
+
+**Status:** CONFIRMED (Option B); schema fields, versioning policy and extension contract TBD.
 
 ### PD-08 — CSV representation (BRD Q-14)
 
@@ -133,7 +141,9 @@
 
 **Recommendation:** B if the receiving workflow can accept a ZIP/package of CSV files; otherwise A with a documented, versioned column contract. Do not choose C as a universal format.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B with Option A compatibility fallback**, authorized by the PO on 02/01/2027. Prefer normalized related CSV files in a package; if the receiving workflow cannot consume a package, export one CSV with complex fields serialized as JSON strings. Do not use flattened repeated columns as a universal representation.
+
+**Status:** CONFIRMED (B with A fallback); exact package and column contract TBD.
 
 ### PD-09 — XLSX workbook layout (BRD Q-15)
 
@@ -147,7 +157,9 @@
 
 **Recommendation:** B as the canonical review workbook candidate. Keep the sheet/column contract TBD until a representative output is reviewed.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B**, authorized by the PO on 02/01/2027. The candidate workbook contains Exercises, Options, MatchingPairs and Metadata sheets linked by exercise_id.
+
+**Status:** CONFIRMED (Option B); final columns, formatting and large-file behavior TBD.
 
 ### PD-10 — Multi-format export request (SRS Q-23)
 
@@ -159,7 +171,9 @@
 
 **Recommendation:** A for initial scope. Option B can be added later without changing the canonical dataset model.
 
-**Status:** A is the current working interpretation; simultaneous multi-format export remains TBD and is not confirmed.
+**PO decision:** **CONFIRMED — Option A**, authorized by the PO on 02/01/2027. One export request produces exactly one selected output format in the initial scope; multi-format generation can be considered later.
+
+**Status:** CONFIRMED (Option A).
 
 ### PD-11 — LMS/API target (BRD Q-12; SRS Q-12)
 
@@ -185,7 +199,9 @@ Required inputs: platform name, API docs, sandbox, auth method, payload/schema, 
 
 **Recommendation:** B as a proposed workflow. The system should record evidence and scope, not make legal conclusions automatically. The responsible approver and evidence standard require PO/content-owner/legal input.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B**, authorized by the PO on 02/01/2027. The uploader records source, permission basis and evidence; a designated owner/reviewer approves distribution. The system records evidence and workflow state but does not make legal conclusions automatically.
+
+**Status:** CONFIRMED (Option B); responsible approver and acceptable evidence standard TBD.
 
 ### PD-13 — PDF limits and OCR (BRD Q-02/Q-03; SRS Q-02/Q-03)
 
@@ -196,7 +212,7 @@ Required decisions:
 
 **Recommendation:** Support text extraction first and design an OCR extension point; decide scan/OCR scope after testing representative source PDFs. Do not set numeric limits without deployment capacity and sample-document evidence.
 
-**Status:** TBD.
+**Status:** Direction confirmed by PO delegation: support text extraction first and maintain an OCR extension point. Whether scanned PDFs/OCR languages are in MVP, numeric limits and engine choice remain TBD pending representative-PDF evaluation.
 
 ### PD-14 — Deployment topology and retention (BRD Q-11/Q-17)
 
@@ -208,7 +224,7 @@ Required decisions:
 
 **Recommendation:** Define local/server topology and retention by data class before architecture freeze. Avoid assuming a database, cloud vendor or container runtime.
 
-**Status:** TBD.
+**Status:** Direction confirmed by PO delegation: define topology and retention by data class before architecture freeze. OS, container, database/storage and retention values remain TBD.
 
 ### PD-15 — Scale, SLA and browser support (BRD Q-18; SRS Q-18/Q-21)
 
@@ -216,7 +232,7 @@ Required decisions: concurrent users, PDFs/day, max pages, processing time targe
 
 **Recommendation:** Collect a small workload profile (normal day, peak day, largest expected PDF) and derive measurable NFR targets from it. Do not publish invented SLA values.
 
-**Status:** TBD.
+**Status:** Direction confirmed by PO delegation: derive measurable NFR/browser support from workload and support needs; actual targets remain TBD pending evidence.
 
 ### PD-16 — Job updates (SRS Q-22)
 
@@ -228,7 +244,9 @@ Required decisions: concurrent users, PDFs/day, max pages, processing time targe
 
 **Recommendation:** B with polling fallback if deployment/proxy constraints permit. Confirm after local/server topology is known.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option B**, authorized by the PO on 02/01/2027, subject to deployment/proxy feasibility. Use Server-Sent Events for one-way job progress updates with polling fallback.
+
+**Status:** CONFIRMED (SSE with polling fallback); operational details TBD.
 
 ## 5. UX foundation
 
@@ -238,7 +256,7 @@ Options: Vietnamese only; English only; bilingual Vietnamese/English.
 
 **Recommendation:** Keep UI localization-ready; select the initial language based on the actual operator group. Do not infer UI language from the language of PDF content.
 
-**Status:** TBD.
+**Status:** Direction confirmed by PO delegation: keep localization-ready; select initial UI language based on operator group. Initial language remains TBD.
 
 ### PD-18 — Design System (SRS Q-24)
 
@@ -246,7 +264,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 
 **Recommendation:** Reuse an existing company/product Design System if one exists. Otherwise propose a small admin-tool UI kit for PO/design review before visual implementation.
 
-**Status:** TBD.
+**Status:** Direction confirmed by PO delegation: reuse an existing company/product Design System if available; otherwise prepare a small admin-tool UI kit for PO/design review. No visual system is approved yet.
 
 ## 6. PO decision register
 
@@ -255,21 +273,21 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 | PD-01 | Q-04 | Auto-detect + manual correction (Option C) | CONFIRMED | PO |
 | PD-02 | Q-05 | Four core MVP types + extensibility for other types found in source PDFs | CONFIRMED | PO |
 | PD-03 | Q-06 | Both generation and extraction/restructuring modes, selected per processing job | CONFIRMED | PO |
-| PD-04 | Q-09 | Draft internal export; approval for distribution | RECOMMENDED | PO |
-| PD-05 | Q-10/Q-19 | Local single-user; server authenticated/RBAC | RECOMMENDED | PO/Tech Lead |
-| PD-06 | Q-07/Q-08 | Admin manages providers; editor selects enabled provider | RECOMMENDED | PO/Tech Lead |
-| PD-07 | Q-13 | Versioned canonical schema | RECOMMENDED | PO/Tech Lead |
-| PD-08 | Q-14 | Normalized CSV package or JSON-in-cell fallback | RECOMMENDED | PO/BA |
-| PD-09 | Q-15 | Multi-sheet XLSX | RECOMMENDED | PO/BA |
-| PD-10 | Q-23 | One format per request initially | WORKING INTERPRETATION | PO |
+| PD-04 | Q-09 | Draft internal export; approval for distribution | CONFIRMED | PO |
+| PD-05 | Q-10/Q-19 | Local single-user; server authenticated/RBAC | CONFIRMED | PO |
+| PD-06 | Q-07/Q-08 | Centrally administered providers; editor selects enabled config | CONFIRMED | PO |
+| PD-07 | Q-13 | Versioned canonical schema owned by this tool | CONFIRMED | PO |
+| PD-08 | Q-14 | Normalized CSV package; JSON-in-cell fallback | CONFIRMED | PO |
+| PD-09 | Q-15 | Multi-sheet XLSX linked by exercise_id | CONFIRMED | PO |
+| PD-10 | Q-23 | One format per export request initially | CONFIRMED | PO |
 | PD-11 | Q-12 | Defer contract until target API supplied | BLOCKED_EXTERNAL_INPUT | PO/Integration |
-| PD-12 | Q-16 | Evidence capture + designated approval | RECOMMENDED | PO/Content Owner |
-| PD-13 | Q-02/Q-03 | Decide after sample PDF/OCR evaluation | TBD | PO/Tech Lead |
-| PD-14 | Q-11/Q-17 | Decide topology and retention before architecture | TBD | Tech Lead/PO |
-| PD-15 | Q-18/Q-21 | Derive NFR from workload profile | TBD | PO/Tech Lead |
-| PD-16 | Q-22 | SSE with polling fallback | RECOMMENDED | Tech Lead |
-| PD-17 | Q-20 | Localization-ready; initial language TBD | TBD | PO |
-| PD-18 | Q-24 | Reuse existing Design System if available | TBD | PO/Designer |
+| PD-12 | Q-16 | Evidence capture + designated distribution approval | CONFIRMED | PO |
+| PD-13 | Q-02/Q-03 | Text extraction first; OCR extension point; evaluate samples before limits/scope | TBD_EVIDENCE | PO/Tech Lead |
+| PD-14 | Q-11/Q-17 | Decide topology and retention by data class before architecture freeze | TBD | Tech Lead/PO |
+| PD-15 | Q-18/Q-21 | Derive NFR/browser matrix from workload and support needs | TBD_EVIDENCE | PO/Tech Lead |
+| PD-16 | Q-22 | SSE with polling fallback | CONFIRMED | PO/Tech Lead |
+| PD-17 | Q-20 | Localization-ready; initial UI language based on operator group | TBD | PO |
+| PD-18 | Q-24 | Reuse existing Design System or propose small admin UI kit for review | TBD | PO/Designer |
 
 ## 7. Governance note
 
