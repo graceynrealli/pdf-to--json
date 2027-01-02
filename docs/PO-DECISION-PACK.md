@@ -41,7 +41,9 @@
 
 **Recommendation:** C as the candidate MVP list, but validate each type against representative PDFs before freezing schema. If schedule/capacity is tight, phase word formation separately rather than silently omitting it.
 
-**Status:** RECOMMENDED, not confirmed. All four types remain PROPOSED in BRD.
+**PO decision:** **CONFIRMED — Option C**, explicitly selected by the PO on 02/01/2027. MVP includes `multiple_choice`, `fill_in_the_blank`, `matching`, and `word_formation`. The supported exercise-type set must be extensible: when a PDF contains another exercise type, the product should be able to represent/support it rather than forcing it into one of the four predefined types. The exact extension mechanism, schema, validation and export mapping for additional types remain TBD.
+
+**Status:** CONFIRMED (core four types + extensibility requirement); implementation details for additional types TBD.
 
 ### PD-03 — Generation mode (BRD Q-06)
 
@@ -249,7 +251,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 | Decision ID | Related question | Recommendation | Current status | Owner |
 |---|---|---|---|---|
 | PD-01 | Q-04 | Auto-detect + manual correction (Option C) | CONFIRMED | PO |
-| PD-02 | Q-05 | Four candidate MVP exercise types | RECOMMENDED | PO |
+| PD-02 | Q-05 | Four core MVP types + extensibility for other types found in source PDFs | CONFIRMED | PO |
 | PD-03 | Q-06 | Both generation and extraction modes | RECOMMENDED | PO |
 | PD-04 | Q-09 | Draft internal export; approval for distribution | RECOMMENDED | PO |
 | PD-05 | Q-10/Q-19 | Local single-user; server authenticated/RBAC | RECOMMENDED | PO/Tech Lead |
