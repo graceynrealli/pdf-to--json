@@ -1,8 +1,8 @@
 # PDF-to-Learning Tool — Data Contract Review
 
-> **Version:** 0.1 · **Date:** 02/01/2027  
+> **Version:** 0.2 · **Date:** 02/01/2027  
 > **Review scope:** Data Contract v0.1, candidate JSON Schema v1.0.0, synthetic example v1.0.0, SRS Web v0.11 and PD-07..PD-10.  
-> **Status:** DOCUMENTATION REVIEW — FINDINGS RECORDED; CONTRACT REMAINS PROPOSED.
+> **Status:** DOCUMENTATION REVIEW — PARTIAL VALIDATION EXECUTED; CONTRACT REMAINS PROPOSED.
 
 ## 1. Executive result
 
@@ -69,3 +69,13 @@ The synthetic example parses as JSON and contains five exercises with five uniqu
 ## 7. Governance
 
 This review is documentation-only. It does not approve BRD/SRS/Data Contract, authorize implementation, or claim runtime test coverage. The next technical validation step is to select/use a Draft 2020-12 validator and execute positive and negative test vectors against the schema, then add actual CSV/XLSX round-trip tests only after exporter implementation is separately authorized.
+
+## 8. Formal schema and targeted semantic validation — 2027-01-02
+
+- Validator: Python `jsonschema` 4.26.0, Draft 2020-12. `Draft202012Validator.check_schema` passed.
+- The committed synthetic example passed Draft 2020-12 validation with `FormatChecker` enabled.
+- DV-P01..P04 and DV-N01..N11 were executed as recorded in `docs/DATA-CONTRACT-TEST-VECTORS.md` v0.2. Schema-level and targeted semantic results are distinguished.
+- The semantic harness was a one-off targeted check, not a committed product validator and not complete semantic coverage. Unit/structure references, all child-ID uniqueness rules, matching cardinality, extension registry behavior and academic correctness remain unverified.
+- DV-X01..X05 remain NOT RUN because no exporter exists.
+- A mismatch in the original DV-N08 wording was corrected: the matching empty-pairs case is used to demonstrate a semantic-only failure; an empty multiple-choice correct-option list is already rejected by the current schema.
+- DC-01..DC-12 remain open. A consolidated recommendation pack is available at `docs/DATA-CONTRACT-DECISION-REVIEW.md`; no PO/Tech Lead approval is inferred.
