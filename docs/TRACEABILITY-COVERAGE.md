@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
 > **Version:** v0.1 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
-> **Source:** BRD v0.2, SRS Web v0.9.  
+> **Source:** BRD v0.2, SRS Web v0.10.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
 ## 1. Coverage summary
@@ -10,7 +10,7 @@
 |---|---:|---|
 | BRD business requirements | 17/17 | Each REQ has a row in the SRS traceability matrix |
 | SRS functional requirements | 36/36 | Every FR maps to at least one AC |
-| Acceptance criteria | 36/36 | AC-01..AC-36 are present |
+| Acceptance criteria | 70/70 | AC-01..AC-70 are present; 34 additional criteria added in coverage review |
 | Registered screens | 21/21 | A-F specifications are linked from SRS and detailed in screen annex |
 | PO approval | 0/1 | BRD/SRS remain DRAFT / IN REVIEW; no PO approval recorded |
 | Runtime verification | 0 | No code/runtime implementation was part of this documentation audit |
@@ -21,20 +21,20 @@
 
 | BRD REQ | SRS Web Module | SRS FR | SRS Rule | Screen | AC | Status |
 |---|---|---|---|---|---|---|
-| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04, AC-24..25 | [PROPOSED] |
-| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26 | [PROPOSED] |
-| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
-| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
-| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] multi-provider + centrally managed config; provider catalogue/details TBD |
-| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [CONFIRMED] both processing modes; detailed provenance/pipeline TBD |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
-| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] JSON format; versioned canonical schema approach confirmed, fields TBD |
+| REQ-01/02 | WEB-MOD-01 | FR-01..04 | SBR-01..04 | SCR-10..12 | AC-01..04, AC-24..25, AC-37..38 | [PROPOSED] |
+| REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26, AC-39..41 | [PROPOSED] |
+| REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08, AC-42..45 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
+| REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08, AC-46..47 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
+| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28, AC-51..54 | [CONFIRMED] multi-provider + centrally managed config; provider catalogue/details TBD |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53 | [CONFIRMED] both processing modes; detailed provenance/pipeline TBD |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
+| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18, AC-59..60 | [CONFIRMED] JSON format; versioned canonical schema approach confirmed, fields TBD |
 | REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] CSV format + normalized package/JSON-in-cell fallback; columns TBD |
-| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] XLSX format + multi-sheet linked layout; columns/formatting TBD |
+| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61 | [CONFIRMED] XLSX format + multi-sheet linked layout; columns/formatting TBD |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] one format per request in initial scope |
-| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; target contract blocked on external input |
-| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [CONFIRMED] evidence capture + designated distribution approval; details TBD |
-| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33, AC-64..66 | [CONFIRMED] direction; target contract blocked on external input |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36, AC-69..70 | [CONFIRMED] evidence capture + designated distribution approval; details TBD |
+| REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35, AC-68 | [PROPOSED] |
 
 ## 3. FR → SBR → Screen → AC coverage
 
@@ -89,6 +89,25 @@ The following are coverage categories to review, not proof of product defects:
 - FR-30/FR-31/FR-32 require target API contract before meaningful contract-level test cases can be finalized.
 - FR-33/FR-34 depend on the unresolved authentication and RBAC model.
 - FR-35/FR-36 depend on rights evidence and distribution policy decisions.
+
+## 4.1. FR × scenario coverage review (AC-01..AC-70)
+
+The review added AC-37..AC-70. These are draft acceptance criteria, not executed tests.
+
+| Scenario / FR group | Review result | Evidence / remaining constraint |
+|---|---|---|
+| Happy path | Expanded for document, structure revision, config, job, provider, exercise, export and history flows | Exact limits, schema fields and state policies remain TBD where noted in SRS |
+| Validation | Added for core exercise types, single-format export, rights metadata and integration config | LMS validation is blocked until target contract is supplied |
+| Permission | Added resource-scope checks for documents, exercises, exports, history, provider config and user administration | Exact RBAC matrix remains TBD; ACs are proposals pending role approval |
+| Edge / integrity | Added parser failure, empty preview, no structure candidates, job-to-structure revision integrity, missing provider metrics and accepted-vs-completed delivery distinction | Retryability, retention and recovery policies remain TBD |
+| Rights / distribution | Added explicit draft/internal export labeling and external distribution gate | Evidence standard, approver assignment and policy taxonomy remain TBD |
+| Retry / recovery | SSE reconnect/polling fallback and eligible retry/cancel behavior represented | Retry count/backoff, stage resumability, cancellation race and idempotency remain TBD |
+
+### Applicability and blocked coverage
+
+- Meaningful positive/negative ACs remain constrained for FR-04 (archive/delete policy), FR-06 (OCR activation/fallback), FR-14 (retry/cancel semantics), FR-22 (approval authority/separation of duties), FR-28 (artifact expiry/revocation), FR-30..32 (target API contract), FR-33..34 (server RBAC), and FR-35..36 (rights evidence/approval policy).
+- ACs marked [TBD] do not settle missing product behavior. Proposed guardrail ACs do not replace PO approval.
+- FR-01..36 each retain at least one AC reference. Coverage is traceability, not proof every scenario applies to every FR.
 
 ## 5. Orphan and ambiguity checks
 
