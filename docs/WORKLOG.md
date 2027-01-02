@@ -15,15 +15,16 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
 | `docs/SRS-WEB.md` | v0.14 | DRAFT / IN REVIEW; 77 AC; not PO-approved | `817bb78a714a9059cc6baf43b19b2389f2a6926e` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.6 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `79d77e322f2377dd0e36138d9238c97f20e872f5` |
-| `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.6 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017/AUD-020/AUD-021 fixed at documentation level, AUD-018 partially remediated | `940653486531226de3c5fc8a4c2f53d825e4712b` |
-| `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
-| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `0d36704ef311109d67a2fb095905b7cf8b993d90` |
-| `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
-| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
-| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `986beca305bab7f62f81f7c93cd662b79e918317` |
-| `docs/DATA-CONTRACT-TEST-VECTORS.md` | v0.1 | Positive/negative schema and semantic vectors plus future export round-trip plan; NOT RUN | `c652acace4f3b30621a853543c32c893871bb521` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.6 | DRAFT / IN REVIEW; 17/17 REQ, 36/36 FR and 77/77 AC mapped; 21/21 screens | `79d77e322f2377dd0e36138d9238c97f20e872f5` |
+| `docs/PO-DECISION-PACK.md` | v0.2 | DRAFT / IN REVIEW; PD decisions and blockers recorded; DC review linked | `cb2212e1ac2364929fe47301b440de932551fdc2` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.7 | DOCUMENTATION AUDIT — IN PROGRESS; Data Contract validation evidence added; approvals pending | `11b0402989c8f2e983f834c9f419167fbbcb47ac` |
+| `docs/WORKLOG.md` | v0.3 | ACTIVE | Updated in this checkpoint |
+| `docs/DATA-CONTRACT.md` | v0.3 | PROPOSED; schema and targeted semantic validation evidence linked; DC-01..12 remain open | `741e87a1b4d26f0640c4c64435197f8d6a43c893` |
+| `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; Draft 2020-12 schema check and example validation passed; not a product validator | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
+| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type; schema validation passed | `74d33589913a6a101a825143521fb3644b97dd9d` |
+| `docs/DATA-CONTRACT-REVIEW.md` | v0.2 | Review findings, formal schema validation and targeted semantic results recorded | `43c49c87839bc33a32371def310e8ed8e94cf06a` |
+| `docs/DATA-CONTRACT-TEST-VECTORS.md` | v0.2 | DV-P01..P04 and DV-N01..N11 partially executed; DV-X01..X05 NOT RUN | `e991a8881358a030193265266356804805bc9493` |
+| `docs/DATA-CONTRACT-DECISION-REVIEW.md` | v0.1 | Consolidated DC-01..DC-12 recommendations; not PO/Tech Lead approved | `6975425c83095be4a4b4cb6624671b65674be268` |
 
 ## Governance
 
@@ -61,29 +62,25 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 
 ## Latest audit findings
 
-- AUD-001..005, AUD-011..012: FIXED
-- AUD-008: PARTIALLY RESOLVED — Data Contract v0.1 and candidate schema drafted; approval pending.
-- AUD-010: PARTIALLY REMEDIATED — 75 AC; policy/evidence dependencies and execution remain open.
-- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending.
-- AUD-017: FIXED at documentation level — normalized CSV now carries lossless content and answer payload JSON; no exporter exists yet.
-- AUD-020: FIXED — SRS data dictionary exercise types now align with PD-02 and screen specs.
-- AUD-021: FIXED — SRS REQ→AC matrix now includes AC-76/AC-77 in the correct REQ rows.
-- AUD-018: PARTIALLY REMEDIATED — semantic rules and schema limitations documented; formal validator and PO/Tech Lead review pending.
-- AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
-- AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
-- AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
-- AUD-010: OPEN — AC-01..75 expanded; data contract draft added; unresolved retry/recovery, OCR, RBAC, rights and LMS-contract cases remain TBD; ACs not executed.
-- AUD-013: FIXED — BRD export rule and appendix now agree with PD-10.
-- AUD-014: FIXED — BRD and SCR-30 reflect all four confirmed core exercise types.
-- AUD-015: FIXED — checkpoint refreshed in this worklog update.
+- AUD-001..005, AUD-011..012: FIXED at documentation/ID-mapping level.
+- AUD-006..007: direction resolved by PD-04/05; detailed approval roles and server RBAC matrix remain TBD.
+- AUD-008: PARTIALLY RESOLVED — Data Contract v0.3 and candidate schema exist; canonical fields/export mappings await PO/Tech Lead approval; PD-11 API contract is blocked.
+- AUD-009: OPEN — evidence required for OCR, deployment/retention and measurable NFR targets.
+- AUD-010: PARTIALLY REMEDIATED — 77 AC mapped; policy/evidence dependencies remain and no product AC has been executed.
+- AUD-013..015: FIXED at documentation level.
+- AUD-016: PARTIALLY REMEDIATED — Draft 2020-12 schema self-check and example validation passed; approval pending.
+- AUD-017: FIXED at documentation level — normalized CSV includes lossless content and answer payload JSON; exporter is not implemented.
+- AUD-018: PARTIALLY REMEDIATED — targeted semantic vectors executed; full semantic validation and exporter round-trip remain unverified.
+- AUD-020..021: FIXED at documentation consistency level.
+- DC-01..DC-11: recommendations consolidated, still PROPOSED. DC-12: BLOCKED_EXTERNAL_INPUT.
 
 ## Next execution sequence
 
-1. Run formal Draft 2020-12 schema validation and positive/negative vectors when a validator is available; do not claim validation until executed.
-2. Review/approve the Data Contract v0.2 field and export mappings with PO/Tech Lead; keep DC-01..DC-12 open until decided.
-3. Continue the BRD ↔ SRS ↔ Screen Specs ↔ Traceability consistency audit.
-4. Collect representative PDF/workload/deployment evidence for OCR, retention, topology and measurable NFR decisions.
-5. Keep LMS/API mapping blocked until target docs, sandbox, auth and payload contract are supplied.
+1. PO/Tech Lead review of DC-01..DC-11, with DC-02/DC-11 handled together and DC-03..DC-05 reviewed with a Learning SME.
+2. Obtain the target LMS/API documentation, authentication details, sandbox and test contract before any DC-12/API mapping.
+3. Collect representative PDFs and workload/deployment evidence for OCR, topology, retention, NFR and browser decisions.
+4. After explicit implementation authorization, build a product semantic validator and exporters, then execute full semantic and CSV/XLSX round-trip vectors.
+5. Keep all unapproved contract decisions PROPOSED/TBD; do not promote the recommendation pack to baseline by implication.
 
 ## Stop conditions
 
@@ -121,3 +118,15 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
 - SRS Web v0.14 has 77 unique AC; Traceability v0.6 maps 77/77 AC; audit v0.6 records AUD-017, AUD-020 and AUD-021 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
 - All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.
+
+
+## 2027-01-02 — Data Contract validation and decision consolidation
+
+- Verified repository `main` baseline at `88301b2689847722bfccc9025e9a2168bd371492` before this pass.
+- Ran Python `jsonschema` 4.26.0 with Draft 2020-12. Schema self-check passed; the committed example passed with date-time format assertion enabled.
+- Executed DV-P01..P04 and DV-N01..N11. Schema results and targeted semantic checks are recorded in Test Vectors v0.2. The semantic harness was one-off and partial, not a product validator.
+- DV-X01..X05 remain NOT RUN because no exporter exists.
+- Added Data Contract Decision Review v0.1 with recommended directions for DC-01..DC-12. All recommendations remain PROPOSED; DC-12 is BLOCKED_EXTERNAL_INPUT.
+- Updated Data Contract v0.3, Review v0.2, Test Vectors v0.2, PO Decision Pack v0.2 and Requirements Baseline Audit v0.7.
+- Static cross-document inventory rechecked: 17/17 BRD REQ represented in traceability (including slash/range notation), 36/36 FR mapped, 77/77 AC mapped (including ranges), and 21/21 screen registry IDs have screen specs.
+- BRD/SRS and canonical contract remain DRAFT/PROPOSED. No source code, DB, API, exporter, deployment, merge or release was performed.
