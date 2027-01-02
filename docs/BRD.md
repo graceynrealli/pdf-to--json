@@ -95,7 +95,7 @@ Cung cấp một công cụ độc lập cho phép người dùng đưa PDF vào
 | SCOPE-02 | Hỗ trợ triển khai và vận hành ở môi trường local và server | [CONFIRMED] |
 | SCOPE-03 | Tiếp nhận PDF làm đầu vào | [PROPOSED] |
 | SCOPE-04 | Trích xuất văn bản từ PDF và hỗ trợ OCR cho tài liệu scan | [PROPOSED] |
-| SCOPE-05 | Nhận diện cấu trúc tài liệu, Unit/Section và phạm vi xử lý | [PROPOSED] |
+| SCOPE-05 | Tự động nhận diện cấu trúc tài liệu, Unit/Section; người dùng kiểm tra và chỉnh sửa tên, thứ tự, phạm vi trang trước khi lưu cấu trúc | [CONFIRMED] |
 | SCOPE-06 | Sử dụng AI để tạo hoặc cấu trúc hóa bài tập | [PROPOSED] |
 | SCOPE-07 | Kiểm tra dữ liệu, cho phép người dùng review/chỉnh sửa/phê duyệt | [PROPOSED] |
 | SCOPE-08 | Xuất dữ liệu JSON, CSV và Excel (.xlsx), cho phép chọn định dạng | [CONFIRMED] |
@@ -414,7 +414,7 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | Q-01 | Nền tảng | Giao diện sản phẩm là web application hay cần CLI/desktop client? | **Closed** — Web Application [CONFIRMED] ngày 02/01/2027 |
 | Q-02 | PDF | Kích thước tối đa, số trang tối đa và các loại PDF cần hỗ trợ? | Open |
 | Q-03 | OCR | Có bắt buộc hỗ trợ PDF scan, ngôn ngữ OCR nào? | Open |
-| Q-04 | Cấu trúc | Có quy tắc nhận diện Unit/Section cụ thể hay cần cho phép người dùng tự đánh dấu? | Open |
+| Q-04 | Cấu trúc | Tự động nhận diện Unit/Section và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang (PD-01, Option C) | Resolved — CONFIRMED |
 | Q-05 | Exercise types | Danh sách loại bài tập chính thức cho MVP? | Open |
 | Q-06 | Nội dung | Công cụ tạo câu hỏi mới dựa trên kiến thức hay trích xuất/tái cấu trúc câu hỏi sẵn có, hay hỗ trợ cả hai? | Open |
 | Q-07 | AI providers | Danh sách provider/model cần hỗ trợ đầu tiên? | Open |
