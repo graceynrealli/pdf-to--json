@@ -210,7 +210,7 @@
 |---|---|---|---|---|---|---|
 | CMP-SCR30-01 | Scope selector | Main | Whole document / Unit / Section | Input | Selected nodes belong to document | MSG-08 |
 | CMP-SCR30-02 | Language selector | Main | Output language | Input | Supported values TBD | MSG-09 |
-| CMP-SCR30-03 | Exercise type selector | Main | Exercise types | Input | MVP enum TBD | Unsupported type |
+| CMP-SCR30-03 | Exercise type selector | Main | Exercise types | Input | Core MVP: multiple_choice, fill_in_the_blank, matching, word_formation; allow future source-PDF types through an extensible mechanism (extension contract TBD) | Unsupported/unmapped type must be surfaced; never silently remap |
 | CMP-SCR30-04 | Count/difficulty | Main | Count / Difficulty | Input | Range and scale TBD | Inline validation |
 | CMP-SCR30-05 | Provider/model | Main | AI provider / model | Input | Only centrally enabled provider/model configs are selectable | Provider unavailable |
 | CMP-SCR30-07 | Processing mode | Main | Generate new / Extract and restructure | Input | Exactly one mode per processing job; provenance recorded by job/output (field contract TBD) | Mode required |
@@ -223,7 +223,7 @@
 | Document | English Grammar B1.pdf | Sample |
 | Scope | Unit 1 — Foundations | Sample |
 | Language | English | Supported list TBD |
-| Exercise types | multiple_choice, fill_in_the_blank | PROPOSED |
+| Exercise types | multiple_choice, fill_in_the_blank, matching, word_formation | CONFIRMED core MVP; additional source-PDF types supported through future extensibility (details TBD) |
 | Count | 20 | Range TBD |
 | Difficulty | Intermediate | Scale TBD |
 | Provider/model | Provider A / Model X | Placeholder |
