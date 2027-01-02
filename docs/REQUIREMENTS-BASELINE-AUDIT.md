@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.11, screen specs v0.2, traceability v0.3, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.12, screen specs v0.2, traceability v0.4, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -10,7 +10,7 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | BRD | v0.2, DRAFT / IN REVIEW | Đã đối chiếu PD-01..PD-18; sửa mâu thuẫn export và trạng thái exercise types |
-| SRS Web | v0.11, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
+| SRS Web | v0.12, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
 | Screen specs | v0.2, DRAFT / IN REVIEW | Đã sửa exercise selector để phản ánh đủ bốn core MVP types |
 | Traceability | v0.3, DRAFT / IN REVIEW | 17/17 REQ, 36/36 FR; 75 AC; contract-related coverage added |
 | PO decision pack | v0.1, DRAFT / IN REVIEW | PD-01..PD-10, PD-12, PD-16 đã được chốt/áp dụng; PD-11 bị block; PD-13..15, PD-17..18 mới chốt hướng xử lý |
@@ -28,13 +28,15 @@
 | AUD-007 | Medium | Local/server auth và RBAC chưa được quyết định | PD-05 chốt local single-user không bắt buộc login; server cần authentication/RBAC. Role matrix TBD | FIXED — deployment split; details TBD |
 | AUD-008 | Medium | Output contract chưa đủ chi tiết để nghiệm thu/implement | DATA-CONTRACT.md v0.1 and candidate JSON Schema v1.0.0 now define a proposed envelope, core payloads, provenance, CSV package/fallback and XLSX mapping; field/mapping details still require PO/Tech Lead review. PD-11 API contract remains blocked | PARTIALLY RESOLVED — draft contract produced; approval pending |
 | AUD-009 | Medium | NFR chưa có target đo lường | PD-13..15 chốt hướng thu thập evidence; file/page limits, OCR scope, topology, retention, workload/SLA/browser matrix chưa có dữ liệu | OPEN — evidence required |
-| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | AC-01..75; added schema, CSV package/fallback, XLSX and provenance cases. Policy/API/OCR dependencies remain; ACs not executed | PARTIALLY REMEDIATED — dependencies open |
+| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | AC-01..77; added schema, CSV package/fallback, XLSX, provenance and semantic-integrity cases. Policy/API/OCR dependencies remain; ACs not executed | PARTIALLY REMEDIATED — dependencies open |
 | AUD-011 | High | BRD BR-xx và SRS rule IDs từng trùng namespace | SRS detailed rules dùng SBR-xx; BR-xx dành cho BRD | FIXED |
 | AUD-012 | High | Sitemap, Screen Registry, module detail và crosswalk từng không đồng nhất | Chuẩn hóa 8 WEB-MOD và crosswalk với BRD | FIXED |
 | AUD-013 | High | BRD BR-08 và Appendix A mâu thuẫn PD-10 | BR-08/Appendix A được sửa: đúng một format mỗi export request trong initial scope | FIXED IN THIS PASS |
 | AUD-014 | Medium | BRD đánh dấu bốn exercise types là PROPOSED và screen selector ghi enum TBD dù PD-02 đã chốt | BRD 5.4 và SCR-30 selector/sample data được sửa đủ bốn core types; extension contract tiếp tục TBD | FIXED IN THIS PASS |
 | AUD-015 | Low | Worklog và audit checkpoint chứa baseline SHA/trạng thái/next steps cũ | Cập nhật checkpoint theo các file hiện tại và các finding mới | IN THIS PASS |
 | AUD-016 | Medium | Canonical schema và export mapping chưa có contract artifact để review | DATA-CONTRACT.md v0.1, candidate JSON Schema v1.0.0 and synthetic example created; schema syntax checked only, semantic validator and PO/Tech Lead approval pending | PARTIALLY REMEDIATED — documentation draft only |
+| AUD-017 | High | Normalized CSV package could silently omit fill-in-the-blank text templates and opaque extension payloads | Data Contract v0.2 adds lossless `exercise_content.csv.content_json` and `answer_key_status.csv.answer_data_json`; type-specific files are projections | FIXED — documentation mapping; exporter not implemented/tested |
+| AUD-018 | Medium | Semantic validation expectations were too broad to guide acceptance and schema limitations were not explicit | Data Contract Review v0.1 records exact proposed checks and schema limitations; SRS AC-77 added | PARTIALLY REMEDIATED — PO/Tech review and formal validator pending |
 
 ## 3. Decision baseline
 
@@ -67,7 +69,7 @@
 - Registered screens: 21/21 have A-F screen-spec coverage.
 - AC execution: 0; no implementation/runtime verification has been performed.
 - AC depth: incomplete. Permission-negative, validation, edge, retry/recovery and mode-specific coverage still need review.
-- Output approach is agreed, but canonical JSON fields, CSV columns/package manifest, XLSX column/formatting rules and compatibility behavior remain TBD.
+- Output approach is agreed, but canonical JSON fields, CSV package/container and projection details, XLSX formatting/safety rules and compatibility behavior remain proposed/TBD. Data Contract v0.2 closes the identified lossless CSV payload gap at documentation level.
 - API integration remains a direction only; no target contract is available.
 
 ## 5. Next documentation work
@@ -101,3 +103,12 @@
 - Candidate JSON Schema and synthetic example are committed. JSON syntax is valid; no formal JSON Schema validator or runtime round-trip test has been run.
 - SRS Web v0.11 contains 75 AC; traceability v0.3 links the added criteria to FR-17, FR-19, FR-26 and FR-27.
 - The contract remains PROPOSED. DC-01..DC-12 are open; no PO/Tech Lead sign-off is recorded.
+
+
+## 10. Data Contract Review — 2027-01-02
+
+- Reviewed Data Contract v0.1, candidate JSON Schema v1.0.0 and the five-record synthetic example against PD-07..PD-10.
+- Found a high-severity normalized CSV lossless-mapping gap: `fill_in_the_blank.text_template` and arbitrary extension payloads were not preserved. Data Contract v0.2 adds `exercise_content.csv.content_json`; `answer_key_status.csv` now includes `answer_data_json`.
+- Added proposed semantic validation rules for ID uniqueness, page ranges, source/Unit references, blank placeholders and answer references/completeness. These checks are not fully enforced by the current JSON Schema.
+- Example JSON parse and targeted semantic checks passed (5 exercises, 5 unique IDs, no checked reference/placeholder issues). Formal JSON Schema validation, negative vectors and exporter round-trip tests were not run.
+- SRS Web v0.12 adds AC-76..AC-77; Traceability v0.4 maps 77/77 AC. Contract remains PROPOSED; PO/Tech Lead approval is pending.
