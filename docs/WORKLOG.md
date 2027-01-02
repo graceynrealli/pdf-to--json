@@ -17,12 +17,13 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
 | `docs/TRACEABILITY-COVERAGE.md` | v0.4 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 77 AC | `7d794b5da9b2dc9f89f7cfc4f3a25a2d6272ba7c` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `a303edeb87eb53cb33b44b8c99d2b446b3184b9b` |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `5f75283f6f077230e43ddd88488ae9a3e085475d` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
 | `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `0d36704ef311109d67a2fb095905b7cf8b993d90` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
 | `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
-| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
+| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `986beca305bab7f62f81f7c93cd662b79e918317` |
+| `docs/DATA-CONTRACT-TEST-VECTORS.md` | v0.1 | Positive/negative schema and semantic vectors plus future export round-trip plan; NOT RUN | `c652acace4f3b30621a853543c32c893871bb521` |
 
 ## Governance
 
@@ -113,7 +114,7 @@ If a decision requires unavailable external evidence or a product choice not saf
 
 ## 2027-01-02 — Data Contract Review checkpoint
 
-- Added `docs/DATA-CONTRACT-REVIEW.md` and updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
+- Added `docs/DATA-CONTRACT-REVIEW.md` and `docs/DATA-CONTRACT-TEST-VECTORS.md`; updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
 - Added proposed semantic validation rules (including answer completeness by core type) and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
 - Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
 - SRS Web v0.12 has 77 AC; Traceability v0.4 maps 77/77 AC; audit v0.5 records AUD-017 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
