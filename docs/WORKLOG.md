@@ -65,3 +65,13 @@ See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit. See `docs/PO-D
 ## Stop conditions
 
 Stop and request a consolidated PO decision only where the next documentation step requires choosing product behavior that cannot be safely represented as PROPOSED/TBD. Do not block on questions that can be documented as options with impacts.
+
+
+## 2027-01-02 — PO recommendation delegation and baseline alignment
+
+- PO explicitly authorized applying the remaining recommendations in the PO Decision Pack without individual confirmation loops.
+- Recorded PD-03 Option C: support both `generate_new` and `extract_restructure` as separate per-job processing modes.
+- Applied and recorded recommended decisions: PD-04 Option B (internal draft export; approval + rights gate for external distribution), PD-05 Option C (local single-user; server authentication/RBAC), PD-06 Option A (centrally administered provider configurations), PD-07 Option B (tool-owned versioned canonical schema), PD-08 Option B with Option A fallback (CSV package / JSON-in-cell), PD-09 Option B (multi-sheet XLSX), PD-10 Option A (one format per request), PD-12 Option B (rights evidence + designated approval), and PD-16 Option B (SSE with polling fallback).
+- Applied planning directions while retaining evidence/design dependencies: PD-13 text extraction first with OCR extension point; PD-14 topology/retention by data class before architecture freeze; PD-15 derive measurable NFR/browser support from workload evidence; PD-17 localization-ready with initial language TBD; PD-18 reuse existing Design System or prepare a small admin UI kit for review.
+- PD-11 remains blocked until the target LMS/API documentation and integration inputs are supplied.
+- Updated PO Decision Pack, BRD, SRS Web, SRS screen specs and traceability coverage. All documents remain DRAFT / IN REVIEW; no implementation, DB/API coding or deployment was authorized.
