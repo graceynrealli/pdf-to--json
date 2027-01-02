@@ -164,7 +164,7 @@ If the consumer cannot handle a multi-file package, one CSV may be generated. Ca
 
 `dataset_id, revision, exercise_id, unit_id, type, question_text, instructions, explanation, language, difficulty, provenance_origin, content_json, answer_key_json, source_refs_json, metadata_json`.
 
-`content_json`, `answer_data_json` and `source_refs_json` must be valid JSON strings, not ad-hoc delimiter concatenations. `answer_status` is a scalar column. JSON strings must be UTF-8 and correctly escaped under the selected CSV dialect.
+In the single-file fallback, `content_json`, `answer_key_json`, `source_refs_json` and `metadata_json` must be valid JSON strings, not ad-hoc delimiter concatenations. In the normalized package, `content_json` and `answer_data_json` carry the lossless payloads. JSON strings must be UTF-8 and correctly escaped under the selected CSV dialect.
 
 ### 7.3. CSV serialization rules
 
@@ -220,9 +220,9 @@ The following semantic rules are proposed for review and are not all expressible
 
 - IDs must be unique within their declared scope: exercise IDs within a dataset revision; option IDs within an exercise; blank IDs within an exercise; matching item IDs within each side; word-formation item IDs within an exercise.
 - A source reference with both `page_start` and `page_end` must satisfy `page_end >= page_start`. A source reference must identify the dataset source document unless multi-source datasets are explicitly introduced.
-- For `fill_in_the_blank`, every declared blank must have its placeholder in `text_template`; every answer blank reference must resolve to a declared blank. Placeholder multiplicity and escaping rules remain to be finalized.
-- For `multiple_choice`, each `correct_option_id` must resolve to an option. If answer status is `provided`, the type-specific answer must be complete and non-empty. `not_provided` must not imply a correct answer; `needs_review` data is provisional.
-- For `matching`, every pair endpoint must resolve to an item on the corresponding side. Duplicate-pair and cardinality rules remain subject to DC-04.
+- For `fill_in_the_blank`, every declared blank must have its placeholder in `text_template`; every answer blank reference must resolve to a declared blank. When status is `provided`, every declared blank must have at least one accepted answer. Placeholder multiplicity and escaping rules remain to be finalized.
+- For `multiple_choice`, each `correct_option_ids[]` entry must resolve to an option. If answer status is `provided`, the list must be non-empty. `not_provided` must not imply a correct answer; `needs_review` data is provisional.
+- For `matching`, every pair endpoint must resolve to an item on the corresponding side. A `provided` answer must contain at least one valid pair; duplicate-pair, full-coverage and cardinality rules remain subject to DC-04.
 - For `word_formation`, every answer item must resolve to a content item; a `provided` answer must contain at least one accepted answer per required item.
 - `unit_id` references must resolve against the saved source-document structure revision used by the job; that structure is external to this dataset JSON and must be supplied to semantic validation.
 - Dataset `APPROVED` status must not imply rights clearance.
