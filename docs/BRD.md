@@ -272,10 +272,10 @@ Bốn dạng dưới đây là core exercise types đã được PO chốt cho M
 
 | Exercise type | Mô tả | Trạng thái |
 |---|---|---|
-| multiple_choice | Câu hỏi lựa chọn một hoặc nhiều đáp án | [PROPOSED] |
-| fill_in_the_blank | Điền từ/cụm từ còn thiếu | [PROPOSED] |
-| matching | Ghép cặp nội dung | [PROPOSED] |
-| word_formation | Biến đổi từ theo ngữ cảnh | [PROPOSED] |
+| multiple_choice | Câu hỏi lựa chọn một hoặc nhiều đáp án | [CONFIRMED — PD-02] |
+| fill_in_the_blank | Điền từ/cụm từ còn thiếu | [CONFIRMED — PD-02] |
+| matching | Ghép cặp nội dung | [CONFIRMED — PD-02] |
+| word_formation | Biến đổi từ theo ngữ cảnh | [CONFIRMED — PD-02] |
 
 ---
 
