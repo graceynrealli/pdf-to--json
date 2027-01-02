@@ -227,7 +227,7 @@ flowchart TD
 | REQ-01 | MOD-01 | Người dùng có thể tải lên PDF để bắt đầu quy trình xử lý | Must | [PROPOSED] |
 | REQ-02 | MOD-01 | Người dùng có thể xem thông tin và trạng thái xử lý của tài liệu | Must | [PROPOSED] |
 | REQ-03 | MOD-02 | Hệ thống trích xuất nội dung văn bản từ PDF và hỗ trợ OCR khi cần | Must | [PROPOSED] |
-| REQ-04 | MOD-03 | Hệ thống nhận diện hoặc cho phép người dùng xác định Unit/Section cần xử lý | Must | [PROPOSED] |
+| REQ-04 | MOD-03 | Hệ thống tự động nhận diện Unit/Section candidates và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang | Must | [CONFIRMED] workflow direction; detection details TBD |
 | REQ-05 | MOD-04 | Người dùng có thể chọn phạm vi xử lý toàn tài liệu hoặc phần/Unit được chọn | Must | [PROPOSED] |
 | REQ-06 | MOD-04 | Người dùng có thể cấu hình ngôn ngữ, loại bài tập, số lượng và độ khó | Must | [PROPOSED] |
 | REQ-07 | MOD-05 | Hệ thống hỗ trợ cấu hình và sử dụng nhiều AI provider thay vì phụ thuộc một nhà cung cấp | Must | [CONFIRMED] |
@@ -384,7 +384,7 @@ Các tiêu chí dưới đây là đề xuất cho baseline nghiệm thu, cần 
 |---|---|---|---|
 | BAC-01 | BO-03 / REQ-01 | Người dùng có thể cung cấp một PDF hợp lệ để bắt đầu xử lý | [PROPOSED] |
 | BAC-02 | REQ-03 | Hệ thống trích xuất được nội dung từ PDF có text layer và báo lỗi rõ ràng khi không xử lý được | [PROPOSED] |
-| BAC-03 | REQ-04/05 | Người dùng có thể xác định phạm vi nội dung cần xử lý | [PROPOSED] |
+| BAC-03 | REQ-04/05 | Người dùng có thể xác định phạm vi nội dung cần xử lý sau khi hệ thống nhận diện cấu trúc và người dùng kiểm tra/chỉnh sửa Unit/Section | [CONFIRMED] workflow direction; detailed scope rules TBD |
 | BAC-04 | REQ-07 | Có thể cấu hình và chọn giữa nhiều AI provider | [PROPOSED] |
 | BAC-05 | REQ-09/10 | Kết quả được kiểm tra và có thể review trước khi phê duyệt | [PROPOSED] |
 | BAC-06 | REQ-11 | Có thể xuất dataset đã chọn thành JSON | [PROPOSED] |
