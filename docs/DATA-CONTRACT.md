@@ -122,6 +122,8 @@ Candidate `answer_key.status` values:
 
 An empty answer object must not be interpreted as a correct/complete answer. A schema-valid answer is not necessarily academically correct. Review approval and rights approval are separate workflows.
 
+A complete example containing all four core types plus an extensible example type is available at [examples/canonical-dataset.example.json](../examples/canonical-dataset.example.json). The example is illustrative and uses synthetic identifiers/content.
+
 ## 6. JSON contract
 
 - One JSON document represents one canonical dataset revision.
