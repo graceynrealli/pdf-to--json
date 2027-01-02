@@ -1,5 +1,6 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
+> **Version:** v0.5  
 > **Ngày kiểm tra:** 02/01/2027  
 > **Phạm vi:** BRD v0.2, SRS Web v0.12, screen specs v0.2, traceability v0.4, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
