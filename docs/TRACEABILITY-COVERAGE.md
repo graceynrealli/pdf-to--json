@@ -25,13 +25,13 @@
 | REQ-03 | WEB-MOD-02 | FR-05..07 | SBR-05..06 | SCR-20 | AC-05..06, AC-26 | [PROPOSED] |
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
-| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
+| REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] multi-provider + centrally managed config; provider catalogue/details TBD |
 | REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [CONFIRMED] both processing modes; detailed provenance/pipeline TBD |
 | REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
-| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
-| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
-| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] |
+| REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] JSON format; versioned canonical schema approach confirmed, fields TBD |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] CSV format + normalized package/JSON-in-cell fallback; columns TBD |
+| REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] XLSX format + multi-sheet linked layout; columns/formatting TBD |
+| REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] one format per request in initial scope |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; target contract blocked on external input |
 | REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [CONFIRMED] evidence capture + designated distribution approval; details TBD |
 | REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
