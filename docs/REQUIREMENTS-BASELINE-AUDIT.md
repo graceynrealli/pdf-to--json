@@ -2,7 +2,7 @@
 
 > **Version:** v0.7  
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.14, screen specs v0.2, traceability v0.6, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.14, screen specs v0.2, traceability v0.6, PO decision pack v0.2 trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -104,7 +104,7 @@
 
 - Data Contract v0.1 defines candidate canonical dataset and exercise fields, four core exercise payloads, extension handling, provenance, answer-key status, JSON, CSV package/fallback, XLSX and validation layers.
 - Candidate JSON Schema and synthetic example are committed. JSON syntax is valid; no formal JSON Schema validator or runtime round-trip test has been run.
-- SRS Web v0.11 contains 75 AC; traceability v0.3 links the added criteria to FR-17, FR-19, FR-26 and FR-27.
+- SRS Web v0.11 contains 75 AC; traceability v0.6 links the added criteria to FR-17, FR-19, FR-26 and FR-27.
 - The contract remains PROPOSED. DC-01..DC-12 are open; no PO/Tech Lead sign-off is recorded.
 
 
