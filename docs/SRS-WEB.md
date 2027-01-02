@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.11  
+> **Phiên bản:** v0.12  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -50,7 +50,7 @@
 | v0.8 | 02/01/2027 | Draft | Bổ sung AC-24..AC-36 để mọi FR-01..FR-36 có ít nhất một AC | 12, 13 |
 | v0.9 | 02/01/2027 | Draft | Sửa mapping REQ→FR/SBR/AC để không gán trùng hoặc gán sai phạm vi yêu cầu | 13 |
 | v0.10 | 02/01/2027 | Draft | Mở rộng AC-37..AC-70 sau FR × scenario coverage review; bổ sung integrity, rights, mode, export và recovery cases; giữ TBD khi thiếu contract/policy | 12, 13 |
-| v0.11 | 02/01/2027 | Draft | Bổ sung Data Contract v0.1, JSON Schema candidate v1.0.0, CSV/XLSX mapping đề xuất và AC-71..AC-75 | 7, 12, 13, Phụ lục A-B |
+| v0.11 | 02/01/2027 | Draft | Bổ sung Data Contract v0.1, JSON Schema candidate v1.0.0, CSV/XLSX mapping đề xuất và AC-71..AC-75 | 7, 12, 13, Phụ lục A-B |\n| v0.12 | 02/01/2027 | Draft | Review Data Contract; bổ sung CSV lossless payload mapping, semantic validation rules và AC-76..AC-77 | 7, 12, 13, Phụ lục A-B |
 
 ### 1.2. Design System & Visual Direction
 
@@ -578,9 +578,10 @@ State names, edit permission, self-approval and approval requirements are [PROPO
 
 **Validation proposal**
 - Kiểm tra field bắt buộc, type, enum, cấu trúc option/answer, reference.
-- Kiểm tra đáp án có tương ứng với lựa chọn/cặp ghép.
-- Kiểm tra source reference nếu có.
-- Tách lỗi schema (blocker) khỏi warning chất lượng nội dung.
+- Kiểm tra ID uniqueness trong phạm vi exercise/dataset; page range không đảo; source/Unit references khớp document và saved structure revision.
+- Với fill-in-the-blank, kiểm tra placeholder trong text_template khớp blank declarations và answer references.
+- Với multiple-choice/matching/word-formation, kiểm tra answer references resolve tới content items tương ứng; answer status `provided` yêu cầu payload type-specific đủ dữ liệu.
+- Tách lỗi schema (blocker) khỏi warning chất lượng nội dung. Matching cardinality, answer normalization và các policy chuyên môn vẫn TBD theo DC-03..05.
 - Không khẳng định validation tự động chứng minh câu hỏi/đáp án đúng về mặt học thuật.
 
 ### 6.6. WEB-MOD-06 — Multi-format Export
@@ -995,9 +996,9 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-70 | FR-36 | Rights | Distribution request thiếu approval hợp lệ hoặc rights policy không đạt | Request API/public distribution | Không cho phép distribution; draft/internal export được phân biệt theo PD-04 | [CONFIRMED] |
 | AC-71 | FR-19 | Schema/version | Dataset declares schema_version and core exercise payloads follow the matching schema | Validate canonical dataset | Structural validation checks schema version and type-specific core payload shape; it does not claim academic correctness | [PROPOSED] |
 | AC-74 | FR-27 | XLSX contract | Dataset contains multiple exercise types and nested payloads | Export XLSX | Workbook contains Exercises, Options, MatchingPairs and Metadata; Exercises preserves full content/answer payloads, Options projects option correctness when available, and child rows link by exercise_id | [PROPOSED] |
-| AC-75 | FR-17 | Provenance | Job mode and exercise origin are available | Persist exercise record | Dataset retains job-level processing_mode and per-exercise provenance.origin without treating them as interchangeable | [PROPOSED] |
+| AC-75 | FR-17 | Provenance | Job mode and exercise origin are available | Persist exercise record | Dataset retains job-level processing_mode and per-exercise provenance.origin without treating them as interchangeable | [PROPOSED] |\n| AC-76 | FR-26 | CSV lossless package | Dataset contains all four core types and at least one extension type with nested content/answer data | Export normalized CSV package | `exercise_content.csv.content_json` and `answer_key_status.csv.answer_data_json` preserve complete content and answer payloads; type-specific child files are projections and no core/extension payload is silently lost | [PROPOSED] |\n| AC-77 | FR-19 | Semantic integrity | Dataset contains cross-record references, source page ranges and type-specific answer payloads | Run semantic validation with the saved structure revision available | Validator reports duplicate IDs, reversed page ranges, unresolved source/Unit/answer references, placeholder mismatches and incomplete `provided` answer payloads; it does not claim academic correctness | [PROPOSED] |
 
-Coverage review note: AC-01..AC-75 broaden FR × scenario coverage. [PROPOSED] ACs need PO review; [TBD] cases depend on missing policy/contract/evidence. No AC execution is implied. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
+Coverage review note: AC-01..AC-77 broaden FR × scenario coverage. [PROPOSED] ACs need PO review; [TBD] cases depend on missing policy/contract/evidence. No AC execution is implied. Các FR có background/offline behavior cần thêm Edge/Retry criteria tương ứng.
 
 ## 13. Traceability Matrix & Open Questions
 
