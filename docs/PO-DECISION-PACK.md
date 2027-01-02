@@ -185,7 +185,7 @@ Required inputs: platform name, API docs, sandbox, auth method, payload/schema, 
 
 **Recommendation:** Do not freeze endpoint or payload design before receiving target documentation. Keep API integration as a confirmed direction only; implementation remains blocked on target contract.
 
-**Status:** TBD — external dependency.
+**Status:** RESOLVED BY TARGET CHANGE (PO decision 02/01/2027) — the first integration target is the owner's own IELTS practice app: lesson JSON imported via its admin import page, as drafts. The target contract is that app's lesson schema, not an external LMS API. See [DECISIONS-2027-01-02.md](./DECISIONS-2027-01-02.md). Third-party LMS/API targets remain out of scope (DC-12 stays blocked for them).
 
 ## 4. Rights, security and operations
 
@@ -214,7 +214,7 @@ Required decisions:
 
 **Recommendation:** Support text extraction first and design an OCR extension point; decide scan/OCR scope after testing representative source PDFs. Do not set numeric limits without deployment capacity and sample-document evidence.
 
-**Status:** Direction confirmed by PO delegation: support text extraction first and maintain an OCR extension point. Whether scanned PDFs/OCR languages are in MVP, numeric limits and engine choice remain TBD pending representative-PDF evaluation.
+**Status:** Direction confirmed by PO delegation: support text extraction first and maintain an OCR extension point. Whether scanned PDFs/OCR languages are in MVP, numeric limits and engine choice remain TBD pending representative-PDF evaluation. **PO decision 02/01/2027:** the tool accepts any PDF. It detects per page whether a text layer exists: pages with text use direct text extraction; image-only pages are read by a vision-capable model instead of a separate OCR engine. Evidence: a sample 290-page scanned book (no text layer, clean 400 dpi images) and its answer-key PDF (text layer, two-column layout). Numeric file/page limits and API cost estimates remain TBD until the first measured run.
 
 ### PD-14 — Deployment topology and retention (BRD Q-11/Q-17)
 
@@ -226,7 +226,7 @@ Required decisions:
 
 **Recommendation:** Define local/server topology and retention by data class before architecture freeze. Avoid assuming a database, cloud vendor or container runtime.
 
-**Status:** Direction confirmed by PO delegation: define topology and retention by data class before architecture freeze. OS, container, database/storage and retention values remain TBD.
+**Status:** Direction confirmed by PO delegation: define topology and retention by data class before architecture freeze. OS, container, database/storage and retention values remain TBD. **PO decision 02/01/2027:** local machine first, optional private server later; PDFs and extracted text stay on the local machine and out of git. Numeric retention values remain TBD.
 
 ### PD-15 — Scale, SLA and browser support (BRD Q-18; SRS Q-18/Q-21)
 
@@ -234,7 +234,7 @@ Required decisions: concurrent users, PDFs/day, max pages, processing time targe
 
 **Recommendation:** Collect a small workload profile (normal day, peak day, largest expected PDF) and derive measurable NFR targets from it. Do not publish invented SLA values.
 
-**Status:** Direction confirmed by PO delegation: derive measurable NFR/browser support from workload and support needs; actual targets remain TBD pending evidence.
+**Status:** Direction confirmed by PO delegation: derive measurable NFR/browser support from workload and support needs; actual targets remain TBD pending evidence. **PO decision 02/01/2027:** single user, a few hundred pages per run; no SLA or browser matrix needed for the first release.
 
 ### PD-16 — Job updates (SRS Q-22)
 
@@ -258,7 +258,7 @@ Options: Vietnamese only; English only; bilingual Vietnamese/English.
 
 **Recommendation:** Keep UI localization-ready; select the initial language based on the actual operator group. Do not infer UI language from the language of PDF content.
 
-**Status:** Direction confirmed by PO delegation: keep localization-ready; select initial UI language based on operator group. Initial language remains TBD.
+**Status:** Direction confirmed by PO delegation: keep localization-ready; select initial UI language based on operator group. Initial language remains TBD. **PO decision 02/01/2027:** initial UI language is Vietnamese.
 
 ### PD-18 — Design System (SRS Q-24)
 
@@ -266,7 +266,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 
 **Recommendation:** Reuse an existing company/product Design System if one exists. Otherwise propose a small admin-tool UI kit for PO/design review before visual implementation.
 
-**Status:** Direction confirmed by PO delegation: reuse an existing company/product Design System if available; otherwise prepare a small admin-tool UI kit for PO/design review. No visual system is approved yet.
+**Status:** Direction confirmed by PO delegation: reuse an existing company/product Design System if available; otherwise prepare a small admin-tool UI kit for PO/design review. No visual system is approved yet. **PO decision 02/01/2027:** reuse the IELTS app design tokens (`packages/shared/src/design-tokens.ts` in that app).
 
 ## 6. PO decision register
 
@@ -284,7 +284,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 | PD-10 | Q-23 | One format per export request initially | CONFIRMED | PO |
 | PD-11 | Q-12 | Defer contract until target API supplied | BLOCKED_EXTERNAL_INPUT | PO/Integration |
 | PD-12 | Q-16 | Evidence capture + designated distribution approval | CONFIRMED | PO |
-| PD-13 | Q-02/Q-03 | Text extraction first; OCR extension point; evaluate samples before limits/scope | TBD_EVIDENCE | PO/Tech Lead |
+| PD-13 | Q-02/Q-03 | Per-page: text layer if present, else vision model; limits TBD | CONFIRMED (approach); limits TBD | PO/Tech Lead |
 | PD-14 | Q-11/Q-17 | Decide topology and retention by data class before architecture freeze | TBD | Tech Lead/PO |
 | PD-15 | Q-18/Q-21 | Derive NFR/browser matrix from workload and support needs | TBD_EVIDENCE | PO/Tech Lead |
 | PD-16 | Q-22 | SSE with polling fallback | CONFIRMED | PO/Tech Lead |

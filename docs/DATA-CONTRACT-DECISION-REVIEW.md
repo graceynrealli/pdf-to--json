@@ -1,24 +1,24 @@
 # PDF-to-Learning Tool — Data Contract Decision Review
 
 > **Version:** 0.1 · **Date:** 02/01/2027  
-> **Status:** RECOMMENDATION PACK — NOT PO/TECH LEAD APPROVED  
+> **Status:** DC-01..DC-11 CONFIRMED by the PO on 02/01/2027 (see [DECISIONS-2027-01-02.md](./DECISIONS-2027-01-02.md)); DC-12 remains blocked for third-party LMS targets  
 > **Scope:** DC-01..DC-12 from Data Contract v0.2. This document consolidates options and recommended defaults; it does not close the decisions.
 
 ## 1. Decision summary
 
 | ID | Recommended direction | Status / required owner |
 |---|---|---|
-| DC-01 | Keep the current canonical field names and candidate schema version 1.0.0 as the review baseline; approve only after PO + Tech Lead review. | PROPOSED — PO + Tech Lead |
-| DC-02 | Always retain answer keys in the canonical dataset; make export exposure an explicit export-profile/permission decision, not a destructive data-model choice. | PROPOSED — PO |
-| DC-03 | Preserve authored answer strings; use a conservative comparison policy: Unicode NFC, trim/collapse surrounding whitespace and case-insensitive comparison by default. Do not strip punctuation or use fuzzy matching unless a Learning SME approves it. | PROPOSED — PO + Learning SME |
-| DC-04 | Support explicit matching cardinality in the type definition; default new exercises to one-to-one, with optional distractors on the right side. Do not assume full coverage until approved. | PROPOSED — Learning SME |
-| DC-05 | Store one or more explicit accepted answers per item; do not derive answers automatically from morphology at validation time. Keep normalization separate from stored values. | PROPOSED — Learning SME |
-| DC-06 | Establish a versioned extension registry with a stable type identifier, schema version, schema definition and capability flags. Unknown types remain opaque and round-trip-safe; unsupported editing/export operations must be blocked or explicitly degraded. | PROPOSED — PO + Tech Lead |
-| DC-07 | Use a ZIP package for normalized CSV, with a manifest and stable filenames; UTF-8, comma delimiter and RFC 4180-compatible quoting. Keep the single-CSV JSON-string fallback. | PROPOSED — PO + Tech Lead |
-| DC-08 | Keep full-fidelity JSON columns authoritative in XLSX; treat convenience sheets as projections. Write all user-controlled text as text, neutralize formula-triggering values, and define explicit workbook/cell limits before implementation. | PROPOSED — PO + Tech Lead |
-| DC-09 | Capture source document ID, Unit ID where available, page range and locator; avoid duplicating long source passages. Apply retention/deletion by data class once PD-14 is resolved. | PROPOSED — PO + Tech Lead |
-| DC-10 | Treat approved dataset revisions as immutable snapshots; edits create a new revision. Use explicit migration/adaptation between schema major versions and preserve the original export revision. | PROPOSED — PO + Tech Lead |
-| DC-11 | Keep dataset review status and answer-key status distinct. Include both in canonical data; export them according to an explicit audience/profile policy, with learner-facing output excluding answer keys by default. | PROPOSED — PO |
+| DC-01 | Keep the current canonical field names and candidate schema version 1.0.0 as the review baseline; approve only after PO + Tech Lead review. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-02 | Always retain answer keys in the canonical dataset; make export exposure an explicit export-profile/permission decision, not a destructive data-model choice. | CONFIRMED 02/01/2027 (PO) — PO |
+| DC-03 | Preserve authored answer strings; use a conservative comparison policy: Unicode NFC, trim/collapse surrounding whitespace and case-insensitive comparison by default. Do not strip punctuation or use fuzzy matching unless a Learning SME approves it. | CONFIRMED 02/01/2027 (PO) — PO + Learning SME |
+| DC-04 | Support explicit matching cardinality in the type definition; default new exercises to one-to-one, with optional distractors on the right side. Do not assume full coverage until approved. | CONFIRMED 02/01/2027 (PO) — Learning SME |
+| DC-05 | Store one or more explicit accepted answers per item; do not derive answers automatically from morphology at validation time. Keep normalization separate from stored values. | CONFIRMED 02/01/2027 (PO) — Learning SME |
+| DC-06 | Establish a versioned extension registry with a stable type identifier, schema version, schema definition and capability flags. Unknown types remain opaque and round-trip-safe; unsupported editing/export operations must be blocked or explicitly degraded. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-07 | Use a ZIP package for normalized CSV, with a manifest and stable filenames; UTF-8, comma delimiter and RFC 4180-compatible quoting. Keep the single-CSV JSON-string fallback. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-08 | Keep full-fidelity JSON columns authoritative in XLSX; treat convenience sheets as projections. Write all user-controlled text as text, neutralize formula-triggering values, and define explicit workbook/cell limits before implementation. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-09 | Capture source document ID, Unit ID where available, page range and locator; avoid duplicating long source passages. Apply retention/deletion by data class once PD-14 is resolved. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-10 | Treat approved dataset revisions as immutable snapshots; edits create a new revision. Use explicit migration/adaptation between schema major versions and preserve the original export revision. | CONFIRMED 02/01/2027 (PO) — PO + Tech Lead |
+| DC-11 | Keep dataset review status and answer-key status distinct. Include both in canonical data; export them according to an explicit audience/profile policy, with learner-facing output excluding answer keys by default. | CONFIRMED 02/01/2027 (PO) — PO |
 | DC-12 | Do not design an LMS/API payload until the target platform documentation, authentication, sandbox and test contract are supplied. | BLOCKED_EXTERNAL_INPUT — Integration owner |
 
 ## 2. Rationale and decision boundaries

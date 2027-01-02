@@ -130,3 +130,11 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Updated Data Contract v0.3, Review v0.2, Test Vectors v0.2, PO Decision Pack v0.2 and Requirements Baseline Audit v0.7.
 - Static cross-document inventory rechecked: 17/17 BRD REQ represented in traceability (including slash/range notation), 36/36 FR mapped, 77/77 AC mapped (including ranges), and 21/21 screen registry IDs have screen specs.
 - BRD/SRS and canonical contract remain DRAFT/PROPOSED. No source code, DB, API, exporter, deployment, merge or release was performed.
+
+
+## 2027-01-02 — Open decisions resolved
+
+- PO accepted the recommendations for DC-01..DC-11, PD-12, PD-14, PD-15, PD-17 and PD-18; see `docs/DECISIONS-2027-01-02.md`.
+- PD-11 resolved by a target change: the first target is the owner's own IELTS practice app (lesson JSON via its admin import). DC-12 stays blocked for third-party LMS targets.
+- PD-13 approach confirmed: per-page text layer, else vision model; numeric limits TBD.
+- Documentation only. No code, deployment, merge or release.
