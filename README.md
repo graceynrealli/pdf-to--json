@@ -10,9 +10,10 @@ What works now:
 - `validate`: schema check plus rules a schema cannot express (unique ids, option and blank references, answer completeness).
 - `estimate`: rough token count for a run (and a cost if you pass the current per-million prices), before spending anything.
 - `export-csv`: the normalized CSV package in one ZIP (manifest plus eleven files, as in `docs/DATA-CONTRACT.md` section 7.1), or one CSV with `--single`. Marked as a draft export.
+- `export-xlsx`: a review workbook (Exercises, Options, MatchingPairs, Metadata, linked by exercise_id). Text is never written as a formula; text starting with `=`, `+`, `-` or `@` gets a leading apostrophe. A value longer than one cell can hold is rejected.
 - `export-app`: converts a dataset to lesson JSON for the IELTS practice app's admin import page (drafts only).
 
-Not built yet: structure detection (you give page ranges), the web UI, XLSX export, users and roles, job progress updates.
+Not built yet: structure detection (you give page ranges), the web UI, users and roles, job progress updates.
 
 ## Usage
 
