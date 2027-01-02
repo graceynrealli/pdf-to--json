@@ -6,72 +6,80 @@
 
 ## Goal
 
-Use the BRD and SRS to produce a consistent, traceable, PO-reviewable requirements baseline for the standalone Web PDF-to-Learning Tool. Keep confirmed decisions separate from proposals and unresolved questions.
+Produce a consistent, traceable, PO-reviewable requirements baseline for the standalone Web PDF-to-Learning Tool. Keep confirmed decisions separate from proposals and unresolved questions.
 
 ## Current baseline
 
-| Artifact | Version | Status | Latest known commit |
+| Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
-| `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `da667adbc8a45fb920894c4d251d45a4afa3a8bc` |
-| `docs/SRS-WEB.md` | v0.9 | DRAFT / IN REVIEW; not PO-approved | `9717955ebad0ea5eb82c18f092ed5d240deecfcc` |
-| `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `86e55c7a7c7fb8ece614537eab95f214a49361eb` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.1 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped | `d181225c8613d59a83f3f0faf85df869134e257e` |
-| `docs/PO-DECISION-PACK.md` | v0.1 | PROPOSED / PENDING PO REVIEW | `c3abba0639349fdaefbbe2187a6461e5b95cd20c` |
-| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.1 | IN PROGRESS | `6caa5399524e5ff005556c7b640f48a9147b2f6c` |
-| `docs/WORKLOG.md` | v0.1 | ACTIVE | `3776de575b270a163f7fd9f8043bb9c138861fcd` |
+| `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `23c5b185a6cfc622c6f4a43ef83772bc510ac403` |
+| `docs/SRS-WEB.md` | v0.9 | DRAFT / IN REVIEW; not PO-approved | `f741bcbb4935c79965cad2efb3527546d6d50dde` |
+| `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.1 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped | `1d5edc3090b2562b6b978411866f9d1af8bc7e6a` |
+| `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
+| `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.2 | DOCUMENTATION AUDIT — IN PROGRESS | `5f18fbac55d13a3bb098a20e6f262b7cc70c951c` |
+| `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
+
+## Governance
+
+- [CONFIRMED] means an explicit user decision or an explicitly delegated recommendation has been applied.
+- [PROPOSED], [ASSUMPTION] and [TBD] must not be silently promoted to confirmed.
+- Documentation commits do not mean PO approval or implementation authorization.
+- Current scope is documentation/requirements analysis only. No code, DB schema/migration, API implementation, deployment, merge or release without separate explicit authorization.
+- Batch questions; do not interrupt for details that can safely remain [TBD] with options and impact.
 
 ## Confirmed decisions
 
-- Standalone tool, not embedded in an existing LMS.
-- Local and server deployment support.
-- Web Application interface.
-- Multi-AI-provider direction.
-- JSON, CSV and Excel (.xlsx) output, with user-selectable format.
-- API integration direction for a learning platform; target and contract remain TBD.
+- Standalone Web tool; local and server deployment.
+- PD-01: Auto-detect Unit/Section candidates; user reviews/corrects and saves a structure revision.
+- PD-02: Four core MVP types (multiple_choice, fill_in_the_blank, matching, word_formation) plus extensibility for other source-PDF types.
+- PD-03: Both generate_new and extract_restructure modes, selected per processing job.
+- PD-04: Internal draft export with clear labeling; external/API distribution requires approval and rights gate.
+- PD-05: Local single-user without mandatory login; server authentication/RBAC.
+- PD-06: Centrally administered provider/model configurations.
+- PD-07: Tool-owned versioned canonical exercise schema.
+- PD-08: Normalized CSV package; JSON-in-cell single-CSV fallback.
+- PD-09: Multi-sheet XLSX linked by exercise_id.
+- PD-10: One format per export request initially.
+- PD-12: Rights evidence capture and designated distribution approval.
+- PD-16: SSE progress updates with polling fallback, subject to feasibility.
+- JSON, CSV, XLSX output and API integration direction.
 
-Important interpretation: user confirmed format selection, not multi-format export in one request. Multi-format-in-one-request remains TBD.
+## Open / blocked decisions
 
-## Governance rules
-
-- Use [CONFIRMED], [PROPOSED], [ASSUMPTION], [TBD], [OUT OF SCOPE] consistently.
-- Never promote a proposal or assumption to confirmed without explicit user/PO decision.
-- A documentation commit is not PO approval and is not implementation authorization.
-- Do not start code, database schema/migrations, API implementation, deployment, merge or release without explicit authorization.
-- Batch PO decisions by topic; do not interrupt with one small question at a time.
-- Verify actual GitHub file contents and commit results; do not claim work that was not verified.
+- PD-11: API target and contract blocked on external platform documentation and sandbox.
+- PD-13: OCR scope, engine, languages and PDF limits require representative samples.
+- PD-14: Deployment topology, storage, backup and retention values require architecture input.
+- PD-15: Measurable NFR/SLA/browser support requires workload evidence.
+- PD-17: Initial UI language TBD.
+- PD-18: No Design System has been approved; reuse existing or propose a small admin kit for review.
 
 ## Latest audit findings
 
-- AUD-001 FIXED: BRD platform status aligned to Web; Q-01 closed; DEC-09 recorded.
-- AUD-002 FIXED: SRS module IDs renamed to WEB-MOD-xx; 8-module sitemap, Screen Registry, module detail and BRD MOD-xx crosswalk aligned.
-- AUD-003 FIXED (template coverage): User Flow and Status Lifecycle proposals exist for all 8 WEB-MOD; A-F screen specs cover 21/21 registered screens. Remaining TBDs are explicit and decision-dependent.
-- AUD-004 FIXED (ID mapping): 17/17 REQ mapped; 36/36 FR have at least one AC; no orphan IDs detected. AC type-depth remains open.
-- AUD-011 FIXED: SRS detailed rules renamed SBR-xx to avoid collision with BRD BR-xx.
-- AUD-012 FIXED: SRS 8-module sitemap, registry, module details and crosswalk aligned.
-- AUD-005 FIXED: one selected output format per request is the confirmed interpretation; simultaneous multi-format remains TBD.
-- AUD-006..010 OPEN: approval/rights, authentication/RBAC, output contracts, NFR targets and FR/AC coverage.
-
-See `docs/REQUIREMENTS-BASELINE-AUDIT.md` for the detailed audit. See `docs/PO-DECISION-PACK.md` for grouped unresolved decisions and recommendations.
+- AUD-001..005, AUD-011..012: FIXED.
+- AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
+- AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
+- AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
+- AUD-010: OPEN — AC category depth and retry/recovery coverage incomplete; ACs not executed.
+- AUD-013: FIXED — BRD export rule and appendix now agree with PD-10.
+- AUD-014: FIXED — BRD and SCR-30 reflect all four confirmed core exercise types.
+- AUD-015: FIXED — checkpoint refreshed in this worklog update.
 
 ## Next execution sequence
 
-1. Improve AC category depth (Happy/Validation/Permission/Edge/Retry) and re-run mapping when PO decisions change. Initial matrix: `docs/TRACEABILITY-COVERAGE.md`. Module User Flow and Status Lifecycle drafts exist for all 8 WEB-MOD.
-2. Complete module User Flows, lifecycle tables and module UI rules.
-3. Complete A-F screen specifications for all screens in Screen Registry; do not invent brand/design values.
-4. Build a traceability/coverage matrix: BRD REQ → SRS FR → BR → Screen/API/Job → AC; identify orphan and many-to-many mappings.
-5. Prepare grouped PO decision packs for unresolved product, access, AI/OCR, export/API, compliance and operational questions.
-6. Re-run consistency audit and update this checkpoint.
+1. Expand FR × AC coverage across Happy, Validation, Permission, Edge and Retry/Recovery where applicable.
+2. Cross-check BRD, SRS, screen specs and traceability for status/ID/rule/screen consistency.
+3. Detail canonical schema and JSON/CSV/XLSX contracts without assuming a target LMS contract.
+4. Collect evidence for OCR, deployment/retention and NFR decisions.
+5. Re-run documentation audit and update this checkpoint.
 
 ## Stop conditions
 
-Stop and request a consolidated PO decision only where the next documentation step requires choosing product behavior that cannot be safely represented as PROPOSED/TBD. Do not block on questions that can be documented as options with impacts.
+If a decision requires unavailable external evidence or a product choice not safely covered by the delegated recommendations, keep it [TBD]/BLOCKED and report it as a grouped decision. Do not start implementation.
 
+## 2027-01-02 — Decision application and consistency audit
 
-## 2027-01-02 — PO recommendation delegation and baseline alignment
-
-- PO explicitly authorized applying the remaining recommendations in the PO Decision Pack without individual confirmation loops.
-- Recorded PD-03 Option C: support both `generate_new` and `extract_restructure` as separate per-job processing modes.
-- Applied and recorded recommended decisions: PD-04 Option B (internal draft export; approval + rights gate for external distribution), PD-05 Option C (local single-user; server authentication/RBAC), PD-06 Option A (centrally administered provider configurations), PD-07 Option B (tool-owned versioned canonical schema), PD-08 Option B with Option A fallback (CSV package / JSON-in-cell), PD-09 Option B (multi-sheet XLSX), PD-10 Option A (one format per request), PD-12 Option B (rights evidence + designated approval), and PD-16 Option B (SSE with polling fallback).
-- Applied planning directions while retaining evidence/design dependencies: PD-13 text extraction first with OCR extension point; PD-14 topology/retention by data class before architecture freeze; PD-15 derive measurable NFR/browser support from workload evidence; PD-17 localization-ready with initial language TBD; PD-18 reuse existing Design System or prepare a small admin UI kit for review.
-- PD-11 remains blocked until the target LMS/API documentation and integration inputs are supplied.
-- Updated PO Decision Pack, BRD, SRS Web, SRS screen specs and traceability coverage. All documents remain DRAFT / IN REVIEW; no implementation, DB/API coding or deployment was authorized.
+- Applied the PO-delegated recommendations and updated PO Decision Pack, BRD, SRS, screen specs and traceability.
+- This audit pass detected and fixed two cross-document decision drift issues: BRD BR-08/Appendix A contradicted PD-10; BRD exercise-type table and SCR-30 selector/sample data contradicted PD-02.
+- Updated `docs/REQUIREMENTS-BASELINE-AUDIT.md` with current decision status and findings AUD-013..015.
+- BRD/SRS remain DRAFT / IN REVIEW. No implementation, DB/API coding or deployment was authorized.
