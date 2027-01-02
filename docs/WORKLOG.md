@@ -19,7 +19,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.5 | DOCUMENTATION AUDIT — IN PROGRESS; AUD-017 fixed at documentation level, AUD-018 partially remediated | `a303edeb87eb53cb33b44b8c99d2b446b3184b9b` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
-| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `c4daca858988a8f9376e586d9237759064596bb0` |
+| `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `0d36704ef311109d67a2fb095905b7cf8b993d90` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
 | `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
 | `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
