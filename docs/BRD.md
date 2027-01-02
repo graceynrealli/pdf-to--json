@@ -412,8 +412,8 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | ID | Hạng mục | Câu hỏi cần xác nhận | Trạng thái |
 |---|---|---|---|
 | Q-01 | Nền tảng | Giao diện sản phẩm là web application hay cần CLI/desktop client? | **Closed** — Web Application [CONFIRMED] ngày 02/01/2027 |
-| Q-02 | PDF | Kích thước tối đa, số trang tối đa và các loại PDF cần hỗ trợ? | Open |
-| Q-03 | OCR | Có bắt buộc hỗ trợ PDF scan, ngôn ngữ OCR nào? | Open |
+| Q-02 | PDF | Text extraction first; numeric file/page limits and supported PDF types TBD pending sample PDFs and deployment capacity (PD-13). | Partially resolved; limits/scope TBD |
+| Q-03 | OCR | OCR extension point; scanned-PDF MVP scope, languages, engine and confidence policy TBD pending representative-PDF evaluation (PD-13). | Partially resolved; scope TBD |
 | Q-04 | Cấu trúc | Tự động nhận diện Unit/Section và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang (PD-01, Option C) | Resolved — CONFIRMED |
 | Q-05 | Exercise types | MVP gồm multiple choice, fill in the blank, matching, word formation; có khả năng mở rộng để hỗ trợ loại khác xuất hiện trong PDF. Cơ chế/schema cho loại bổ sung TBD (PD-02) | Resolved — CONFIRMED (scope direction) |
 | Q-06 | Nội dung | Hỗ trợ cả tạo bài tập mới và trích xuất/tái cấu trúc bài tập có sẵn như hai chế độ xử lý riêng; chọn chế độ cho từng job. Provenance và khác biệt chi tiết giữa hai pipeline TBD (PD-03). | Resolved — [CONFIRMED] scope; details TBD |
