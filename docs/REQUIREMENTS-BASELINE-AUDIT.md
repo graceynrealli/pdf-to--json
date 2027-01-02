@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
-> **Version:** v0.5  
+> **Version:** v0.6  
 > **Ngày kiểm tra:** 02/01/2027  
 > **Phạm vi:** BRD v0.2, SRS Web v0.14, screen specs v0.2, traceability v0.6, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
@@ -125,3 +125,13 @@
 - Confirmed the PO decision pack and BRD agree on PD-07..PD-10 direction: versioned tool-owned canonical schema, normalized CSV package with JSON fallback, four XLSX sheets, and one format per request.
 - Confirmed screen specs list the four core types and show unsupported extension types without silent remapping. Extension registry and detailed schema/export behavior remain TBD.
 - Requirements and design artifacts remain DRAFT/PROPOSED; no runtime tests or implementation were performed.
+
+
+## 12. Structural inventory verification — 2027-01-02
+
+- BRD REQ inventory: 17 unique requirements.
+- SRS FR inventory: 36 unique functional requirements; Traceability contains all 36, with no missing FR IDs.
+- SRS AC inventory: 77 unique IDs (AC-01..AC-77), with no duplicate or missing IDs.
+- Screen inventory: 21 unique Screen Registry IDs and 21 matching screen-spec annex headings; no missing or unregistered screen IDs.
+- SRS REQ→AC matrix now includes AC-76 under REQ-12 and AC-77 under REQ-09/10.
+- These are static document inventory/ID checks, not test execution, schema validation or runtime evidence.
