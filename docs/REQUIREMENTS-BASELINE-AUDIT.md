@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.10, screen specs v0.2, traceability v0.2, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.11, screen specs v0.2, traceability v0.3, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -10,9 +10,9 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | BRD | v0.2, DRAFT / IN REVIEW | Đã đối chiếu PD-01..PD-18; sửa mâu thuẫn export và trạng thái exercise types |
-| SRS Web | v0.10, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
+| SRS Web | v0.11, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
 | Screen specs | v0.2, DRAFT / IN REVIEW | Đã sửa exercise selector để phản ánh đủ bốn core MVP types |
-| Traceability | v0.2, DRAFT / IN REVIEW | 17/17 REQ và 36/36 FR có mapping; chất lượng AC theo từng loại tình huống chưa đầy đủ |
+| Traceability | v0.3, DRAFT / IN REVIEW | 17/17 REQ, 36/36 FR; 75 AC; contract-related coverage added |
 | PO decision pack | v0.1, DRAFT / IN REVIEW | PD-01..PD-10, PD-12, PD-16 đã được chốt/áp dụng; PD-11 bị block; PD-13..15, PD-17..18 mới chốt hướng xử lý |
 
 ## 2. Findings register
@@ -26,14 +26,15 @@
 | AUD-005 | Medium | Hiểu nhầm chọn format thành multi-select trong cùng request | PD-10 chốt một format/request; BRD và SRS được đối chiếu lại | FIXED |
 | AUD-006 | Medium | Approval và rights gate chưa được quyết định | PD-04/PD-12 đã chốt: draft export nội bộ có nhãn; external/API distribution cần approval và rights gate. Approver/evidence standard TBD | FIXED — direction; details TBD |
 | AUD-007 | Medium | Local/server auth và RBAC chưa được quyết định | PD-05 chốt local single-user không bắt buộc login; server cần authentication/RBAC. Role matrix TBD | FIXED — deployment split; details TBD |
-| AUD-008 | Medium | Output contract chưa đủ chi tiết để nghiệm thu/implement | PD-07..09 chốt canonical schema, CSV strategy, XLSX sheets; fields/columns/versioning/edge behavior TBD. PD-11 API contract blocked | PARTIALLY RESOLVED |
+| AUD-008 | Medium | Output contract chưa đủ chi tiết để nghiệm thu/implement | DATA-CONTRACT.md v0.1 and candidate JSON Schema v1.0.0 now define a proposed envelope, core payloads, provenance, CSV package/fallback and XLSX mapping; field/mapping details still require PO/Tech Lead review. PD-11 API contract remains blocked | PARTIALLY RESOLVED — draft contract produced; approval pending |
 | AUD-009 | Medium | NFR chưa có target đo lường | PD-13..15 chốt hướng thu thập evidence; file/page limits, OCR scope, topology, retention, workload/SLA/browser matrix chưa có dữ liệu | OPEN — evidence required |
-| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | AC-01..70 expanded; scenario applicability matrix added. Policy/API/OCR dependencies remain; ACs not executed | PARTIALLY REMEDIATED — dependencies open |
+| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | AC-01..75; added schema, CSV package/fallback, XLSX and provenance cases. Policy/API/OCR dependencies remain; ACs not executed | PARTIALLY REMEDIATED — dependencies open |
 | AUD-011 | High | BRD BR-xx và SRS rule IDs từng trùng namespace | SRS detailed rules dùng SBR-xx; BR-xx dành cho BRD | FIXED |
 | AUD-012 | High | Sitemap, Screen Registry, module detail và crosswalk từng không đồng nhất | Chuẩn hóa 8 WEB-MOD và crosswalk với BRD | FIXED |
 | AUD-013 | High | BRD BR-08 và Appendix A mâu thuẫn PD-10 | BR-08/Appendix A được sửa: đúng một format mỗi export request trong initial scope | FIXED IN THIS PASS |
 | AUD-014 | Medium | BRD đánh dấu bốn exercise types là PROPOSED và screen selector ghi enum TBD dù PD-02 đã chốt | BRD 5.4 và SCR-30 selector/sample data được sửa đủ bốn core types; extension contract tiếp tục TBD | FIXED IN THIS PASS |
 | AUD-015 | Low | Worklog và audit checkpoint chứa baseline SHA/trạng thái/next steps cũ | Cập nhật checkpoint theo các file hiện tại và các finding mới | IN THIS PASS |
+| AUD-016 | Medium | Canonical schema và export mapping chưa có contract artifact để review | DATA-CONTRACT.md v0.1, candidate JSON Schema v1.0.0 and synthetic example created; schema syntax checked only, semantic validator and PO/Tech Lead approval pending | PARTIALLY REMEDIATED — documentation draft only |
 
 ## 3. Decision baseline
 
@@ -92,3 +93,11 @@
 - Added criteria for resource-scope authorization, parser/extraction edge cases, structure revision integrity, processing configuration/job references, provider metadata, review authorization, export format restrictions, internal draft labeling, XLSX confirmed sheet structure, artifact lifecycle guardrails, integration contract blocking and rights distribution gate.
 - ACs remain [PROPOSED] unless explicitly tied to an already confirmed decision. AC-40 and AC-64 remain [TBD]; policy-dependent areas are called out rather than invented.
 - No AC has been executed. This is documentation coverage only, not QA sign-off.
+
+
+## 9. Data Contract coverage — 2027-01-02
+
+- Data Contract v0.1 defines candidate canonical dataset and exercise fields, four core exercise payloads, extension handling, provenance, answer-key status, JSON, CSV package/fallback, XLSX and validation layers.
+- Candidate JSON Schema and synthetic example are committed. JSON syntax is valid; no formal JSON Schema validator or runtime round-trip test has been run.
+- SRS Web v0.11 contains 75 AC; traceability v0.3 links the added criteria to FR-17, FR-19, FR-26 and FR-27.
+- The contract remains PROPOSED. DC-01..DC-12 are open; no PO/Tech Lead sign-off is recorded.
