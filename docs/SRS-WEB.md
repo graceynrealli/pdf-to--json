@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Software Requirements Specification (SRS Web)
 
 > **Trạng thái:** DRAFT / IN REVIEW  
-> **Phiên bản:** v0.12  
+> **Phiên bản:** v0.13  
 > **Ngày cập nhật:** 02/01/2027  
 > **Tài liệu nguồn:** [BRD v0.2](./BRD.md), `digo_srs_template_web.md` (Template v2.2 Standard)  
 > **Phạm vi:** Đặc tả hệ thống Web độc lập; các tác vụ xử lý nền được mô tả trong cùng SRS.  
@@ -52,6 +52,7 @@
 | v0.10 | 02/01/2027 | Draft | Mở rộng AC-37..AC-70 sau FR × scenario coverage review; bổ sung integrity, rights, mode, export và recovery cases; giữ TBD khi thiếu contract/policy | 12, 13 |
 | v0.11 | 02/01/2027 | Draft | Bổ sung Data Contract v0.1, JSON Schema candidate v1.0.0, CSV/XLSX mapping đề xuất và AC-71..AC-75 | 7, 12, 13, Phụ lục A-B |
 | v0.12 | 02/01/2027 | Draft | Review Data Contract; bổ sung CSV lossless payload mapping, semantic validation rules và AC-76..AC-77 | 7, 12, 13, Phụ lục A-B |
+| v0.13 | 02/01/2027 | Draft | Đồng bộ Data Dictionary exercise_types với PD-02/SCR-30; tham chiếu Data Contract v0.2 và test vectors | 7, 13 |
 
 ### 1.2. Design System & Visual Direction
 
@@ -743,7 +744,7 @@ All 21 registered screens now have A–F coverage. Several screen behaviors inte
 | SCR-30 | scope_type | ProcessingConfig | enum | Yes | WHOLE_DOCUMENT / SELECTED_UNITS [PROPOSED] |
 | SCR-30 | selected_unit_ids | ProcessingConfig | array<id> | Conditional | Must belong to selected document [PROPOSED] |
 | SCR-30 | output_language | ProcessingConfig | string/enum | [TBD] | Supported language list [TBD] |
-| SCR-30 | exercise_types | ProcessingConfig | array<enum> | [TBD] | MVP enum [TBD] |
+| SCR-30 | exercise_types | ProcessingConfig | array<type identifier> | Yes | Core: multiple_choice, fill_in_the_blank, matching, word_formation; additional source-PDF types use extensible type identifiers (mechanism TBD) [CONFIRMED scope direction] |
 | SCR-30 | question_count | ProcessingConfig | integer | [TBD] | Min/max [TBD] |
 | SCR-30 | difficulty | ProcessingConfig | enum | [TBD] | Difficulty scale [TBD] |
 | SCR-30 | provider_id/model_id | ProcessingConfig | reference | Yes if AI run | Must reference active provider/model |
@@ -756,7 +757,7 @@ Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy t
 
 ### 7.3. Canonical Data Contract Reference
 
-Canonical exercise dataset and JSON/CSV/XLSX mapping are specified in [DATA-CONTRACT.md](./DATA-CONTRACT.md). The candidate JSON Schema is [schemas/exercise-dataset.schema.json](../schemas/exercise-dataset.schema.json). Both are **PROPOSED**, not approved. The schema validates structural shape; semantic checks such as unique IDs, references, placeholder matching and answer-key consistency require additional validation rules. The contract does not define an LMS/API payload because PD-11 remains blocked on external input.
+Canonical exercise dataset and JSON/CSV/XLSX mapping are specified in [DATA-CONTRACT.md](./DATA-CONTRACT.md) v0.2. The candidate JSON Schema is [schemas/exercise-dataset.schema.json](../schemas/exercise-dataset.schema.json) v1.0.0. Both are **PROPOSED**, not approved. The review record is [DATA-CONTRACT-REVIEW.md](./DATA-CONTRACT-REVIEW.md); positive/negative validation vectors are in [DATA-CONTRACT-TEST-VECTORS.md](./DATA-CONTRACT-TEST-VECTORS.md) and have not been executed. The schema validates structural shape; semantic checks such as unique IDs, references, placeholder matching and answer-key consistency require additional validation rules. The contract does not define an LMS/API payload because PD-11 remains blocked on external input.
 
 | Contract area | Current baseline | Status |
 |---|---|---|
