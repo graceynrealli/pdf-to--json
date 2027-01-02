@@ -1013,7 +1013,7 @@ Coverage review note: AC-01..AC-75 broaden FR × scenario coverage. [PROPOSED] A
 | REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14, AC-53, AC-75 | [CONFIRMED] both modes; detailed pipeline/provenance [TBD] |
 | REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29, AC-55..57, AC-71 | [PROPOSED] |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18, AC-60 | [CONFIRMED] format |
-| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
+| REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19, AC-72..73 | [CONFIRMED] format |
 | REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20, AC-61, AC-74 | [CONFIRMED] format |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18, AC-59 | [CONFIRMED] |
 | REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33, AC-64..66 | [CONFIRMED] direction; contract TBD |
