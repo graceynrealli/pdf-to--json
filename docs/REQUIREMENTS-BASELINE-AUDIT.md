@@ -2,7 +2,7 @@
 
 > **Version:** v0.5  
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.13, screen specs v0.2, traceability v0.5, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.14, screen specs v0.2, traceability v0.6, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -11,7 +11,7 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | BRD | v0.2, DRAFT / IN REVIEW | Đã đối chiếu PD-01..PD-18; sửa mâu thuẫn export và trạng thái exercise types |
-| SRS Web | v0.13, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
+| SRS Web | v0.14, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
 | Screen specs | v0.2, DRAFT / IN REVIEW | Đã sửa exercise selector để phản ánh đủ bốn core MVP types |
 | Traceability | v0.3, DRAFT / IN REVIEW | 17/17 REQ, 36/36 FR; 75 AC; contract-related coverage added |
 | PO decision pack | v0.1, DRAFT / IN REVIEW | PD-01..PD-10, PD-12, PD-16 đã được chốt/áp dụng; PD-11 bị block; PD-13..15, PD-17..18 mới chốt hướng xử lý |
@@ -39,6 +39,7 @@
 | AUD-017 | High | Normalized CSV package could silently omit fill-in-the-blank text templates and opaque extension payloads | Data Contract v0.2 adds lossless `exercise_content.csv.content_json` and `answer_key_status.csv.answer_data_json`; type-specific files are projections | FIXED — documentation mapping; exporter not implemented/tested |
 | AUD-018 | Medium | Semantic validation expectations were too broad to guide acceptance and schema limitations were not explicit | Data Contract Review v0.1 records exact proposed checks and schema limitations; SRS AC-77 added | PARTIALLY REMEDIATED — PO/Tech review and formal validator pending |
 | AUD-020 | Medium | SRS data dictionary retained a TBD exercise-type enum after PD-02 and SCR-30 had confirmed the four core types plus extensibility | SRS v0.13 updates the SCR-30 data dictionary and references Data Contract v0.2/test vectors; crosswalk updated | FIXED — documentation consistency |
+| AUD-021 | Medium | SRS REQ→AC traceability matrix did not yet list newly added AC-76/AC-77 although the ACs existed | SRS v0.14 updates REQ-09/10 and REQ-12 rows; Traceability v0.6 source baseline synchronized | FIXED — documentation consistency |
 
 ## 3. Decision baseline
 
@@ -113,13 +114,14 @@
 - Found a high-severity normalized CSV lossless-mapping gap: `fill_in_the_blank.text_template` and arbitrary extension payloads were not preserved. Data Contract v0.2 adds `exercise_content.csv.content_json`; `answer_key_status.csv` now includes `answer_data_json`.
 - Added proposed semantic validation rules for ID uniqueness, page ranges, source/Unit references, blank placeholders and answer references/completeness. These checks are not fully enforced by the current JSON Schema.
 - Example JSON parse and targeted semantic checks passed (5 exercises, 5 unique IDs, no checked reference/placeholder issues). `docs/DATA-CONTRACT-TEST-VECTORS.md` v0.1 now defines positive/negative schema and semantic cases plus future export round-trip cases. Formal JSON Schema validation, negative vectors and exporter round-trip tests were not run.
-- SRS Web v0.13 retains 77 AC and aligns the SCR-30 data dictionary with PD-02 and screen specs; Traceability v0.5 maps 77/77 AC. Contract remains PROPOSED; PO/Tech Lead approval is pending.
+- SRS Web v0.14 retains 77 AC, aligns the SCR-30 data dictionary with PD-02 and screen specs, and maps AC-76/77 from the correct REQ rows; Traceability v0.6 maps 77/77 AC. Contract remains PROPOSED; PO/Tech Lead approval is pending.
 
 
 ## 11. Cross-document consistency check — 2027-01-02
 
 - Compared BRD v0.2, PO Decision Pack v0.1, SRS Web v0.12/v0.13, Screen Specs v0.2, Data Contract v0.2 and Traceability.
 - Found and corrected one remaining decision drift: the SRS data dictionary still marked `SCR-30.exercise_types` as TBD despite PD-02 and Screen Specs confirming the four core types plus extensibility. Recorded as AUD-020 FIXED.
+- Found and corrected an AC traceability omission: AC-76 and AC-77 were present in the AC catalogue and Traceability but absent from the corresponding SRS REQ→AC rows. Recorded as AUD-021 FIXED.
 - Confirmed the PO decision pack and BRD agree on PD-07..PD-10 direction: versioned tool-owned canonical schema, normalized CSV package with JSON fallback, four XLSX sheets, and one format per request.
 - Confirmed screen specs list the four core types and show unsupported extension types without silent remapping. Extension registry and detailed schema/export behavior remain TBD.
 - Requirements and design artifacts remain DRAFT/PROPOSED; no runtime tests or implementation were performed.
