@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyển PDF thành bài tập</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Chuyển PDF thành bài tập</h1><span class="badge" id="conn">đang kết nối…</span></header>
+<main>
+  <section id="docs-view">
+    <div class="card">
+      <h2>Tải tài liệu lên</h2>
+      <p class="muted">Chọn một file PDF. File chỉ lưu trên máy chủ này, không đưa vào git.</p>
+      <input type="file" id="file" accept="application/pdf">
+      <button id="upload" class="primary">Tải lên</button>
+      <p id="upload-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Tài liệu đã tải</h2>
+      <ul id="doc-list" class="list"></ul>
+    </div>
+  </section>
+
+  <section id="doc-view" hidden>
+    <button id="back-docs" class="link">← Tất cả tài liệu</button>
+    <div class="card">
+      <h2 id="doc-title"></h2>
+      <p class="muted" id="doc-sub"></p>
+      <div id="pages" class="pages" aria-label="Các trang"></div>
+      <p class="muted">Ô xanh là trang có lớp chữ, ô vàng là trang ảnh quét (sẽ được mô hình đọc từ ảnh).</p>
+    </div>
+    <div class="card">
+      <h2>Cấu trúc (Unit / Phần)</h2>
+      <p class="muted">Tự nhận diện từ tiêu đề trong lớp chữ, rồi bạn sửa. Mỗi lần lưu tạo một bản mới.</p>
+      <table id="units"><thead><tr><th>Mã</th><th>Tên</th><th>Từ trang</th><th>Đến trang</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="row">
+        <button id="detect">Tự nhận diện</button>
+        <button id="add-unit">Thêm dòng</button>
+        <button id="save-structure" class="primary">Lưu cấu trúc</button>
+      </div>
+      <p id="structure-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Chạy trích xuất</h2>
+      <div class="grid">
+        <label>Chế độ
+          <select id="mode">
+            <option value="extract_restructure">Lấy bài tập có sẵn trong sách</option>
+            <option value="generate_new">Tạo bài tập mới từ nội dung</option>
+          </select>
+        </label>
+        <label>Phạm vi
+          <select id="scope"></select>
+        </label>
+        <label>Dải trang (khi chọn "Tự nhập")
+          <input id="range" placeholder="ví dụ 20-25,30">
+        </label>
+        <label>Số trang mỗi lần gọi
+          <input id="group" type="number" min="1" value="1">
+        </label>
+      </div>
+      <button id="run" class="primary">Bắt đầu</button>
+      <p id="run-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Các lần chạy</h2>
+      <ul id="job-list" class="list"></ul>
+    </div>
+  </section>
+
+  <section id="job-view" hidden>
+    <button id="back-doc" class="link">← Quay lại tài liệu</button>
+    <div class="card">
+      <h2 id="job-title"></h2>
+      <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+      <p id="job-state" role="status"></p>
+      <button id="cancel">Dừng</button>
+    </div>
+    <div class="card" id="review" hidden>
+      <h2>Duyệt kết quả</h2>
+      <p class="muted" id="review-sum"></p>
+      <label class="inline"><input type="checkbox" id="only-review"> Chỉ hiện câu cần xem lại</label>
+      <div id="exercises"></div>
+      <button id="save-dataset" class="primary">Lưu chỉnh sửa</button>
+      <p id="save-msg" class="msg" role="status"></p>
+    </div>
+    <div class="card" id="export" hidden>
+      <h2>Xuất</h2>
+      <p class="muted">Mọi bản xuất là bản nháp để xem nội bộ.</p>
+      <div class="row">
+        <a class="btn" data-format="json">JSON</a>
+        <a class="btn" data-format="csv">CSV (gói ZIP)</a>
+        <a class="btn" data-format="csv-single">CSV một file</a>
+        <a class="btn" data-format="xlsx">XLSX</a>
+      </div>
+      <h3>Bài cho app IELTS</h3>
+      <div class="grid">
+        <label>Mã bài (chữ thường, gạch nối)<input id="lesson-id" placeholder="ets-reading-part5"></label>
+        <label>Tiêu đề<input id="lesson-title"></label>
+        <label>Trình độ<select id="lesson-level"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
+        <label>Thứ tự<input id="lesson-order" type="number" min="1" value="1"></label>
+      </div>
+      <a class="btn primary" id="lesson-download">Tải JSON bài học</a>
+      <p class="muted">Nhập file này ở trang quản trị của app (Bài học, Nhập); bài vào dưới dạng bản nháp.</p>
+      <p id="lesson-msg" class="msg" role="status"></p>
+    </div>
+  </section>
+</main>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

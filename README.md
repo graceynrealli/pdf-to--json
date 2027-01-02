@@ -14,7 +14,9 @@ What works now:
 - `export-xlsx`: a review workbook (Exercises, Options, MatchingPairs, Metadata, linked by exercise_id). Text is never written as a formula; text starting with `=`, `+`, `-` or `@` gets a leading apostrophe. A value longer than one cell can hold is rejected.
 - `export-app`: converts a dataset to lesson JSON for the IELTS practice app's admin import page (drafts only).
 
-Not built yet: structure detection for image scans, the web UI, users and roles, job progress updates.
+Web UI: open http://127.0.0.1:3000 after `pnpm cli serve` (Vietnamese, plain HTML and JavaScript in `public/`, no build step): upload, page kinds, structure editor, run a job with live progress, review and fix multiple-choice answers, export.
+
+Not built yet: structure detection for image scans, users and roles, job progress updates.
 
 ## Local server
 
