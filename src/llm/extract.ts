@@ -16,6 +16,10 @@ export type ExtractOptions = {
   language?: string;
   jobId?: string;
   now?: () => Date;
+  /** Called after each group of pages is done (for progress reporting). */
+  onProgress?: (done: number, total: number) => void;
+  /** Checked before each group; when it returns true the run stops and keeps what it has. */
+  isCancelled?: () => boolean;
 };
 
 export const DEFAULT_MODEL = "claude-sonnet-5-6";
@@ -102,10 +106,14 @@ export const extractPages = async (pages: PageInput[], complete: Complete, opts:
 export const extractDataset = async (groups: PageInput[][], complete: Complete, opts: ExtractOptions): Promise<{ dataset: Dataset; failed: { pages: number[]; issues: Issue[] }[] }> => {
   const exercises: Exercise[] = [];
   const failed: { pages: number[]; issues: Issue[] }[] = [];
+  let done = 0;
   for (const group of groups) {
+    if (opts.isCancelled?.()) break;
     const result = await extractPages(group, complete, opts);
     if (result.issues.length > 0) failed.push({ pages: group.map((p) => p.page), issues: result.issues });
     exercises.push(...result.exercises);
+    done += 1;
+    opts.onProgress?.(done, groups.length);
   }
   return { dataset: wrapDataset(exercises, opts), failed };
 };
