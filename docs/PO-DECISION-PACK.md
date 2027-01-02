@@ -185,7 +185,7 @@ Required inputs: platform name, API docs, sandbox, auth method, payload/schema, 
 
 **Recommendation:** Do not freeze endpoint or payload design before receiving target documentation. Keep API integration as a confirmed direction only; implementation remains blocked on target contract.
 
-**Status:** TBD — external dependency.
+**Status:** RESOLVED BY TARGET CHANGE (PO decision 02/01/2027) — the first integration target is the owner's own IELTS practice app: lesson JSON imported via its admin import page, as drafts. The target contract is that app's lesson schema, not an external LMS API. See [DECISIONS-2027-01-02.md](./DECISIONS-2027-01-02.md). Third-party LMS/API targets remain out of scope (DC-12 stays blocked for them).
 
 ## 4. Rights, security and operations
 
@@ -226,7 +226,7 @@ Required decisions:
 
 **Recommendation:** Define local/server topology and retention by data class before architecture freeze. Avoid assuming a database, cloud vendor or container runtime.
 
-**Status:** Direction confirmed by PO delegation: define topology and retention by data class before architecture freeze. OS, container, database/storage and retention values remain TBD.
+**Status:** Direction confirmed by PO delegation: define topology and retention by data class before architecture freeze. OS, container, database/storage and retention values remain TBD. **PO decision 02/01/2027:** local machine first, optional private server later; PDFs and extracted text stay on the local machine and out of git. Numeric retention values remain TBD.
 
 ### PD-15 — Scale, SLA and browser support (BRD Q-18; SRS Q-18/Q-21)
 
@@ -234,7 +234,7 @@ Required decisions: concurrent users, PDFs/day, max pages, processing time targe
 
 **Recommendation:** Collect a small workload profile (normal day, peak day, largest expected PDF) and derive measurable NFR targets from it. Do not publish invented SLA values.
 
-**Status:** Direction confirmed by PO delegation: derive measurable NFR/browser support from workload and support needs; actual targets remain TBD pending evidence.
+**Status:** Direction confirmed by PO delegation: derive measurable NFR/browser support from workload and support needs; actual targets remain TBD pending evidence. **PO decision 02/01/2027:** single user, a few hundred pages per run; no SLA or browser matrix needed for the first release.
 
 ### PD-16 — Job updates (SRS Q-22)
 
@@ -258,7 +258,7 @@ Options: Vietnamese only; English only; bilingual Vietnamese/English.
 
 **Recommendation:** Keep UI localization-ready; select the initial language based on the actual operator group. Do not infer UI language from the language of PDF content.
 
-**Status:** Direction confirmed by PO delegation: keep localization-ready; select initial UI language based on operator group. Initial language remains TBD.
+**Status:** Direction confirmed by PO delegation: keep localization-ready; select initial UI language based on operator group. Initial language remains TBD. **PO decision 02/01/2027:** initial UI language is Vietnamese.
 
 ### PD-18 — Design System (SRS Q-24)
 
@@ -266,7 +266,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 
 **Recommendation:** Reuse an existing company/product Design System if one exists. Otherwise propose a small admin-tool UI kit for PO/design review before visual implementation.
 
-**Status:** Direction confirmed by PO delegation: reuse an existing company/product Design System if available; otherwise prepare a small admin-tool UI kit for PO/design review. No visual system is approved yet.
+**Status:** Direction confirmed by PO delegation: reuse an existing company/product Design System if available; otherwise prepare a small admin-tool UI kit for PO/design review. No visual system is approved yet. **PO decision 02/01/2027:** reuse the IELTS app design tokens (`packages/shared/src/design-tokens.ts` in that app).
 
 ## 6. PO decision register
 
