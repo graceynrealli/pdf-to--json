@@ -214,7 +214,7 @@ Required decisions:
 
 **Recommendation:** Support text extraction first and design an OCR extension point; decide scan/OCR scope after testing representative source PDFs. Do not set numeric limits without deployment capacity and sample-document evidence.
 
-**Status:** Direction confirmed by PO delegation: support text extraction first and maintain an OCR extension point. Whether scanned PDFs/OCR languages are in MVP, numeric limits and engine choice remain TBD pending representative-PDF evaluation.
+**Status:** Direction confirmed by PO delegation: support text extraction first and maintain an OCR extension point. Whether scanned PDFs/OCR languages are in MVP, numeric limits and engine choice remain TBD pending representative-PDF evaluation. **PO decision 02/01/2027:** the tool accepts any PDF. It detects per page whether a text layer exists: pages with text use direct text extraction; image-only pages are read by a vision-capable model instead of a separate OCR engine. Evidence: a sample 290-page scanned book (no text layer, clean 400 dpi images) and its answer-key PDF (text layer, two-column layout). Numeric file/page limits and API cost estimates remain TBD until the first measured run.
 
 ### PD-14 — Deployment topology and retention (BRD Q-11/Q-17)
 
@@ -284,7 +284,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 | PD-10 | Q-23 | One format per export request initially | CONFIRMED | PO |
 | PD-11 | Q-12 | Defer contract until target API supplied | BLOCKED_EXTERNAL_INPUT | PO/Integration |
 | PD-12 | Q-16 | Evidence capture + designated distribution approval | CONFIRMED | PO |
-| PD-13 | Q-02/Q-03 | Text extraction first; OCR extension point; evaluate samples before limits/scope | TBD_EVIDENCE | PO/Tech Lead |
+| PD-13 | Q-02/Q-03 | Per-page: text layer if present, else vision model; limits TBD | CONFIRMED (approach); limits TBD | PO/Tech Lead |
 | PD-14 | Q-11/Q-17 | Decide topology and retention by data class before architecture freeze | TBD | Tech Lead/PO |
 | PD-15 | Q-18/Q-21 | Derive NFR/browser matrix from workload and support needs | TBD_EVIDENCE | PO/Tech Lead |
 | PD-16 | Q-22 | SSE with polling fallback | CONFIRMED | PO/Tech Lead |

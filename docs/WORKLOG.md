@@ -136,5 +136,5 @@ If a decision requires unavailable external evidence or a product choice not saf
 
 - PO accepted the recommendations for DC-01..DC-11, PD-12, PD-14, PD-15, PD-17 and PD-18; see `docs/DECISIONS-2027-01-02.md`.
 - PD-11 resolved by a target change: the first target is the owner's own IELTS practice app (lesson JSON via its admin import). DC-12 stays blocked for third-party LMS targets.
-- PD-13 remains open pending sample pages of the source PDF.
+- PD-13 approach confirmed: per-page text layer, else vision model; numeric limits TBD.
 - Documentation only. No code, deployment, merge or release.

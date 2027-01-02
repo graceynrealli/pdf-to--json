@@ -32,7 +32,9 @@ DC-12 stays blocked only for third-party LMS/API targets.
 - PD-17: Vietnamese UI.
 - PD-18: reuse the IELTS app design tokens.
 
+- PD-13: any PDF is accepted. Per page, use the text layer when present; otherwise a vision-capable model reads the page image (no separate OCR engine). Checked on a sample scanned book and its text-layer answer key.
+
 ## Still open
 
-- PD-13 (OCR scope, engine, limits): needs sample pages of the real book to learn whether the PDF has a text layer.
+- Numeric file/page limits and API cost estimates (PD-13), to be set after the first measured run.
 - Numeric retention values (PD-14).
