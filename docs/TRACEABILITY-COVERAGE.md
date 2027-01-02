@@ -26,14 +26,14 @@
 | REQ-04/05 | WEB-MOD-02/03 | FR-08..10 | SBR-07..08 | SCR-21/SCR-30 | AC-07..08 | REQ-04 / PD-01 [CONFIRMED] Option C; REQ-05 [PROPOSED] |
 | REQ-06 | WEB-MOD-03 | FR-11 | SBR-09 | SCR-30 | AC-08 | [CONFIRMED] four core types + extensibility direction; detailed extension behavior TBD |
 | REQ-07 | WEB-MOD-04 | FR-15/16/18 | SBR-13/15 | SCR-60/SCR-30/SCR-31 | AC-12, AC-27..28 | [CONFIRMED] direction; details proposed |
-| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [PROPOSED] |
-| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [PROPOSED] |
+| REQ-08 | WEB-MOD-04 | FR-17 | SBR-14 | SCR-31 | AC-13..14 | [CONFIRMED] both processing modes; detailed provenance/pipeline TBD |
+| REQ-09/10 | WEB-MOD-05 | FR-19..22 | SBR-16..19 | SCR-40..41 | AC-15..17, AC-29 | [CONFIRMED] internal draft review + approval gate for distribution; detailed permissions TBD |
 | REQ-11 | WEB-MOD-06 | FR-25 | SBR-22 | SCR-50..51 | AC-18 | [CONFIRMED] format |
 | REQ-12 | WEB-MOD-06 | FR-26 | SBR-23 | SCR-50..51 | AC-19 | [CONFIRMED] format |
 | REQ-13 | WEB-MOD-06 | FR-27 | SBR-24 | SCR-50..51 | AC-20 | [CONFIRMED] format |
 | REQ-14 | WEB-MOD-06 | FR-24 | SBR-21 | SCR-50 | AC-18 | [CONFIRMED] |
-| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; contract TBD |
-| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [PROPOSED] |
+| REQ-15 | WEB-MOD-07 | FR-30..32 | SBR-27..29 | SCR-61/SCR-51 | AC-22, AC-32..33 | [CONFIRMED] direction; target contract blocked on external input |
+| REQ-16 | WEB-MOD-08 | FR-35..36 | SBR-32..33 | SCR-72/SCR-50 | AC-23/AC-36 | [CONFIRMED] evidence capture + designated distribution approval; details TBD |
 | REQ-17 | WEB-MOD-08 | FR-34 | SBR-31 | SCR-71 | AC-35 | [PROPOSED] |
 
 ## 3. FR → SBR → Screen → AC coverage
@@ -56,7 +56,7 @@
 | FR-14 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Retry/cancel job | SBR-12 | SCR-31 | AC-11 | Edge |
 | FR-15 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Quản lý provider config | SBR-13 | SCR-60 | AC-12 | Security |
 | FR-16 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Chọn provider/model cho job | SBR-13 | SCR-30 | AC-27 | Validation |
-| FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Tạo/cấu trúc hóa exercise | SBR-14 | SCR-31 | AC-13, AC-14 | Happy, Edge |
+| FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Process exercise using generate_new or extract_restructure mode | SBR-14 | SCR-31 | AC-13, AC-14 | Happy, Edge; both modes confirmed, mode-specific coverage TBD |
 | FR-18 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Ghi nhận AI execution metadata | SBR-15 | SCR-31/SCR-71 | AC-28 | Edge/Audit |
 | FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema | SBR-16 | SCR-40 | AC-15 | Validation |
 | FR-20 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem danh sách exercise | SBR-17 | SCR-40 | AC-29 | Permission |
