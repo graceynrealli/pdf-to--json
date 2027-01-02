@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.10, screen specs v0.2, traceability v0.1, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.10, screen specs v0.2, traceability v0.2, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -10,9 +10,9 @@
 | Artifact | Baseline | Kết quả |
 |---|---|---|
 | BRD | v0.2, DRAFT / IN REVIEW | Đã đối chiếu PD-01..PD-18; sửa mâu thuẫn export và trạng thái exercise types |
-| SRS Web | v0.9, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
+| SRS Web | v0.10, DRAFT / IN REVIEW | Đã thể hiện các quyết định đã chốt; output contracts, RBAC chi tiết và NFR vẫn còn TBD |
 | Screen specs | v0.2, DRAFT / IN REVIEW | Đã sửa exercise selector để phản ánh đủ bốn core MVP types |
-| Traceability | v0.1, DRAFT / IN REVIEW | 17/17 REQ và 36/36 FR có mapping; chất lượng AC theo từng loại tình huống chưa đầy đủ |
+| Traceability | v0.2, DRAFT / IN REVIEW | 17/17 REQ và 36/36 FR có mapping; chất lượng AC theo từng loại tình huống chưa đầy đủ |
 | PO decision pack | v0.1, DRAFT / IN REVIEW | PD-01..PD-10, PD-12, PD-16 đã được chốt/áp dụng; PD-11 bị block; PD-13..15, PD-17..18 mới chốt hướng xử lý |
 
 ## 2. Findings register
