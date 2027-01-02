@@ -532,7 +532,7 @@ Secret lifecycle, health-check behavior, provider fallback and state colors [TBD
 
 **Multi-provider:** Hỗ trợ nhiều provider là [CONFIRMED] ở mức định hướng. Danh sách provider/model, fallback strategy, prompt editor, temperature/token parameters, chi phí và quota [TBD].
 
-**Exercise types:** multiple_choice, fill_in_the_blank, matching, word_formation là [PROPOSED] theo BRD; không phải danh sách MVP đã duyệt.
+**Exercise types:** [CONFIRMED] MVP core types: `multiple_choice`, `fill_in_the_blank`, `matching`, `word_formation`. [CONFIRMED] Product direction requires extensibility for other exercise types found in source PDFs. [TBD] Extension mechanism, custom type schema, validation rules, UI configuration, and JSON/CSV/XLSX/API mapping for additional types. Do not silently map an unknown type to one of the four core types.
 
 ### 6.5. WEB-MOD-05 — Validation, Exercise Review & Approval
 
@@ -755,7 +755,7 @@ Dictionary này là baseline sơ bộ, chưa thay thế schema chi tiết. Quy t
 |---|---|---|---|
 | ExportFormat | JSON, CSV, XLSX | System | [CONFIRMED] |
 | JobStatus | UPLOADED, EXTRACTING, EXTRACTED, STRUCTURING, READY_FOR_AI, PROCESSING, VALIDATING, NEEDS_REVIEW, APPROVED, EXPORTED, FAILED, CANCELLED, BLOCKED_RIGHTS, REJECTED | System | [PROPOSED] |
-| ExerciseType | multiple_choice, fill_in_the_blank, matching, word_formation | PO/Admin | [PROPOSED] |
+| ExerciseType | Core: multiple_choice, fill_in_the_blank, matching, word_formation; extensible for additional source-PDF types | PO/Admin | Core + extensibility direction [CONFIRMED]; extension schema TBD |
 | Difficulty | [TBD] | PO/Admin | [TBD] |
 | Provider | [TBD list] | Integration Admin | [TBD] |
 | ReviewDecision | APPROVED, REJECTED, REVISION_REQUESTED | System | [PROPOSED] |
@@ -973,7 +973,7 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | Q-02 | PDF limits | Max size, pages, concurrent uploads? | PO/Tech Lead | Open |
 | Q-03 | OCR | Scan PDF và OCR languages nào bắt buộc? | PO/Tech Lead | Open |
 | Q-04 | Structure | Rule nhận diện Unit/Section; manual correction? | PO/BA | Open |
-| Q-05 | Exercise types | Exercise types chính thức cho MVP? | PO | Open |
+| Q-05 | Exercise types | Core MVP types: multiple_choice, fill_in_the_blank, matching, word_formation; extensibility for other PDF types confirmed. Extension schema/handling TBD. | PO | Resolved — scope direction confirmed |
 | Q-06 | Generation mode | Generate new, extract/restructure existing, hay cả hai? | PO | Open |
 | Q-07 | Providers | Provider/model ban đầu? | PO/Tech Lead | Open |
 | Q-08 | AI configuration | Ai được cấu hình provider, prompt, parameters? | PO | Open |
