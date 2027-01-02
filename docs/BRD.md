@@ -421,13 +421,13 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | Q-08 | AI configuration | Admin quản lý provider/model config; quyền chỉnh prompt/parameters chi tiết TBD (PD-06). | Partially resolved; details TBD |
 | Q-09 | Review | Draft export chỉ dùng nội bộ và phải gắn nhãn; API/public distribution cần approval và rights gate (PD-04). | Resolved — CONFIRMED |
 | Q-10 | Users/RBAC | Local single-user; server deployment yêu cầu authentication/RBAC. Role matrix TBD (PD-05). | Resolved — split confirmed; details TBD |
-| Q-11 | Deployment | Define local/server topology, supported OS, container, storage and backup before architecture freeze; values TBD (PD-14). | Tech Lead | Open — TBD |
+| Q-11 | Deployment | Define local/server topology, supported OS, container, storage and backup before architecture freeze; values TBD (PD-14). | Open — TBD |
 | Q-12 | API | Target platform/API docs/sandbox/auth/payload contract chưa được cung cấp (PD-11). | Blocked — external input required |
-| Q-13 | JSON | Schema JSON đầu ra đã có sẵn hay cần thiết kế mới? | Open |
+| Q-13 | JSON | Tool sở hữu canonical exercise schema có version; field/versioning contract TBD (PD-07). | Resolved — approach confirmed; details TBD |
 | Q-14 | CSV | Normalized multi-file CSV package; JSON-in-cell fallback nếu consumer không nhận package (PD-08). Contract TBD. | Resolved — approach confirmed; details TBD |
 | Q-15 | Excel | Exercises + Options + MatchingPairs + Metadata sheets liên kết exercise_id (PD-09); columns/format TBD. | Resolved — approach confirmed; details TBD |
 | Q-16 | Rights | Uploader ghi source/basis/evidence; designated owner/reviewer duyệt distribution. Approver/evidence standard TBD (PD-12). | Resolved — workflow confirmed; details TBD |
-| Q-17 | Retention | Define retention/deletion by data class before architecture freeze; durations TBD (PD-14). | PO/Tech Lead | Open — TBD |
+| Q-17 | Retention | Define retention/deletion by data class before architecture freeze; durations TBD (PD-14). | Open — TBD |
 | Q-18 | Scale/SLA | Derive measurable NFR từ workload profile; không tự đặt SLA/limits khi chưa có dữ liệu (PD-15). | Open — evidence required |
 
 ### 8.4. Rủi ro
