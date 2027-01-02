@@ -8,9 +8,11 @@ What works now:
 - `extract`: reads pages (text layer when present, otherwise the page image, using a vision model) and writes a canonical dataset (`schemas/exercise-dataset.schema.json`). Two modes: `extract_restructure` (copy what the book prints) and `generate_new`. Needs `ANTHROPIC_API_KEY`.
 - `key` / `apply-key`: reads an answer-key PDF laid out as `101 (B)` (side-by-side columns become one sheet each), fills missing answers and flags disagreements as `needs_review`.
 - `validate`: schema check plus rules a schema cannot express (unique ids, option and blank references, answer completeness).
+- `estimate`: rough token count for a run (and a cost if you pass the current per-million prices), before spending anything.
+- `export-csv`: the normalized CSV package in one ZIP (manifest plus eleven files, as in `docs/DATA-CONTRACT.md` section 7.1), or one CSV with `--single`. Marked as a draft export.
 - `export-app`: converts a dataset to lesson JSON for the IELTS practice app's admin import page (drafts only).
 
-Not built yet: structure detection (you give page ranges), the web UI, CSV/XLSX export, users and roles, job progress updates.
+Not built yet: structure detection (you give page ranges), the web UI, XLSX export, users and roles, job progress updates.
 
 ## Usage
 
@@ -21,6 +23,8 @@ pnpm cli extract book.pdf --pages 20-25 --out work/unit1 --mode extract_restruct
 pnpm cli key answers.pdf                      # lists sheets, e.g. "sheet 1 (TEST 1): 100 answers"
 pnpm cli apply-key work/unit1/dataset.json answers.pdf --sheet 1 --out work/unit1/dataset.json
 pnpm cli validate work/unit1/dataset.json
+pnpm cli estimate book.pdf --pages 20-25 --price-in 3 --price-out 15   # use the current prices
+pnpm cli export-csv work/unit1/dataset.json --out out/unit1.zip
 pnpm cli export-app work/unit1/dataset.json --id my-unit-1 --title "Unit 1" --level B1 --order 1 --out work/unit1/lesson.json
 ```
 
