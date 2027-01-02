@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — Requirements Traceability & Coverage
 
-> **Version:** v0.1 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
+> **Version:** v0.2 · **Status:** DRAFT / IN REVIEW · **Date:** 02/01/2027  
 > **Source:** BRD v0.2, SRS Web v0.10.  
 > **Purpose:** Make BRD REQ → SRS FR → SBR → Screen → AC coverage auditable. This is documentation coverage, not test execution evidence.
 
@@ -41,41 +41,41 @@
 | FR | SRS module | Function | SRS rule | Screen | AC | AC types currently represented |
 |---|---|---|---|---|---|---|
 | FR-01 | WEB-MOD-01 — Document Intake & Management | Upload PDF | SBR-01, SBR-02 | SCR-11 | AC-01, AC-02, AC-03 | Happy, Validation, Permission |
-| FR-02 | WEB-MOD-01 — Document Intake & Management | Xem danh sách tài liệu | SBR-03 | SCR-10 | AC-04 | Happy |
-| FR-03 | WEB-MOD-01 — Document Intake & Management | Xem chi tiết tài liệu | SBR-03 | SCR-12 | AC-24 | Happy |
+| FR-02 | WEB-MOD-01 — Document Intake & Management | Xem danh sách tài liệu | SBR-03 | SCR-10 | AC-04, AC-37 | Happy |
+| FR-03 | WEB-MOD-01 — Document Intake & Management | Xem chi tiết tài liệu | SBR-03 | SCR-12 | AC-24, AC-38 | Happy |
 | FR-04 | WEB-MOD-01 — Document Intake & Management | Xóa/archieve tài liệu | SBR-04 | SCR-12 | AC-25 | Validation/Edge |
-| FR-05 | WEB-MOD-02 — PDF Extraction & Document Structuring | Trích xuất text/metadata | SBR-05 | SCR-20 | AC-05 | Happy |
-| FR-06 | WEB-MOD-02 — PDF Extraction & Document Structuring | OCR khi cần | SBR-05 | SCR-20 | AC-06 | Edge |
-| FR-07 | WEB-MOD-02 — PDF Extraction & Document Structuring | Preview nội dung trích xuất | SBR-06 | SCR-20 | AC-26 | Happy |
-| FR-08 | WEB-MOD-02 — PDF Extraction & Document Structuring | Tự động nhận diện Unit/Section candidates | SBR-07 | SCR-21 | AC-07 | Happy; workflow direction [CONFIRMED] |
-| FR-09 | WEB-MOD-02 — PDF Extraction & Document Structuring | Người dùng review/chỉnh sửa tên, thứ tự, phạm vi trang và lưu structure revision | SBR-07 | SCR-21 | AC-07 | Happy; workflow direction [CONFIRMED] |
-| FR-10 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Chọn phạm vi xử lý | SBR-08 | SCR-30 | AC-08 | Validation |
-| FR-11 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Cấu hình bài tập; core types + extensibility for other source-PDF types | SBR-09 | SCR-30 | AC-08 | Validation; scope direction [CONFIRMED], extension details TBD |
-| FR-12 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Khởi chạy processing job | SBR-10 | SCR-30 | AC-09 | Permission |
-| FR-13 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Theo dõi job | SBR-11 | SCR-31 | AC-10 | Happy |
-| FR-14 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Retry/cancel job | SBR-12 | SCR-31 | AC-11 | Edge |
-| FR-15 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Quản lý provider config | SBR-13 | SCR-60 | AC-12 | Security |
-| FR-16 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Chọn provider/model cho job | SBR-13 | SCR-30 | AC-27 | Validation |
-| FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Process exercise using generate_new or extract_restructure mode | SBR-14 | SCR-31 | AC-13, AC-14 | Happy, Edge; both modes confirmed, mode-specific coverage TBD |
-| FR-18 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Ghi nhận AI execution metadata | SBR-15 | SCR-31/SCR-71 | AC-28 | Edge/Audit |
-| FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema | SBR-16 | SCR-40 | AC-15 | Validation |
+| FR-05 | WEB-MOD-02 — PDF Extraction & Document Structuring | Trích xuất text/metadata | SBR-05 | SCR-20 | AC-05, AC-39 | Happy |
+| FR-06 | WEB-MOD-02 — PDF Extraction & Document Structuring | OCR khi cần | SBR-05 | SCR-20 | AC-06, AC-40 | Edge |
+| FR-07 | WEB-MOD-02 — PDF Extraction & Document Structuring | Preview nội dung trích xuất | SBR-06 | SCR-20 | AC-26, AC-41 | Happy |
+| FR-08 | WEB-MOD-02 — PDF Extraction & Document Structuring | Tự động nhận diện Unit/Section candidates | SBR-07 | SCR-21 | AC-07, AC-42 | Happy; workflow direction [CONFIRMED] |
+| FR-09 | WEB-MOD-02 — PDF Extraction & Document Structuring | Người dùng review/chỉnh sửa tên, thứ tự, phạm vi trang và lưu structure revision | SBR-07 | SCR-21 | AC-07, AC-43..44 | Happy; workflow direction [CONFIRMED] |
+| FR-10 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Chọn phạm vi xử lý | SBR-08 | SCR-30 | AC-08, AC-45 | Validation |
+| FR-11 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Cấu hình bài tập; core types + extensibility for other source-PDF types | SBR-09 | SCR-30 | AC-08, AC-46..47 | Validation; scope direction [CONFIRMED], extension details TBD |
+| FR-12 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Khởi chạy processing job | SBR-10 | SCR-30 | AC-09, AC-48 | Permission |
+| FR-13 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Theo dõi job | SBR-11 | SCR-31 | AC-10, AC-49 | Happy |
+| FR-14 | WEB-MOD-03 — Processing Configuration & Job Orchestration | Retry/cancel job | SBR-12 | SCR-31 | AC-11, AC-50 | Edge |
+| FR-15 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Quản lý provider config | SBR-13 | SCR-60 | AC-12, AC-51 | Security |
+| FR-16 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Chọn provider/model cho job | SBR-13 | SCR-30 | AC-27, AC-52 | Validation |
+| FR-17 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Process exercise using generate_new or extract_restructure mode | SBR-14 | SCR-31 | AC-13, AC-14, AC-53 | Happy, Edge; both modes confirmed, mode-specific coverage TBD |
+| FR-18 | WEB-MOD-04 — AI Provider Management & Exercise Generation | Ghi nhận AI execution metadata | SBR-15 | SCR-31/SCR-71 | AC-28, AC-54 | Edge/Audit |
+| FR-19 | WEB-MOD-05 — Validation, Exercise Review & Approval | Validate canonical schema | SBR-16 | SCR-40 | AC-15, AC-55 | Validation |
 | FR-20 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem danh sách exercise | SBR-17 | SCR-40 | AC-29 | Permission |
-| FR-21 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem/chỉnh sửa exercise | SBR-18 | SCR-41 | AC-16 | Permission |
-| FR-22 | WEB-MOD-05 — Validation, Exercise Review & Approval | Approve/reject/request changes | SBR-19 | SCR-41 | AC-17 | Happy |
-| FR-23 | WEB-MOD-06 — Multi-format Export | Chọn dataset/Unit cần export | SBR-20 | SCR-50 | AC-30 | Validation |
-| FR-24 | WEB-MOD-06 — Multi-format Export | Chọn định dạng export | SBR-21 | SCR-50 | AC-18 | Happy |
-| FR-25 | WEB-MOD-06 — Multi-format Export | Tạo JSON | SBR-22 | SCR-50 | AC-18 | Happy |
+| FR-21 | WEB-MOD-05 — Validation, Exercise Review & Approval | Xem/chỉnh sửa exercise | SBR-18 | SCR-41 | AC-16, AC-56 | Permission |
+| FR-22 | WEB-MOD-05 — Validation, Exercise Review & Approval | Approve/reject/request changes | SBR-19 | SCR-41 | AC-17, AC-57 | Happy |
+| FR-23 | WEB-MOD-06 — Multi-format Export | Chọn dataset/Unit cần export | SBR-20 | SCR-50 | AC-30, AC-58 | Validation |
+| FR-24 | WEB-MOD-06 — Multi-format Export | Chọn định dạng export | SBR-21 | SCR-50 | AC-18, AC-59 | Happy |
+| FR-25 | WEB-MOD-06 — Multi-format Export | Tạo JSON | SBR-22 | SCR-50 | AC-18, AC-60 | Happy |
 | FR-26 | WEB-MOD-06 — Multi-format Export | Tạo CSV | SBR-23 | SCR-50 | AC-19 | Edge |
-| FR-27 | WEB-MOD-06 — Multi-format Export | Tạo Excel XLSX | SBR-24 | SCR-50 | AC-20 | Happy |
-| FR-28 | WEB-MOD-06 — Multi-format Export | Download export artifact | SBR-25 | SCR-51 | AC-21 | Permission |
-| FR-29 | WEB-MOD-06 — Multi-format Export | Xem lịch sử export | SBR-26 | SCR-51 | AC-31 | Happy |
-| FR-30 | WEB-MOD-07 — API Integration | Cấu hình hệ thống đích | SBR-27 | SCR-61 | AC-32 | Security |
-| FR-31 | WEB-MOD-07 — API Integration | Gửi dataset qua API | SBR-28 | SCR-51 | AC-22 | Integration |
-| FR-32 | WEB-MOD-07 — API Integration | Theo dõi delivery result | SBR-29 | SCR-51 | AC-33 | Integration/Edge |
-| FR-33 | WEB-MOD-08 — User, History & Rights Administration | Quản lý user/role | SBR-30 | SCR-70 | AC-34 | Permission |
-| FR-34 | WEB-MOD-08 — User, History & Rights Administration | Xem processing history | SBR-31 | SCR-71 | AC-35 | Permission/Audit |
-| FR-35 | WEB-MOD-08 — User, History & Rights Administration | Ghi nhận rights/usage basis | SBR-32 | SCR-72 | AC-36 | Validation/Rights |
-| FR-36 | WEB-MOD-08 — User, History & Rights Administration | Kiểm tra rights trước distribution | SBR-33 | SCR-50/SCR-61 | AC-23 | Rights |
+| FR-27 | WEB-MOD-06 — Multi-format Export | Tạo Excel XLSX | SBR-24 | SCR-50 | AC-20, AC-61 | Happy |
+| FR-28 | WEB-MOD-06 — Multi-format Export | Download export artifact | SBR-25 | SCR-51 | AC-21, AC-62 | Permission |
+| FR-29 | WEB-MOD-06 — Multi-format Export | Xem lịch sử export | SBR-26 | SCR-51 | AC-31, AC-63 | Happy |
+| FR-30 | WEB-MOD-07 — API Integration | Cấu hình hệ thống đích | SBR-27 | SCR-61 | AC-32, AC-64 | Security |
+| FR-31 | WEB-MOD-07 — API Integration | Gửi dataset qua API | SBR-28 | SCR-51 | AC-22, AC-65 | Integration |
+| FR-32 | WEB-MOD-07 — API Integration | Theo dõi delivery result | SBR-29 | SCR-51 | AC-33, AC-66 | Integration/Edge |
+| FR-33 | WEB-MOD-08 — User, History & Rights Administration | Quản lý user/role | SBR-30 | SCR-70 | AC-34, AC-67 | Permission |
+| FR-34 | WEB-MOD-08 — User, History & Rights Administration | Xem processing history | SBR-31 | SCR-71 | AC-35, AC-68 | Permission/Audit |
+| FR-35 | WEB-MOD-08 — User, History & Rights Administration | Ghi nhận rights/usage basis | SBR-32 | SCR-72 | AC-36, AC-69 | Validation/Rights |
+| FR-36 | WEB-MOD-08 — User, History & Rights Administration | Kiểm tra rights trước distribution | SBR-33 | SCR-50/SCR-61 | AC-23, AC-70 | Rights |
 
 ## 4. Remaining test-coverage gaps
 
