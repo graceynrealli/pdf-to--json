@@ -1,7 +1,7 @@
 # PDF-to-Learning Tool — Requirements Baseline Audit
 
 > **Ngày kiểm tra:** 02/01/2027  
-> **Phạm vi:** BRD v0.2, SRS Web v0.9, screen specs v0.2, traceability v0.1, PO decision pack trên nhánh `main`.  
+> **Phạm vi:** BRD v0.2, SRS Web v0.10, screen specs v0.2, traceability v0.1, PO decision pack trên nhánh `main`.  
 > **Trạng thái:** DOCUMENTATION AUDIT — IN PROGRESS  
 > **Giới hạn:** Chỉ rà soát/cập nhật tài liệu. Không thay đổi source code, database, API implementation, deployment hoặc release.
 
@@ -28,7 +28,7 @@
 | AUD-007 | Medium | Local/server auth và RBAC chưa được quyết định | PD-05 chốt local single-user không bắt buộc login; server cần authentication/RBAC. Role matrix TBD | FIXED — deployment split; details TBD |
 | AUD-008 | Medium | Output contract chưa đủ chi tiết để nghiệm thu/implement | PD-07..09 chốt canonical schema, CSV strategy, XLSX sheets; fields/columns/versioning/edge behavior TBD. PD-11 API contract blocked | PARTIALLY RESOLVED |
 | AUD-009 | Medium | NFR chưa có target đo lường | PD-13..15 chốt hướng thu thập evidence; file/page limits, OCR scope, topology, retention, workload/SLA/browser matrix chưa có dữ liệu | OPEN — evidence required |
-| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | 36/36 FR có ít nhất một AC nhưng nhiều FR thiếu negative/permission/recovery coverage; AC chưa được execute | OPEN |
+| AUD-010 | Medium | AC coverage theo Happy/Validation/Permission/Edge/Retry chưa đủ | AC-01..70 expanded; scenario applicability matrix added. Policy/API/OCR dependencies remain; ACs not executed | PARTIALLY REMEDIATED — dependencies open |
 | AUD-011 | High | BRD BR-xx và SRS rule IDs từng trùng namespace | SRS detailed rules dùng SBR-xx; BR-xx dành cho BRD | FIXED |
 | AUD-012 | High | Sitemap, Screen Registry, module detail và crosswalk từng không đồng nhất | Chuẩn hóa 8 WEB-MOD và crosswalk với BRD | FIXED |
 | AUD-013 | High | BRD BR-08 và Appendix A mâu thuẫn PD-10 | BR-08/Appendix A được sửa: đúng một format mỗi export request trong initial scope | FIXED IN THIS PASS |
@@ -71,7 +71,7 @@
 
 ## 5. Next documentation work
 
-1. Expand the AC matrix so each applicable FR has positive, validation, permission, edge and retry/recovery cases.
+1. Resolve remaining AC TBD dependencies (RBAC, rights policy, OCR, artifact retention and LMS contract); refine and execute tests only after approval and implementation.
 2. Review the full BRD ↔ SRS ↔ Screen Specs ↔ Traceability chain for status, ID, rule and screen ownership consistency.
 3. Specify canonical exercise schema and JSON/CSV/XLSX contracts at a reviewable level without inventing LMS-specific fields.
 4. Close evidence-dependent questions for OCR, deployment/retention and measurable NFRs when representative inputs are available.
@@ -83,3 +83,12 @@
 - SRS: DRAFT / IN REVIEW — NOT PO APPROVED.
 - Documentation audit: IN PROGRESS.
 - Implementation authorization: NOT GRANTED. No code, DB, API implementation, deployment, merge or release is authorized by these documentation updates.
+
+
+## 7. AC Coverage Review — 2027-01-02
+
+- Reviewed FR-01..FR-36 against Happy, Validation, Permission, Edge/Integrity, Rights and Retry/Recovery applicability.
+- Expanded SRS acceptance criteria from AC-01..AC-36 to AC-01..AC-70.
+- Added criteria for resource-scope authorization, parser/extraction edge cases, structure revision integrity, processing configuration/job references, provider metadata, review authorization, export format restrictions, internal draft labeling, XLSX confirmed sheet structure, artifact lifecycle guardrails, integration contract blocking and rights distribution gate.
+- ACs remain [PROPOSED] unless explicitly tied to an already confirmed decision. AC-40 and AC-64 remain [TBD]; policy-dependent areas are called out rather than invented.
+- No AC has been executed. This is documentation coverage only, not QA sign-off.
