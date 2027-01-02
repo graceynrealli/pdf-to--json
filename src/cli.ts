@@ -1,6 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
+import { estimateRun } from "./estimate.js";
+import { buildCsvPackage, buildSingleCsv } from "./export/csv.js";
 import { toAppLesson, type AdapterOptions } from "./adapter/to-app-lesson.js";
 import { validateDataset } from "./contract/validate.js";
 import type { Dataset, ProcessingMode } from "./contract/types.js";
@@ -11,10 +13,12 @@ import { inspectPages, pageCount, pageText, parsePageRange, renderPageJpeg } fro
 
 const USAGE = `Usage:
   pdf-to-json inspect <pdf> [--pages 1-20]
+  pdf-to-json estimate <pdf> --pages 20-25 [--group 1] [--price-in USD_PER_M --price-out USD_PER_M]
   pdf-to-json extract <pdf> --pages 20-25 --out <dir> [--mode extract_restructure|generate_new] [--group 1] [--doc-id ID]
   pdf-to-json key <key.pdf> [--pages 1-4]                 list the answer sheets found (question count per sheet)
   pdf-to-json apply-key <dataset.json> <key.pdf> --sheet N --out <dataset.json>
   pdf-to-json validate <dataset.json>
+  pdf-to-json export-csv <dataset.json> --out <file.zip>  [--single]   (--single writes one CSV instead of a ZIP package)
   pdf-to-json export-app <dataset.json> --id <lesson-id> --title <text> --level B1 --order 1 --out <lesson.json>
 
 Keep the PDFs and every output directory outside git (they are in .gitignore).`;
@@ -42,6 +46,26 @@ const inspect = (pdf: string, spec: string | undefined): void => {
   console.log(`${infos.length} page(s): ${text} with a text layer, ${infos.length - text} image-only.`);
   for (const p of infos.slice(0, 40)) console.log(`  page ${p.page}: ${p.kind} (${p.chars} characters)`);
   if (infos.length > 40) console.log(`  ... ${infos.length - 40} more`);
+};
+
+const estimate = (pdf: string, values: { pages?: string; group?: string; "price-in"?: string; "price-out"?: string }): void => {
+  const range = pagesOf(pdf, values.pages);
+  const infos = inspectPages(pdf, range[0], range[range.length - 1]).filter((p) => range.includes(p.page));
+  const prices = values["price-in"] && values["price-out"] ? { inputPerMillion: Number(values["price-in"]), outputPerMillion: Number(values["price-out"]) } : undefined;
+  const e = estimateRun(infos, Math.max(1, Number(values.group ?? 1)), prices);
+  console.log(`${e.pages} page(s): ${e.textPages} text, ${e.imagePages} image; ${e.calls} model call(s).`);
+  console.log(`About ${e.inputTokens} input and ${e.outputTokens} output tokens (rough; see src/estimate.ts for the assumptions).`);
+  console.log(e.costUsd === undefined ? "Pass --price-in and --price-out (USD per million tokens, from the current price list) to get a cost." : `About ${e.costUsd.toFixed(2)} USD at those prices.`);
+};
+
+const exportCsv = (file: string, values: { out?: string; single?: boolean }): void => {
+  if (!values.out) return fail(USAGE);
+  const dataset = readJson<Dataset>(file);
+  const issues = validateDataset(dataset);
+  if (issues.length > 0) return fail(`Dataset is invalid (${issues.length} issue(s)); run validate first.`);
+  mkdirSync(dirname(values.out), { recursive: true });
+  writeFileSync(values.out, values.single ? buildSingleCsv(dataset) : buildCsvPackage(dataset));
+  console.log(`Wrote ${values.out} (${dataset.exercises.length} exercise(s)). Draft export for internal review.`);
 };
 
 const extract = async (pdf: string, values: { pages?: string; out?: string; mode?: string; group?: string; "doc-id"?: string }): Promise<void> => {
@@ -109,10 +133,12 @@ const exportApp = (file: string, values: { id?: string; title?: string; level?: 
 const main = async (): Promise<void> => {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
-    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" } },
+    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" }, "price-in": { type: "string" }, "price-out": { type: "string" }, single: { type: "boolean" } },
   });
   const [command, first, second] = positionals;
   if (command === "inspect" && first) return inspect(first, values.pages);
+  if (command === "estimate" && first) return estimate(first, values);
+  if (command === "export-csv" && first) return exportCsv(first, values);
   if (command === "extract" && first) return extract(first, values);
   if (command === "key" && first) return key(first, values.pages);
   if (command === "apply-key" && first && second) return applyKey(first, second, values);
