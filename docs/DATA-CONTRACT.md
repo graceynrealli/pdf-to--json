@@ -146,6 +146,7 @@ One export request creates one logical package. Candidate files and grain:
 | `exercises.csv` | One row per exercise | dataset_id, exercise_id, unit_id, type, question_text, instructions, explanation, language, difficulty, provenance_origin |
 | `exercise_options.csv` | One row per option | exercise_id, option_id, position, text, is_correct (nullable when answer is not provided or needs review) |
 | `exercise_content.csv` | One row per exercise | exercise_id, content_json; lossless JSON payload for every core/extension type, including `fill_in_the_blank.text_template` |
+| `exercise_blanks.csv` | One row per blank | exercise_id, blank_id, position |
 | `exercise_matching_items.csv` | One row per matching item | exercise_id, side (`left`/`right`), item_id, position, text |
 | `matching_pairs.csv` | One row per answer pair | exercise_id, left_item_id, right_item_id |
 | `word_formation_items.csv` | One row per item | exercise_id, item_id, position, base_word, sentence_template |
