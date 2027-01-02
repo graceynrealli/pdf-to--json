@@ -971,8 +971,8 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | ID | Hạng mục | Câu hỏi / Giả định | Owner | Status |
 |---|---|---|---|---|
 | Q-01 | Platform | Web application hay CLI/desktop? | PO | **Closed** — Web [CONFIRMED] |
-| Q-02 | PDF limits | Max size, pages, concurrent uploads? | PO/Tech Lead | Open |
-| Q-03 | OCR | Scan PDF và OCR languages nào bắt buộc? | PO/Tech Lead | Open |
+| Q-02 | PDF limits | Text extraction first; numeric file/page/concurrency limits TBD pending sample PDFs and deployment capacity (PD-13). | PO/Tech Lead | Partially resolved; limits TBD |
+| Q-03 | OCR | OCR extension point; scanned-PDF MVP scope, languages, engine and confidence policy TBD pending representative-PDF evaluation (PD-13). | PO/Tech Lead | Partially resolved; scope TBD |
 | Q-04 | Structure | Rule nhận diện Unit/Section; manual correction? | PO/BA | Open |
 | Q-05 | Exercise types | Core MVP types: multiple_choice, fill_in_the_blank, matching, word_formation; extensibility for other PDF types confirmed. Extension schema/handling TBD. | PO | Resolved — scope direction confirmed |
 | Q-06 | Generation mode | Hỗ trợ cả generate_new và extract_restructure; chọn một mode cho từng processing job. Provenance, mode-specific prompt/validation và xử lý PDF chứa cả hai dạng TBD (PD-03). | PO | Resolved — scope confirmed; details TBD |
@@ -980,20 +980,20 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | Q-08 | AI configuration | Provider/model config do admin quản lý; quyền prompt/parameters chi tiết TBD (PD-06). | PO | Partially resolved; details TBD |
 | Q-09 | Approval | Draft export nội bộ có label; API/public distribution cần approval + rights gate (PD-04). | PO | Resolved — CONFIRMED policy direction |
 | Q-10 | User model | Local single-user; server authentication/RBAC; detailed role matrix TBD (PD-05). | PO | Resolved — split confirmed; details TBD |
-| Q-11 | Deployment | OS, Docker, DB, storage, local topology? | Tech Lead | Open |
+| Q-11 | Deployment | Define local/server topology, supported OS, container, storage and backup before architecture freeze; values TBD (PD-14). | Tech Lead | Open — TBD |
 | Q-12 | LMS API | Target platform/API docs/sandbox/auth/payload chưa được cung cấp (PD-11). | PO/Integration owner | Blocked — external input required |
 | Q-13 | JSON schema | Tool-owned versioned canonical schema; fields/versioning policy TBD (PD-07). | PO/Tech Lead | Resolved — approach confirmed; details TBD |
 | Q-14 | CSV mapping | Normalized multi-file package; JSON-in-cell fallback if package unsupported (PD-08). Column contract TBD. | PO/BA | Resolved — approach confirmed; details TBD |
 | Q-15 | XLSX layout | Exercises + Options + MatchingPairs + Metadata sheets linked by exercise_id (PD-09); columns/format TBD. | PO/BA | Resolved — approach confirmed; details TBD |
 | Q-16 | Rights | Ai xác nhận quyền và evidence nào hợp lệ? | PO/Legal | Open |
-| Q-17 | Retention | Retention và deletion policy cho từng entity/artifact? | PO/Tech Lead | Open |
-| Q-18 | Scale/SLA | Volume, concurrency, processing time, RPO/RTO? | PO/Tech Lead | Open |
+| Q-17 | Retention | Define retention/deletion by data class before architecture freeze; durations TBD (PD-14). | PO/Tech Lead | Open — TBD |
+| Q-18 | Scale/SLA | Derive measurable NFR from workload profile; actual targets TBD pending evidence (PD-15). | PO/Tech Lead | Open — evidence required |
 | Q-19 | Authentication | Login, SSO, local single-user mode? | PO | Open |
-| Q-20 | UI language | Ngôn ngữ UI và content locale? | PO | Open |
-| Q-21 | Browser | Browser/version support matrix? | PO/Tech Lead | Open |
+| Q-20 | UI language | Keep localization-ready; select initial UI language based on operator group, not PDF content language (PD-17). | PO | Direction confirmed; initial language TBD |
+| Q-21 | Browser | Derive supported browser/version matrix from operator environment and support needs (PD-15). | PO/Tech Lead | Open — evidence required |
 | Q-22 | Job updates | SSE với polling fallback (PD-16); feasibility/reconnect behavior TBD. | Tech Lead | Resolved — approach confirmed; details TBD |
 | Q-23 | Export policy | Một format cho mỗi export request trong initial scope (PD-10). | PO | Resolved — CONFIRMED |
-| Q-24 | Design System | Có Figma/brand guideline/UI library không? | PO/Designer | Open |
+| Q-24 | Design System | Reuse existing product/company Design System if available; otherwise propose small admin UI kit for review. No design system approved yet (PD-18). | PO/Designer | Direction confirmed; design approval TBD |
 
 ### 13.3. Decision Log
 
