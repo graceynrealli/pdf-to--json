@@ -455,6 +455,15 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | DEC-07 | Canonical dataset dùng chung cho các exporter; chi tiết schema và mapping vẫn cần đặc tả | [PROPOSED] |
 | DEC-08 | AI output cần được validation và human review trước khi được xem là nội dung đã duyệt | [PROPOSED] |
 | DEC-09 | Giao diện sản phẩm là Web Application; không suy ra có native mobile/desktop client | [CONFIRMED] |
+| DEC-10 | Hỗ trợ generate_new và extract_restructure như hai processing mode riêng, chọn theo từng job | [CONFIRMED] |
+| DEC-11 | Draft export chỉ dùng nội bộ; API/public distribution cần approval và rights gate | [CONFIRMED] |
+| DEC-12 | Local single-user; server deployment cần authentication/RBAC | [CONFIRMED] |
+| DEC-13 | Provider/model config do admin quản lý tập trung; editor chỉ chọn cấu hình enabled | [CONFIRMED] |
+| DEC-14 | Tool sở hữu versioned canonical exercise schema; JSON/CSV/XLSX contract chi tiết TBD | [CONFIRMED] approach |
+| DEC-15 | CSV normalized package với JSON-in-cell fallback; XLSX nhiều sheet liên kết exercise_id | [CONFIRMED] approach |
+| DEC-16 | Một format cho mỗi export request trong initial scope | [CONFIRMED] |
+| DEC-17 | Rights evidence do uploader ghi nhận; designated owner/reviewer duyệt distribution | [CONFIRMED] workflow |
+| DEC-18 | Job progress dùng SSE với polling fallback | [CONFIRMED] approach |
 
 ---
 
