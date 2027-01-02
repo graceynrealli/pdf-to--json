@@ -1,14 +1,14 @@
 # PDF-to-Learning Tool — Data Contract Review
 
 > **Version:** 0.2 · **Date:** 02/01/2027  
-> **Review scope:** Data Contract v0.1, candidate JSON Schema v1.0.0, synthetic example v1.0.0, SRS Web v0.11 and PD-07..PD-10.  
+> **Review scope:** Data Contract v0.3, candidate JSON Schema v1.0.0, synthetic example v1.0.0, SRS Web v0.14, Test Vectors v0.2 and PD-07..PD-10.  
 > **Status:** DOCUMENTATION REVIEW — PARTIAL VALIDATION EXECUTED; CONTRACT REMAINS PROPOSED.
 
 ## 1. Executive result
 
 The canonical envelope and four core exercise shapes are a workable review baseline, but the first CSV package draft had a lossless-round-trip gap: it did not carry the fill-in-the-blank text template and did not provide a generic preservation path for extension payloads. The contract has been amended in v0.2 by adding lossless JSON payload columns to the normalized package.
 
-The synthetic example parses as JSON and contains five exercises with five unique exercise IDs. A targeted semantic check of the supplied example found no broken exercise-local answer references or missing fill-in-the-blank placeholders. This is not formal JSON Schema validation, not a full semantic validator, and not a runtime exporter round-trip test.
+The synthetic example contains five exercises with five unique exercise IDs and passes formal Draft 2020-12 validation using Python `jsonschema` 4.26.0 with `FormatChecker` enabled. Targeted semantic vectors were also executed, with schema-only and semantic-only outcomes recorded separately. This is not a full semantic validator or a runtime exporter round-trip test.
 
 ## 2. Findings
 
@@ -34,9 +34,9 @@ The synthetic example parses as JSON and contains five exercises with five uniqu
 | Fill-in-the-blank placeholder declarations | PASS | Example records only |
 | Matching pair endpoint references | PASS | Example records only |
 | Word-formation answer item references | PASS | Example records only |
-| Formal JSON Schema 2020-12 validation | NOT RUN | No formal validator result is claimed |
-| Negative schema test vectors | NOT RUN | To be performed when validator/toolchain is selected |
-| CSV/XLSX export round-trip | NOT RUN | No exporter implementation exists |
+| Formal JSON Schema 2020-12 validation | PASS | Python `jsonschema` 4.26.0; Draft 2020-12; format assertion enabled |
+| Negative schema vectors DV-N01..N03 and DV-N11 | PASS — rejected | Required field, type pattern, required MC options and malformed date-time rejected |
+| Targeted semantic vectors DV-N04..N10 | PASS — targeted harness rejected mutations | Not a complete/committed product semantic validator |
 | Academic correctness / rights clearance | NOT ASSESSED | Outside structural example checks |
 
 ## 4. Contract review conclusions
@@ -64,11 +64,11 @@ The synthetic example parses as JSON and contains five exercises with five uniqu
 
 ## 6. Validation test design
 
-`docs/DATA-CONTRACT-TEST-VECTORS.md` v0.1 defines positive/negative schema and semantic vectors plus future CSV/XLSX round-trip cases. All formal schema, negative semantic and export round-trip vectors remain NOT RUN; the document is a test plan, not execution evidence.
+`docs/DATA-CONTRACT-TEST-VECTORS.md` v0.2 records execution of DV-P01..P04 and DV-N01..N11. DV-X01..X05 remain NOT RUN because no exporter exists. The one-off semantic harness is partial and is not a product validator.
 
 ## 7. Governance
 
-This review is documentation-only. It does not approve BRD/SRS/Data Contract, authorize implementation, or claim runtime test coverage. The next technical validation step is to select/use a Draft 2020-12 validator and execute positive and negative test vectors against the schema, then add actual CSV/XLSX round-trip tests only after exporter implementation is separately authorized.
+This review is documentation-only. It does not approve BRD/SRS/Data Contract or authorize implementation. Structural schema validation and a limited semantic test harness have run; product semantic validation and CSV/XLSX round-trip tests have not. No runtime product behavior is claimed.
 
 ## 8. Formal schema and targeted semantic validation — 2027-01-02
 
