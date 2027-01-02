@@ -229,7 +229,7 @@ flowchart TD
 | REQ-03 | MOD-02 | Hệ thống trích xuất nội dung văn bản từ PDF và hỗ trợ OCR khi cần | Must | [PROPOSED] |
 | REQ-04 | MOD-03 | Hệ thống tự động nhận diện Unit/Section candidates và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang | Must | [CONFIRMED] workflow direction; detection details TBD |
 | REQ-05 | MOD-04 | Người dùng có thể chọn phạm vi xử lý toàn tài liệu hoặc phần/Unit được chọn | Must | [PROPOSED] |
-| REQ-06 | MOD-04 | Người dùng có thể cấu hình ngôn ngữ, loại bài tập, số lượng và độ khó | Must | [PROPOSED] |
+| REQ-06 | MOD-04 | Người dùng có thể cấu hình ngôn ngữ, loại bài tập, số lượng và độ khó; MVP hỗ trợ multiple choice, fill in the blank, matching, word formation và cho phép mở rộng để xử lý loại bài tập khác xuất hiện trong PDF nguồn | Must | [CONFIRMED] core types and extensibility direction; additional-type schema/handling TBD |
 | REQ-07 | MOD-05 | Hệ thống hỗ trợ cấu hình và sử dụng nhiều AI provider thay vì phụ thuộc một nhà cung cấp | Must | [CONFIRMED] |
 | REQ-08 | MOD-06 | Hệ thống hỗ trợ tạo hoặc cấu trúc hóa dữ liệu bài tập từ nội dung nguồn | Must | [PROPOSED] |
 | REQ-09 | MOD-07 | Hệ thống kiểm tra cấu trúc dữ liệu đầu ra trước khi cho phép phê duyệt | Must | [PROPOSED] |
@@ -415,7 +415,7 @@ Mốc thời gian, ngân sách và nhân sự: [TBD].
 | Q-02 | PDF | Kích thước tối đa, số trang tối đa và các loại PDF cần hỗ trợ? | Open |
 | Q-03 | OCR | Có bắt buộc hỗ trợ PDF scan, ngôn ngữ OCR nào? | Open |
 | Q-04 | Cấu trúc | Tự động nhận diện Unit/Section và cho phép người dùng kiểm tra/chỉnh sửa tên, thứ tự, phạm vi trang (PD-01, Option C) | Resolved — CONFIRMED |
-| Q-05 | Exercise types | Danh sách loại bài tập chính thức cho MVP? | Open |
+| Q-05 | Exercise types | MVP gồm multiple choice, fill in the blank, matching, word formation; có khả năng mở rộng để hỗ trợ loại khác xuất hiện trong PDF. Cơ chế/schema cho loại bổ sung TBD (PD-02) | Resolved — CONFIRMED (scope direction) |
 | Q-06 | Nội dung | Công cụ tạo câu hỏi mới dựa trên kiến thức hay trích xuất/tái cấu trúc câu hỏi sẵn có, hay hỗ trợ cả hai? | Open |
 | Q-07 | AI providers | Danh sách provider/model cần hỗ trợ đầu tiên? | Open |
 | Q-08 | AI configuration | Ai được cấu hình provider, prompt và tham số model? | Open |
