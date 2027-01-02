@@ -938,7 +938,9 @@ Các AC sau là draft để làm rõ testable behavior; chưa phải tiêu chí 
 | AC-16 | FR-21 | Permission | User không có quyền edit exercise | Save edit | Server từ chối và dữ liệu không đổi | [PROPOSED] |
 | AC-17 | FR-22 | Happy | Reviewer có quyền, revision ở trạng thái chờ review | Approve | Review record ghi actor/time/revision | [PROPOSED] |
 | AC-18 | FR-24/25 | Happy | Dataset được chọn và JSON là format được hỗ trợ | Export JSON | JSON artifact được tạo theo schema version đã duyệt | [PROPOSED] |
-| AC-19, AC-72..73 | FR-26 | Edge | Dataset có nested/multi-answer fields chưa có mapping CSV | Export CSV | Hệ thống không âm thầm làm mất dữ liệu; báo mapping chưa hỗ trợ | [PROPOSED] |
+| AC-19 | FR-26 | Edge | Dataset có nested/multi-answer fields chưa có mapping CSV được duyệt | Export CSV | Hệ thống không âm thầm làm mất dữ liệu; báo mapping chưa hỗ trợ | [PROPOSED] |
+| AC-72 | FR-26 | CSV package | Dataset chứa exercises thuộc cả bốn core types | Export normalized CSV package | Manifest và các file liên quan bảo toàn exercise, type-specific content, answer-key status và source refs | [PROPOSED] |
+| AC-73 | FR-26 | CSV fallback | Consumer không nhận được multi-file package | Export single CSV fallback | Complex content, answer key, source refs và metadata được serialize thành JSON string hợp lệ trong các cột đã định nghĩa | [PROPOSED] |
 | AC-20 | FR-27 | Happy | Dataset hợp lệ và workbook layout đã được duyệt | Export XLSX | Workbook được tạo theo layout đã duyệt | [PROPOSED] |
 | AC-21 | FR-28 | Permission | User không có quyền tải artifact | Download | Server từ chối | [PROPOSED] |
 | AC-22 | FR-31 | Integration | Target API contract và credentials đã cấu hình | Send dataset | Request theo contract; kết quả được lưu | [TBD] |
