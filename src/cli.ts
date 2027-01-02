@@ -1,0 +1,124 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { parseArgs } from "node:util";
+import { toAppLesson, type AdapterOptions } from "./adapter/to-app-lesson.js";
+import { validateDataset } from "./contract/validate.js";
+import type { Dataset, ProcessingMode } from "./contract/types.js";
+import { applyAnswerKey } from "./key/apply-answer-key.js";
+import { parseAnswerKeyPages } from "./key/parse-answer-key.js";
+import { anthropicComplete, DEFAULT_MODEL, extractDataset, type PageInput } from "./llm/extract.js";
+import { inspectPages, pageCount, pageText, parsePageRange, renderPageJpeg } from "./pdf/pages.js";
+
+const USAGE = `Usage:
+  pdf-to-json inspect <pdf> [--pages 1-20]
+  pdf-to-json extract <pdf> --pages 20-25 --out <dir> [--mode extract_restructure|generate_new] [--group 1] [--doc-id ID]
+  pdf-to-json key <key.pdf> [--pages 1-4]                 list the answer sheets found (question count per sheet)
+  pdf-to-json apply-key <dataset.json> <key.pdf> --sheet N --out <dataset.json>
+  pdf-to-json validate <dataset.json>
+  pdf-to-json export-app <dataset.json> --id <lesson-id> --title <text> --level B1 --order 1 --out <lesson.json>
+
+Keep the PDFs and every output directory outside git (they are in .gitignore).`;
+
+const fail = (message: string): never => {
+  console.error(message);
+  process.exit(1);
+};
+
+const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, "utf8")) as T;
+
+const writeJson = (file: string, value: unknown): void => {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+};
+
+const pagesOf = (pdf: string, spec: string | undefined): number[] => (spec ? parsePageRange(spec) : Array.from({ length: pageCount(pdf) }, (_v, i) => i + 1));
+
+const chunk = <T>(items: T[], size: number): T[][] => Array.from({ length: Math.ceil(items.length / size) }, (_v, i) => items.slice(i * size, i * size + size));
+
+const inspect = (pdf: string, spec: string | undefined): void => {
+  const range = pagesOf(pdf, spec);
+  const infos = inspectPages(pdf, range[0], range[range.length - 1]);
+  const text = infos.filter((p) => p.kind === "text").length;
+  console.log(`${infos.length} page(s): ${text} with a text layer, ${infos.length - text} image-only.`);
+  for (const p of infos.slice(0, 40)) console.log(`  page ${p.page}: ${p.kind} (${p.chars} characters)`);
+  if (infos.length > 40) console.log(`  ... ${infos.length - 40} more`);
+};
+
+const extract = async (pdf: string, values: { pages?: string; out?: string; mode?: string; group?: string; "doc-id"?: string }): Promise<void> => {
+  if (!values.pages || !values.out) return fail(USAGE);
+  const mode = (values.mode ?? "extract_restructure") as ProcessingMode;
+  if (mode !== "extract_restructure" && mode !== "generate_new") return fail(`Unknown mode: ${mode}`);
+  const apiKey = process.env["ANTHROPIC_API_KEY"];
+  if (!apiKey) return fail("Set ANTHROPIC_API_KEY first (see .env.example).");
+  const inputs: PageInput[] = parsePageRange(values.pages).map((page) => {
+    const text = pageText(pdf, page);
+    return (text.match(/[\p{L}\p{N}]/gu) ?? []).length >= 40 ? { page, kind: "text", text } : { page, kind: "image", jpegBase64: renderPageJpeg(pdf, page) };
+  });
+  const groups = chunk(inputs, Math.max(1, Number(values.group ?? 1)));
+  const sourceDocumentId = values["doc-id"] ?? basename(pdf).replace(/\.pdf$/i, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40);
+  console.log(`Reading ${inputs.length} page(s) in ${groups.length} call(s) with ${process.env["PDF_TO_JSON_MODEL"] ?? DEFAULT_MODEL}...`);
+  const { dataset, failed } = await extractDataset(groups, anthropicComplete(apiKey, process.env["PDF_TO_JSON_MODEL"]), { mode, sourceDocumentId });
+  const issues = validateDataset(dataset);
+  const file = join(values.out, "dataset.json");
+  writeJson(file, dataset);
+  console.log(`Wrote ${dataset.exercises.length} exercise(s) to ${file}.`);
+  for (const f of failed) console.error(`Pages ${f.pages.join(",")} stayed invalid: ${f.issues[0]?.message ?? ""}`);
+  for (const i of issues.slice(0, 10)) console.error(`  ${i.path}: ${i.message}`);
+  if (failed.length > 0 || issues.length > 0) process.exitCode = 1;
+};
+
+const sheetsOf = (pdf: string, spec: string | undefined) => parseAnswerKeyPages(pagesOf(pdf, spec).map((p) => pageText(pdf, p)));
+
+const key = (pdf: string, spec: string | undefined): void => {
+  const sheets = sheetsOf(pdf, spec);
+  sheets.forEach((sheet, i) => {
+    const numbers = [...sheet.keys()].sort((a, b) => a - b);
+    console.log(`sheet ${i + 1}${sheet.label ? ` (${sheet.label})` : ""}: ${sheet.size} answers, questions ${numbers[0]}-${numbers[numbers.length - 1]}`);
+  });
+};
+
+const applyKey = (datasetFile: string, pdf: string, values: { sheet?: string; out?: string; pages?: string }): void => {
+  if (!values.sheet || !values.out) return fail(USAGE);
+  const sheet = sheetsOf(pdf, values.pages)[Number(values.sheet) - 1];
+  if (!sheet) return fail(`No sheet ${values.sheet}; run the key command to list them.`);
+  const dataset = readJson<Dataset>(datasetFile);
+  const report = applyAnswerKey(dataset, sheet);
+  writeJson(values.out, dataset);
+  console.log(`filled ${report.applied.length}, matched ${report.matched.length}, mismatched ${report.mismatched.length}, not in key ${report.missingInKey.length}`);
+  for (const m of report.mismatched) console.log(`  ${m.exercise_id}: book ${m.fromBook}, key ${m.fromKey} (needs_review)`);
+};
+
+const validate = (file: string): void => {
+  const issues = validateDataset(readJson<unknown>(file));
+  if (issues.length === 0) return console.log("Valid.");
+  for (const i of issues) console.error(`${i.path}: ${i.message}`);
+  process.exitCode = 1;
+};
+
+const exportApp = (file: string, values: { id?: string; title?: string; level?: string; order?: string; out?: string }): void => {
+  if (!values.id || !values.title || !values.level || !values.order || !values.out) return fail(USAGE);
+  const dataset = readJson<Dataset>(file);
+  const issues = validateDataset(dataset);
+  if (issues.length > 0) return fail(`Dataset is invalid (${issues.length} issue(s)); run validate first.`);
+  const { lesson, warnings } = toAppLesson(dataset, { id: values.id, title: values.title, level: values.level as AdapterOptions["level"], order: Number(values.order) });
+  writeJson(values.out, lesson);
+  console.log(`Wrote lesson with ${lesson.exercises.length} level(s) to ${values.out}.`);
+  for (const w of warnings) console.log(`  warning: ${w}`);
+};
+
+const main = async (): Promise<void> => {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { pages: { type: "string" }, out: { type: "string" }, mode: { type: "string" }, group: { type: "string" }, "doc-id": { type: "string" }, sheet: { type: "string" }, id: { type: "string" }, title: { type: "string" }, level: { type: "string" }, order: { type: "string" } },
+  });
+  const [command, first, second] = positionals;
+  if (command === "inspect" && first) return inspect(first, values.pages);
+  if (command === "extract" && first) return extract(first, values);
+  if (command === "key" && first) return key(first, values.pages);
+  if (command === "apply-key" && first && second) return applyKey(first, second, values);
+  if (command === "validate" && first) return validate(first);
+  if (command === "export-app" && first) return exportApp(first, values);
+  fail(USAGE);
+};
+
+void main();

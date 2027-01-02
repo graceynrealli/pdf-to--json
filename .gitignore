@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# Source documents and everything derived from them stay out of git.
+*.pdf
+work/
+out/
+.env
+.env.*
+!.env.example
