@@ -57,7 +57,9 @@
 
 **Recommendation:** C, with explicit mode selection per job and distinct provenance labels. Do not mix generated and extracted records without identifying origin.
 
-**Status:** RECOMMENDED, not confirmed.
+**PO decision:** **CONFIRMED — Option C**, explicitly selected by the PO on 02/01/2027. The tool supports both generating new exercises from source content and extracting/restructuring existing exercises as distinct processing modes. The selected mode must be identifiable for each processing job. Provenance fields/labels and the exact differences in prompts, validation rules and output handling remain to be specified.
+
+**Status:** CONFIRMED (both processing modes); detailed provenance and mode-specific behavior TBD.
 
 ### PD-04 — Approval and draft export policy (BRD Q-09; SRS Q-09)
 
@@ -252,7 +254,7 @@ Required input: existing Figma, logo, brand guideline, component library or expl
 |---|---|---|---|---|
 | PD-01 | Q-04 | Auto-detect + manual correction (Option C) | CONFIRMED | PO |
 | PD-02 | Q-05 | Four core MVP types + extensibility for other types found in source PDFs | CONFIRMED | PO |
-| PD-03 | Q-06 | Both generation and extraction modes | RECOMMENDED | PO |
+| PD-03 | Q-06 | Both generation and extraction/restructuring modes, selected per processing job | CONFIRMED | PO |
 | PD-04 | Q-09 | Draft internal export; approval for distribution | RECOMMENDED | PO |
 | PD-05 | Q-10/Q-19 | Local single-user; server authenticated/RBAC | RECOMMENDED | PO/Tech Lead |
 | PD-06 | Q-07/Q-08 | Admin manages providers; editor selects enabled provider | RECOMMENDED | PO/Tech Lead |
