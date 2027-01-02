@@ -62,6 +62,10 @@ The synthetic example parses as JSON and contains five exercises with five uniqu
 - DC-10: Dataset revision immutability and compatibility/migration policy.
 - DC-12: External LMS/API contract.
 
-## 6. Governance
+## 6. Validation test design
+
+`docs/DATA-CONTRACT-TEST-VECTORS.md` v0.1 defines positive/negative schema and semantic vectors plus future CSV/XLSX round-trip cases. All formal schema, negative semantic and export round-trip vectors remain NOT RUN; the document is a test plan, not execution evidence.
+
+## 7. Governance
 
 This review is documentation-only. It does not approve BRD/SRS/Data Contract, authorize implementation, or claim runtime test coverage. The next technical validation step is to select/use a Draft 2020-12 validator and execute positive and negative test vectors against the schema, then add actual CSV/XLSX round-trip tests only after exporter implementation is separately authorized.
