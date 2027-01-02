@@ -21,7 +21,8 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
 | `docs/DATA-CONTRACT.md` | v0.2 | PROPOSED; CSV lossless payload gap fixed in documentation; pending PO/Tech Lead review | `e0fd75ffc0bd69e458580c27e6a91bdfb866ccdd` |
 | `schemas/exercise-dataset.schema.json` | candidate v1.0.0 | PROPOSED; JSON syntax checked, formal schema validation not run | `5f3a3fa6a40860dbbbdbe924e64c11e2012ebaaa` |
-| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |\n| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
+| `examples/canonical-dataset.example.json` | example v1.0.0 | Synthetic example includes four core types and one extension type | `74d33589913a6a101a825143521fb3644b97dd9d` |
+| `docs/DATA-CONTRACT-REVIEW.md` | v0.1 | Review findings and example checks recorded; formal schema validation not run | `834d5dcd5cb96ea084681602e4bedcef37e619e4` |
 
 ## Governance
 
@@ -62,7 +63,9 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 - AUD-001..005, AUD-011..012: FIXED
 - AUD-008: PARTIALLY RESOLVED — Data Contract v0.1 and candidate schema drafted; approval pending.
 - AUD-010: PARTIALLY REMEDIATED — 75 AC; policy/evidence dependencies and execution remain open.
-- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending.\n- AUD-017: FIXED at documentation level — normalized CSV now carries lossless content and answer payload JSON; no exporter exists yet.\n- AUD-018: PARTIALLY REMEDIATED — semantic rules and schema limitations documented; formal validator and PO/Tech Lead review pending.
+- AUD-016: PARTIALLY REMEDIATED — canonical contract artifacts created; formal schema validation and PO/Tech Lead review pending.
+- AUD-017: FIXED at documentation level — normalized CSV now carries lossless content and answer payload JSON; no exporter exists yet.
+- AUD-018: PARTIALLY REMEDIATED — semantic rules and schema limitations documented; formal validator and PO/Tech Lead review pending.
 - AUD-006..007: resolved at direction level by PD-04/05; detailed approval roles and RBAC remain TBD.
 - AUD-008: partially resolved by PD-07..09; field/column contracts remain TBD and API target is blocked.
 - AUD-009: OPEN — evidence required for OCR, deployment/retention and NFR targets.
@@ -106,4 +109,12 @@ If a decision requires unavailable external evidence or a product choice not saf
 - Updated SRS to v0.11 and expanded AC count to 75; updated traceability and audit state.
 - Canonical field names, CSV package columns, XLSX columns, answer-key exposure, extension registry and schema version remain proposed pending review.
 - No source code, DB, API implementation, exporter implementation, deployment, merge or release was performed.
-\n\n## 2027-01-02 — Data Contract Review checkpoint\n\n- Added `docs/DATA-CONTRACT-REVIEW.md` and updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.\n- Added proposed semantic validation rules and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).\n- Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.\n- SRS Web v0.12 has 77 AC; Traceability v0.4 maps 77/77 AC; audit v0.5 records AUD-017 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.\n- All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.\n
+
+
+## 2027-01-02 — Data Contract Review checkpoint
+
+- Added `docs/DATA-CONTRACT-REVIEW.md` and updated Data Contract to v0.2. The normalized CSV package now has lossless `content_json` and `answer_data_json` columns; child CSV files are projections.
+- Added proposed semantic validation rules and documented current JSON Schema limitations (BCP 47, date-time format assertion, cross-record references, page ranges and answer completeness).
+- Checked the synthetic example: JSON parse passed; 5/5 exercise IDs unique; targeted option/blank/matching/word-formation references and blank placeholders passed. Formal JSON Schema validation and CSV/XLSX round-trip tests were not run.
+- SRS Web v0.12 has 77 AC; Traceability v0.4 maps 77/77 AC; audit v0.5 records AUD-017 FIXED at documentation level and AUD-018 PARTIALLY REMEDIATED.
+- All requirements artifacts remain draft/proposed. No source code, DB, API/exporter implementation, deployment, merge or release was performed.
