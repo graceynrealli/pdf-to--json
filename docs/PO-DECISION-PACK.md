@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — PO Decision Pack
 
-> **Version:** v0.1 · **Status:** PROPOSED / PENDING PO REVIEW · **Date:** 02/01/2027  
+> **Version:** v0.2 · **Status:** PROPOSED / PENDING PO REVIEW · **Date:** 02/01/2027  
 > **Source baseline:** BRD v0.2, SRS Web v0.6 and open questions Q-02..Q-24.  
 > **Purpose:** Batch unresolved product decisions with options, impact and a recommendation. Nothing in this document is confirmed until the PO explicitly decides.
 
@@ -112,6 +112,8 @@
 **Status:** CONFIRMED (Option A); provider/model catalogue TBD.
 
 ## 3. Data and delivery contracts
+
+Detailed Data Contract decisions DC-01..DC-12 and recommended defaults are consolidated in [DATA-CONTRACT-DECISION-REVIEW.md](./DATA-CONTRACT-DECISION-REVIEW.md). Those recommendations remain PROPOSED and do not replace the PD decisions below.
 
 ### PD-07 — Canonical exercise schema (BRD Q-13; SRS Q-13)
 
