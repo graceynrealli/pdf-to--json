@@ -1,6 +1,6 @@
 # PDF-to-Learning Tool — Canonical Data & Export Contract
 
-> **Version:** 0.2 · **Status:** PROPOSED / DRAFT · **Date:** 02/01/2027  
+> **Version:** 0.3 · **Status:** PROPOSED / DRAFT · **Date:** 02/01/2027  
 > **Applies to:** Canonical exercise dataset, JSON, CSV and XLSX  
 > **Source decisions:** PD-02, PD-04, PD-07, PD-08, PD-09, PD-10  
 > **Approval:** Not PO-approved. This is a review baseline, not implementation authorization.
@@ -277,3 +277,10 @@ This contract remains PROPOSED until PO and Tech Lead review. A change to canoni
 4. updates to SRS, traceability and acceptance criteria.
 
 No database, API, exporter or application code is defined or authorized by this document.
+
+
+### 11.1. Decision review and validation evidence
+
+- Consolidated recommendations for DC-01..DC-12: [DATA-CONTRACT-DECISION-REVIEW.md](./DATA-CONTRACT-DECISION-REVIEW.md). All recommendations remain PROPOSED; DC-12 remains BLOCKED_EXTERNAL_INPUT.
+- Draft 2020-12 schema validation and targeted semantic vector results: [DATA-CONTRACT-REVIEW.md](./DATA-CONTRACT-REVIEW.md) and [DATA-CONTRACT-TEST-VECTORS.md](./DATA-CONTRACT-TEST-VECTORS.md).
+- Validation evidence does not constitute PO/Tech Lead approval, product validator implementation, exporter verification or implementation authorization.
