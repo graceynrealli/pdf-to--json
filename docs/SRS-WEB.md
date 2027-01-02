@@ -985,7 +985,7 @@ Mỗi FR cần bổ sung đủ Happy Path, Validation và Permission trước kh
 | Q-13 | JSON schema | Tool-owned versioned canonical schema; fields/versioning policy TBD (PD-07). | PO/Tech Lead | Resolved — approach confirmed; details TBD |
 | Q-14 | CSV mapping | Normalized multi-file package; JSON-in-cell fallback if package unsupported (PD-08). Column contract TBD. | PO/BA | Resolved — approach confirmed; details TBD |
 | Q-15 | XLSX layout | Exercises + Options + MatchingPairs + Metadata sheets linked by exercise_id (PD-09); columns/format TBD. | PO/BA | Resolved — approach confirmed; details TBD |
-| Q-16 | Rights | Ai xác nhận quyền và evidence nào hợp lệ? | PO/Legal | Open |
+| Q-16 | Rights | Uploader records source/basis/evidence; designated owner/reviewer approves distribution. Approver/evidence standard TBD (PD-12). | PO/Legal | Resolved — workflow confirmed; details TBD |
 | Q-17 | Retention | Define retention/deletion by data class before architecture freeze; durations TBD (PD-14). | PO/Tech Lead | Open — TBD |
 | Q-18 | Scale/SLA | Derive measurable NFR from workload profile; actual targets TBD pending evidence (PD-15). | PO/Tech Lead | Open — evidence required |
 | Q-19 | Authentication | Login, SSO, local single-user mode? | PO | Open |
