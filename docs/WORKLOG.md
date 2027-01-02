@@ -12,7 +12,7 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
-| `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `23c5b185a6cfc622c6f4a43ef83772bc510ac403` |
+| `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `432b32d81a935145ce3e676d19d88c6699e464ee` |
 | `docs/SRS-WEB.md` | v0.9 | DRAFT / IN REVIEW; not PO-approved | `f741bcbb4935c79965cad2efb3527546d6d50dde` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
 | `docs/TRACEABILITY-COVERAGE.md` | v0.1 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped | `1d5edc3090b2562b6b978411866f9d1af8bc7e6a` |
