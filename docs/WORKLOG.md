@@ -13,9 +13,9 @@ Produce a consistent, traceable, PO-reviewable requirements baseline for the sta
 | Artifact | Version | Status | Latest content SHA |
 |---|---|---|---|
 | `docs/BRD.md` | v0.2 | DRAFT / IN REVIEW; not PO-approved | `ccc3e8a0507b985b1f23b1ad3c39529c12cbfc77` |
-| `docs/SRS-WEB.md` | v0.10 | DRAFT / IN REVIEW; not PO-approved | `bcd23250ed8c62876d5af985db6832a1bf4410e1` |
+| `docs/SRS-WEB.md` | v0.10 | DRAFT / IN REVIEW; not PO-approved | `60dc7a7da3f7249362cfe7acef3aa6f2af8d3130` |
 | `docs/SRS-WEB-SCREEN-SPECS.md` | v0.2 | DRAFT / IN REVIEW; 21/21 screens have A-F coverage | `6aef91d46d67187ac120f6ea17fde473f0cfacc8` |
-| `docs/TRACEABILITY-COVERAGE.md` | v0.2 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 70 AC | `0b8fa71d7d4357bf812385edffd2351a1786f3c6` |
+| `docs/TRACEABILITY-COVERAGE.md` | v0.2 | DRAFT / IN REVIEW; 17/17 REQ and 36/36 FR mapped; 70 AC | `d88ab32ad36c53146bd958ef82e82b90a7a476fd` |
 | `docs/PO-DECISION-PACK.md` | v0.1 | DRAFT / IN REVIEW; decisions and blockers recorded | Current main version |
 | `docs/REQUIREMENTS-BASELINE-AUDIT.md` | v0.3 | DOCUMENTATION AUDIT — IN PROGRESS | `a02aa21a92e1abbe8df9a230082e4d7f0cb48a6a` |
 | `docs/WORKLOG.md` | v0.2 | ACTIVE | Updated in this checkpoint |
