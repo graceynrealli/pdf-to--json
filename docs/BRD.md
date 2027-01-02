@@ -36,7 +36,7 @@
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v0.1 | 02/01/2027 | Khởi tạo BRD theo template chuẩn |
-| v0.2 | 02/01/2027 | Bổ sung lựa chọn nhiều định dạng đầu ra JSON, CSV, Excel; làm rõ mô hình dữ liệu đầu ra và các điểm cần xác nhận |
+| v0.2 | 02/01/2027 | Bổ sung các định dạng đầu ra có thể lựa chọn (JSON, CSV, Excel); làm rõ mô hình dữ liệu đầu ra và các điểm cần xác nhận |
 
 ### 0.3. Thuật ngữ
 
