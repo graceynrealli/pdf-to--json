@@ -81,14 +81,13 @@
 
 The following are coverage categories to review, not proof of product defects:
 
-- FR-02, FR-03, FR-05, FR-07, FR-08, FR-09, FR-13, FR-22, FR-24, FR-25, FR-27, FR-29 currently have no separately identified Permission/negative AC in the current matrix.
-- FR-04, FR-06, FR-14, FR-17, FR-19, FR-26, FR-32 have edge/validation coverage, but retry/recovery behavior is not fully specified.
-- FR-10/FR-11 have validation coverage; a distinct successful configuration AC is not yet separated.
-- FR-16 has provider availability validation, but positive provider selection is not separately tested.
-- FR-18 has metadata/audit coverage; provider-specific missing usage metrics and partial metadata behavior remain TBD.
-- FR-30/FR-31/FR-32 require target API contract before meaningful contract-level test cases can be finalized.
-- FR-33/FR-34 depend on the unresolved authentication and RBAC model.
-- FR-35/FR-36 depend on rights evidence and distribution policy decisions.
+- Resource-scope negative/permission ACs have now been added for FR-02, FR-03, FR-15, FR-21..23, FR-29, FR-33..34. Exact role/data-scope matrix remains TBD.
+- Positive-flow ACs were added for FR-09..13, FR-16..17, FR-19, FR-21, FR-24..25 and FR-27. These remain proposed unless tied to confirmed decisions.
+- FR-04, FR-06, FR-14, FR-22, FR-28, FR-30..32 and FR-35..36 retain policy/contract-dependent cases; do not treat guardrail ACs as a complete specification.
+- Retry/recovery is still partial: SSE reconnect/polling fallback and eligible retry/cancel checks are represented, but retry count/backoff, stage resumability, cancellation races and idempotency remain TBD.
+- CSV export (FR-26) still needs positive contract-level cases for normalized package, JSON-in-cell fallback, encoding, escaping and type-specific mapping.
+- FR-33..34 need the approved server RBAC matrix; FR-35..36 need evidence taxonomy, approver assignment and distribution policy.
+- FR-30..32 need the external LMS API contract, sandbox, credentials and error semantics.
 
 ## 4.1. FR × scenario coverage review (AC-01..AC-70)
 
@@ -120,9 +119,9 @@ The review added AC-37..AC-70. These are draft acceptance criteria, not executed
 
 ## 6. Next verification
 
-1. Add explicit Happy/Validation/Permission/Edge coverage for each FR according to applicability.
-2. Review AC wording for objective, observable outcomes and test data.
-3. Resolve PO decisions that change behavior, then update traceability.
+1. Resolve the outstanding policy and evidence dependencies listed in §4.1.
+2. Complete CSV contract ACs after canonical schema/column mapping is reviewed.
+3. Review proposed AC wording and test data with PO/Tech Lead.
 4. After SRS approval and implementation authorization, derive executable test cases and runtime evidence.
 
 **Approval:** This matrix is a draft analysis artifact. It does not approve BRD/SRS or authorize implementation.
